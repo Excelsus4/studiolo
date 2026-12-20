@@ -32,7 +32,7 @@
 
 | Folder | Seed | Language | What it is |
 |---|---|---|---|
-| [`philosophy-study/`](./philosophy-study/philosophy_study_seed.md) | **Philosophy Study Seed v5.2** | Korean | A dialogue-engine seed that turns your everyday interests into genuine philosophical inquiry — without textbook lectures, multiple-choice quizzes, or therapy loops. |
+| [`philosophy-study/`](./philosophy-study/philosophy_study_seed.md) | **Philosophy Study Seed v5.3** | Korean | A dialogue-engine seed that turns your everyday interests into genuine philosophical inquiry — without textbook lectures, multiple-choice quizzes, or therapy loops. |
 
 ---
 
