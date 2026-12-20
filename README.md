@@ -32,7 +32,7 @@
 
 | Folder | Seed | Language | What it is |
 |---|---|---|---|
-| [`philosophy-study/`](./philosophy-study/philosophy_study_seed.md) | **Philosophy Study Seed v4** | Korean | A dialogue-engine seed that turns your everyday interests into genuine philosophical inquiry — without textbook lectures, multiple-choice quizzes, or therapy loops. |
+| [`philosophy-study/`](./philosophy-study/philosophy_study_seed.md) | **Philosophy Study Seed v5.2** | Korean | A dialogue-engine seed that turns your everyday interests into genuine philosophical inquiry — without textbook lectures, multiple-choice quizzes, or therapy loops. |
 
 ---
 
@@ -42,7 +42,7 @@ No CLI, no plugin install, no build step:
 
 1. Open any seed `.md` file from the table above (click **Raw** on GitHub for clean copy).
 2. Paste it into your chat model's custom instructions (e.g., **Gemini Gem**, **Gemini chat**, **Claude Project**, or **ChatGPT Custom GPT**).
-3. Start with whatever topic is already on your mind.
+3. Start with whatever topic is already on your mind *(for open-ended sparring seeds, a frontier model at **Low / fast thinking effort** keeps the back-and-forth much livelier than heavy reasoning modes)*.
 
 Each seed carries its own tool-specific caveats at the top of the file.
 
