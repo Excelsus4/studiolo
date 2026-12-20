@@ -32,7 +32,7 @@
 
 | 폴더 | 시드 | 언어 | 설명 |
 |---|---|---|---|
-| [`philosophy-study/`](./philosophy-study/philosophy_study_seed.md) | **철학 사유 파트너 시드 v5.4** | 한국어 | 교과서 암기·강의·설문·심리상담 루프 없이, 내 관심사와 일상의 화두에서 출발해 자연스럽게 철학을 사유하도록 돕는 대화 엔진 시드 |
+| [`philosophy-study/`](./philosophy-study/philosophy_study_seed.md) | **철학 사유 파트너 시드 v5.5** | 한국어 | 교과서 암기·강의·설문·심리상담 루프 없이, 내 관심사와 일상의 화두에서 출발해 자연스럽게 철학을 사유하도록 돕는 대화 엔진 시드 |
 
 ---
 
