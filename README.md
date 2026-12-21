@@ -44,7 +44,7 @@ No CLI, no plugin install, no build step:
 2. Paste it into your chat model's custom instructions (e.g., **Gemini Gem**, **Gemini chat**, **Claude Project**, or **ChatGPT Custom GPT**).
 3. Start with whatever topic is already on your mind *(for open-ended sparring seeds, a frontier model at **Low / fast thinking effort** keeps the back-and-forth much livelier than heavy reasoning modes)*.
 
-Each seed carries its own tool-specific caveats at the top of the file.
+> **Tip (NotebookLM / source-grounded notebooks):** Put the seed in the notebook's **custom chat instructions** rather than uploading it as a source document (so everyday topics aren't blocked by source-grounding), and attach only the readings or materials you want to explore together as sources.
 
 ---
 
