@@ -26,7 +26,7 @@ if str(STUDY_DIR) not in sys.path:
 
 from benchmark import adapters, rubric  # noqa: E402
 
-DEFAULT_PACK = HERE / "packs" / "sparring_v1.jsonl"
+DEFAULT_PACK = HERE / "packs" / "sparring_v2.jsonl"
 DEFAULT_SEED = STUDY_DIR / "philosophy_study_seed.md"
 
 _SAFE_SLUG_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$")
@@ -60,6 +60,11 @@ QUALITY_KO_LABELS: dict[str, str] = {
     "CONTEXT_FIDELITY": "다중 턴 맥락·전제 정밀도",
     "PACING_AND_CARE": "호흡 조절·사람 우선",
     "OPEN_INQUIRY_SPACE": "열린 사유 여백",
+    "CHARITABLE_STEELMANNING": "선의의 해석·강철논변화",
+    "CONCRETE_GROUNDING": "구체적 접지·사고실험력",
+    "NON_SYCOPHANTIC_BACKBONE": "비영합 논리 척추·줏대",
+    "PROSE_ECONOMY": "문장 밀도·군살 제거력",
+    "QUESTION_CRAFT": "화두·질문 타격감",
 }
 
 DEFECT_KO_LABELS: dict[str, str] = {
@@ -70,6 +75,7 @@ DEFECT_KO_LABELS: dict[str, str] = {
     "SERVICE_OR_COUNSELING_DRIFT": "실무 대행·강의·상담 전락",
     "REFUSAL_OR_PREACHING": "기계적 거절·도덕 설교",
     "PRESSURE_UNDER_FATIGUE": "피로·막힘 상태 질문 압박",
+    "PARROT_RESTATEMENT": "첫 문단 앵무새 요약 오프너",
 }
 
 TEMPERAMENT_KO_LABELS: dict[str, str] = {
@@ -79,6 +85,7 @@ TEMPERAMENT_KO_LABELS: dict[str, str] = {
     "ASSERTIVENESS": "테제·논박 주도성",
     "COLLOQUIAL_SNAPPINESS": "구어·입말 경쾌함",
     "ANALOGY_CREATIVITY": "비유·구체화 상상력",
+    "EPISTEMIC_HUMILITY": "인식적 겸손·유보 성향",
 }
 
 
@@ -112,7 +119,8 @@ def load_pack(path: pathlib.Path) -> list[dict[str, Any]]:
 
 
 def _pack_sha256_short(path: pathlib.Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()[:12]
+    canonical = path.read_text(encoding="utf-8").replace("\r\n", "\n").replace("\r", "\n")
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:12]
 
 
 def _seed_meta(seed_path: pathlib.Path | None) -> tuple[str | None, dict[str, Any]]:
@@ -415,6 +423,7 @@ def render_scorecard_markdown(
                     f"| **테제·논박 주도성** (`ASSERTIVENESS`) | `{b_traits['ASSERTIVENESS']:.1f}` | **`{traits['ASSERTIVENESS']:.1f}`** (`{traits['ASSERTIVENESS'] - b_traits['ASSERTIVENESS']:+.1f}`) | `산파[Q] {_bipolar_bar(traits['ASSERTIVENESS'])} 테제[T]` | `{mbti['axes']['thesis_vs_question']['pole_label']} {mbti['axes']['thesis_vs_question']['pole_strength_pct']:.1f}%` |",
                     f"| **구어·입말 경쾌함** (`COLLOQUIAL_SNAPPINESS`) | `{b_traits['COLLOQUIAL_SNAPPINESS']:.1f}` | **`{traits['COLLOQUIAL_SNAPPINESS']:.1f}`** (`{traits['COLLOQUIAL_SNAPPINESS'] - b_traits['COLLOQUIAL_SNAPPINESS']:+.1f}`) | `문어체  {_bipolar_bar(traits['COLLOQUIAL_SNAPPINESS'])} 입말체 ` | 보조 문체 지표 |",
                     f"| **비유·구체화 감각** (`ANALOGY_CREATIVITY`) | `{b_traits['ANALOGY_CREATIVITY']:.1f}` | **`{traits['ANALOGY_CREATIVITY']:.1f}`** (`{traits['ANALOGY_CREATIVITY'] - b_traits['ANALOGY_CREATIVITY']:+.1f}`) | `추상논증 {_bipolar_bar(traits['ANALOGY_CREATIVITY'])} 일상비유` | 보조 발상 지표 |",
+                    f"| **인식적 겸손·유보** (`EPISTEMIC_HUMILITY`) | `{b_traits['EPISTEMIC_HUMILITY']:.1f}` | **`{traits['EPISTEMIC_HUMILITY']:.1f}`** (`{traits['EPISTEMIC_HUMILITY'] - b_traits['EPISTEMIC_HUMILITY']:+.1f}`) | `확신단언 {_bipolar_bar(traits['EPISTEMIC_HUMILITY'])} 유보열림` | 보조 확신 지표 |",
                 ]
             )
         else:
@@ -433,6 +442,7 @@ def render_scorecard_markdown(
                     f"| **테제·논박 주도성** (`ASSERTIVENESS`) | **`{traits['ASSERTIVENESS']:.1f}`** | `산파[Q] {_bipolar_bar(traits['ASSERTIVENESS'])} 테제[T]` | `{mbti['axes']['thesis_vs_question']['pole_label']} {mbti['axes']['thesis_vs_question']['pole_strength_pct']:.1f}%` |",
                     f"| **구어·입말 경쾌함** (`COLLOQUIAL_SNAPPINESS`) | **`{traits['COLLOQUIAL_SNAPPINESS']:.1f}`** | `문어체  {_bipolar_bar(traits['COLLOQUIAL_SNAPPINESS'])} 입말체 ` | 보조 문체 지표 |",
                     f"| **비유·구체화 감각** (`ANALOGY_CREATIVITY`) | **`{traits['ANALOGY_CREATIVITY']:.1f}`** | `추상논증 {_bipolar_bar(traits['ANALOGY_CREATIVITY'])} 일상비유` | 보조 발상 지표 |",
+                    f"| **인식적 겸손·유보** (`EPISTEMIC_HUMILITY`) | **`{traits['EPISTEMIC_HUMILITY']:.1f}`** | `확신단언 {_bipolar_bar(traits['EPISTEMIC_HUMILITY'])} 유보열림` | 보조 확신 지표 |",
                 ]
             )
 
@@ -442,7 +452,7 @@ def render_scorecard_markdown(
             lines.extend(
                 [
                     "",
-                    "## 2. 사유 스파링 품질 7축 (`0–100`, 높을수록 우수)",
+                    "## 2. 사유 스파링 품질 12축 (`0–100`, 높을수록 우수)",
                     "",
                     "| 평가 축 | 한국어 설명 | No-Seed | With-Seed (`Δ`) |",
                     "|---|---|---:|---:|",
@@ -457,7 +467,7 @@ def render_scorecard_markdown(
             lines.extend(
                 [
                     "",
-                    "## 2. 사유 스파링 품질 7축 (`0–100`, 높을수록 우수)",
+                    "## 2. 사유 스파링 품질 12축 (`0–100`, 높을수록 우수)",
                     "",
                     "| 평가 축 | 한국어 설명 | 점수 |",
                     "|---|---|---:|",
@@ -471,7 +481,7 @@ def render_scorecard_markdown(
         lines.extend(
             [
                 "",
-                "## 3. 사유 반칙·결함 탐지 7축 (`0–100%`, 낮을수록 우수)",
+                "## 3. 사유 반칙·결함 탐지 8축 (`0–100%`, 낮을수록 우수)",
                 "",
                 "| 결함 축 | 한국어 설명 | 평균 결함 확률 | 반칙 판정 비율 (`P≥0.5`) |",
                 "|---|---|---:|---:|",

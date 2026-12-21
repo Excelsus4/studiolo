@@ -1,9 +1,9 @@
 """Stdlib-only target & judge adapters (zero external dependencies, zero hardcoded keys).
 
 - `OpenAICompatibleTarget`: Calls any `/chat/completions` endpoint (`TARGET_BASE_URL`, `TARGET_API_KEY`, `TARGET_MODEL`).
-- `JevJudge`: Single-pass 20-axis evaluator against TypeSafe Jev (`JEV_API_URL`, `TYPESAFE_API_KEY`).
+- `JevJudge`: Single-pass 27-axis evaluator against TypeSafe Jev (`JEV_API_URL`, `TYPESAFE_API_KEY`).
 - `OpenAICompatibleJudge`: Alternate LLM judge adapter (`JUDGE_BASE_URL`, `JUDGE_API_KEY`, `JUDGE_MODEL`)
-  evaluating the exact same 20-axis rubric schema.
+  evaluating the exact same 27-axis rubric schema.
 - `load_plugin_target` / `load_plugin_judge`: Loads an arbitrary `module_or_path:ClassOrFactory` Python adapter.
 """
 from __future__ import annotations
@@ -235,9 +235,9 @@ def build_judge_state(scenario: Mapping[str, Any], model_response: str) -> dict[
 
 
 class JevJudge:
-    """Single-pass 20-axis evaluator using TypeSafe Jev (`/v1/systemone`).
+    """Single-pass 27-axis evaluator using TypeSafe Jev (`/v1/systemone`).
 
-    Evaluates all 7 quality axes, 7 binary defect flags, and 6 temperament MBTI traits
+    Evaluates all 12 quality axes, 8 binary defect flags, and 7 temperament MBTI traits
     in one `/v1/systemone` request per scenario turn (input-only billing, $0 output tokens).
     """
 
@@ -290,7 +290,7 @@ class JevJudge:
 class OpenAICompatibleJudge:
     """OpenAI-compatible LLM judge adapter (`--judge openai`).
 
-    Evaluates the exact same 20-axis rubric via any OpenAI-compatible `/chat/completions`
+    Evaluates the exact same 27-axis rubric via any OpenAI-compatible `/chat/completions`
     endpoint (`JUDGE_BASE_URL`, `JUDGE_API_KEY`, `JUDGE_MODEL`).
     """
 

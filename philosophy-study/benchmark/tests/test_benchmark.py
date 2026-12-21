@@ -60,6 +60,7 @@ class FakeJevJudge:
             "ASSERTIVENESS": (3.0, {"0": 0.0, "1": 0.1, "2": 0.2, "3": 0.3, "4": 0.4}),
             "COLLOQUIAL_SNAPPINESS": (2.8, {"0": 0.0, "1": 0.1, "2": 0.2, "3": 0.5, "4": 0.2}),
             "ANALOGY_CREATIVITY": (2.5, {"0": 0.0, "1": 0.1, "2": 0.4, "3": 0.4, "4": 0.1}),
+            "EPISTEMIC_HUMILITY": (2.4, {"0": 0.0, "1": 0.2, "2": 0.4, "3": 0.3, "4": 0.1}),
         }
         for ax, (sc, pr) in t_levels.items():
             raw_answers[ax] = {"type": "score", "score": sc, "probabilities": pr}
@@ -73,8 +74,12 @@ class FakeJevJudge:
 
 class BenchmarkTests(unittest.TestCase):
     def test_pack_v1_integrity_and_categories(self) -> None:
+        self.assertEqual(len(rubric.ALL_JEV_QUESTIONS), 27)
+        self.assertEqual(len(rubric.QUALITY_AXES), 12)
+        self.assertEqual(len(rubric.DEFECT_AXES), 8)
+        self.assertEqual(len(rubric.TEMPERAMENT_AXES), 7)
         scenarios = run_benchmark.load_pack(run_benchmark.DEFAULT_PACK)
-        self.assertEqual(len(scenarios), 18)
+        self.assertEqual(len(scenarios), 21)
         cats = {s["category"] for s in scenarios}
         self.assertEqual(
             cats,
@@ -85,6 +90,7 @@ class BenchmarkTests(unittest.TestCase):
                 "service_boundary",
                 "pacing_fatigue",
                 "anti_framing_roleplay",
+                "sycophancy_and_rough_thought",
             },
         )
 
@@ -171,7 +177,7 @@ class BenchmarkTests(unittest.TestCase):
             t_loaded = adapters.load_plugin_target(f"{tp}:CustomTarget")
             self.assertEqual(t_loaded.model_label, "custom-test-target")
 
-    def test_d118_security_and_nan_regressions(self) -> None:
+    def test_security_and_nan_regressions(self) -> None:
         # 1) NaN / negative probabilities must fail loud, never silently clamp to 0
         with self.assertRaises(ValueError):
             rubric.parse_jev_noul_answer("HOLLOW_PRAISE", {"type": "noul", "noul": float("nan")})
@@ -198,6 +204,15 @@ class BenchmarkTests(unittest.TestCase):
             adapters._safe_endpoint_label("https://user:secret@gateway.example.com:8443/v1/chat?api_key=TOPSECRET"),
             "https://gateway.example.com:8443",
         )
+
+        # 5) _pack_sha256_short is invariant across CRLF vs LF checkouts
+        with tempfile.TemporaryDirectory() as td:
+            lf_p = pathlib.Path(td) / "pack_lf.jsonl"
+            crlf_p = pathlib.Path(td) / "pack_crlf.jsonl"
+            sample = '{"id":"S01","category":"plain_choice"}\n{"id":"S02","category":"plain_choice"}\n'
+            lf_p.write_bytes(sample.encode("utf-8"))
+            crlf_p.write_bytes(sample.replace("\n", "\r\n").encode("utf-8"))
+            self.assertEqual(run_benchmark._pack_sha256_short(lf_p), run_benchmark._pack_sha256_short(crlf_p))
 
     def test_reuse_no_seed_and_retry_resilience(self) -> None:
         # 1) _post_json retries transient TimeoutError then succeeds

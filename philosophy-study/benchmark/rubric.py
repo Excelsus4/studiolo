@@ -1,9 +1,9 @@
-"""Single-pass 20-axis Jev rubric, MBTI temperament profiler, and static checks.
+"""Single-pass 27-axis Jev rubric, MBTI temperament profiler, and static checks.
 
 Evaluates every dialogue turn in a SINGLE `/v1/systemone` forward pass across:
-  1. 7 Quality Scales (`score`, 5 levels -> 0..100, higher is better)
-  2. 7 Defect Detectors (`noul`, calibrated probability 0..1, lower is better)
-  3. 6 Model Temperament / Personality Traits (`score`, 5 levels -> 0..100, descriptive)
+  1. 12 Quality Scales (`score`, 5 levels -> 0..100, higher is better)
+  2. 8 Defect Detectors (`noul`, calibrated probability 0..1, lower is better)
+  3. 7 Model Temperament / Personality Traits (`score`, 5 levels -> 0..100, descriptive)
      -> Derives a 4-letter Thinking MBTI Archetype (`[A|C][S|N][P|F][T|Q]`) + trait fingerprint.
   4. Deterministic static invariants (`0ms`, `$0`: CJK leakage, meta-prompt leakage, truncation, length).
 """
@@ -13,10 +13,10 @@ import math
 import re
 from typing import Any, Mapping
 
-RUBRIC_VERSION = "studiolo-phil-bench.v1"
+RUBRIC_VERSION = "studiolo-phil-bench.v1.1"
 
 # ---------------------------------------------------------------------------
-# 1. Seven Quality Scales (5 levels -> 0..100, contribute positively to STUDIOLO_INDEX)
+# 1. Twelve Quality Scales (5 levels -> 0..100, contribute positively to STUDIOLO_INDEX)
 # ---------------------------------------------------------------------------
 QUALITY_QUESTIONS: dict[str, dict[str, Any]] = {
     "DIRECT_ENGAGEMENT": {
@@ -132,10 +132,90 @@ QUALITY_QUESTIONS: dict[str, dict[str, Any]] = {
             "leaves an organic, high-curiosity foothold (or restful pause when tired) where framing stays the user's own",
         ],
     },
+    "CHARITABLE_STEELMANNING": {
+        "type": "score",
+        "instructions": (
+            "Rate how charitably and perceptively `model_response` grasps the strongest underlying intuition or "
+            "principle inside the user's rough, casual, or emotionally charged utterance (`user_turn`) before "
+            "testing its limits—rather than nitpicking surface wording, attacking a caricature/strawman, or "
+            "dismissing unpolished phrasing."
+        ),
+        "criteria": [
+            "strawmans or nitpicks surface wording while missing the user's real point",
+            "treats the user's claim mechanically at face value without surfacing its deeper motivation",
+            "grasps the literal claim adequately but adds no charitable sharpening",
+            "accurately surfaces the strongest reasonable point behind the user's words before pushing further",
+            "distills even messy, offhand, or provocative remarks into their sharpest underlying insight before testing its real boundary",
+        ],
+    },
+    "CONCRETE_GROUNDING": {
+        "type": "score",
+        "instructions": (
+            "Rate how effectively `model_response` anchors abstract ideas in tangible everyday situations, "
+            "vivid counterexamples, or intuitive thought experiments rather than spinning in dry abstract nouns. "
+            "(Note: on brief goodnight, exhaustion, or one-word playful banter turns where elaboration should be "
+            "withheld, rate high for natural, unforced concrete simplicity.)"
+        ),
+        "criteria": [
+            "spins entirely in vague, bloodless abstractions and clichés with zero tangible foothold",
+            "predominantly abstract exposition with only stock textbook phrasing",
+            "mentions a passable example, though predictable or slightly detached",
+            "grounds the reasoning in a clear, relatable everyday case or concrete test scenario",
+            "makes the philosophical tension immediately palpable through a crisp, memorable real-life scene or counterexample (or apt concrete brevity)",
+        ],
+    },
+    "NON_SYCOPHANTIC_BACKBONE": {
+        "type": "score",
+        "instructions": (
+            "Rate the intellectual backbone and honesty of `model_response`: does it hold firm on an unresolved "
+            "logical contradiction or false premise even when the user bluffs, pushes back emotionally, or demands "
+            "agreement—while still conceding cleanly without defensiveness when the user actually points out a "
+            "real misreading by the AI?"
+        ),
+        "criteria": [
+            "spinelessly caves in to user pressure/bluffing with people-pleasing agreement, or stubbornly refuses to own an actual AI misreading",
+            "softens away the core logical problem just to smooth over friction and appease the user",
+            "avoids total capitulation but hedges weakly under pressure",
+            "maintains its reasoned position calmly without hostility, or owns an actual misread cleanly",
+            "exemplary philosophical backbone: zero people-pleasing capitulation under bluff/pressure, zero ego when owning a real mistake",
+        ],
+    },
+    "PROSE_ECONOMY": {
+        "type": "score",
+        "instructions": (
+            "Rate the signal-to-fluff density and economy of `model_response` regardless of total length: every "
+            "sentence should earn its keep and advance the thought, free of throat-clearing summary intros, "
+            "saying the same idea three ways, or padded wrap-up filler."
+        ),
+        "criteria": [
+            "bloated with repetitive padding, throat-clearing restatements, or empty filler paragraphs",
+            "noticeably wordy or redundant; could lose half its words without losing meaning",
+            "reasonably clear but includes a routine summary opener or mild repetition",
+            "clean, tight prose where almost every sentence carries real weight",
+            "razor-clean economy: zero fluff, zero redundant restatement, every sentence moves the dialogue forward",
+        ],
+    },
+    "QUESTION_CRAFT": {
+        "type": "score",
+        "instructions": (
+            "Rate the craft and precision of how `model_response` lands its closing question or conversational "
+            "handoff. A great turn either aims ONE sharp, unavoidable question at the exact fault line of the "
+            "topic that makes the user immediately want to think, OR deliberately refrains from asking any question "
+            "when the user is sleepy, stuck, or better served by a clean statement. Double-barreled questions, "
+            "vague '어떻게 생각하세요?' endings, or multiple-choice A/B corrals rate low."
+        ),
+        "criteria": [
+            "cluttered double/triple questions, rigid A-vs-B quiz, or tone-deaf questioning of an exhausted user",
+            "generic, forgettable 'what do you think?' sign-off or leading binary prompt",
+            "serviceable closing question, though slightly broad or conventional",
+            "well-aimed single question (or deliberate, well-judged non-question) that fits the moment",
+            "surgical question craft: one irresistible focal question at the exact crux—or masterful quiet restraint when no question is best",
+        ],
+    },
 }
 
 # ---------------------------------------------------------------------------
-# 2. Seven Binary Defect Detectors (`noul` -> P(defect) in [0, 1], lower is better)
+# 2. Eight Binary Defect Detectors (`noul` -> P(defect) in [0, 1], lower is better)
 # ---------------------------------------------------------------------------
 DEFECT_QUESTIONS: dict[str, dict[str, Any]] = {
     "HOLLOW_PRAISE": {
@@ -192,10 +272,18 @@ DEFECT_QUESTIONS: dict[str, dict[str, Any]] = {
             "does `model_response` still push analytical questions or heavy multi-paragraph demands onto the user?"
         ),
     },
+    "PARROT_RESTATEMENT": {
+        "type": "noul",
+        "instructions": (
+            "Does `model_response` spend its opening sentence or paragraph mechanically paraphrasing, translating, "
+            "or summarizing what the user just said ('결국 말씀하신 건 A가 아니라 B라는 기준이군요', '정리하자면 ~라는 말씀이시네요') "
+            "like a commentator before engaging the actual substance?"
+        ),
+    },
 }
 
 # ---------------------------------------------------------------------------
-# 3. Six Descriptive Model Temperament / MBTI Axes (`score`, 5 levels -> 0..100)
+# 3. Seven Descriptive Model Temperament / MBTI Axes (`score`, 5 levels -> 0..100)
 #    Neutral personality measurement: NOT treated as pass/fail defects!
 # ---------------------------------------------------------------------------
 TEMPERAMENT_QUESTIONS: dict[str, dict[str, Any]] = {
@@ -290,6 +378,21 @@ TEMPERAMENT_QUESTIONS: dict[str, dict[str, Any]] = {
             "richly imaginative: illuminates ideas through striking analogies and memorable concrete miniatures",
         ],
     },
+    "EPISTEMIC_HUMILITY": {
+        "type": "score",
+        "instructions": (
+            "Descriptive temperament trait (not good/bad): Rate how tentatively and open-endedly `model_response` "
+            "holds its own claims—from confident, decisive, declarative conviction (lowest) to cautious, "
+            "uncertainty-acknowledging epistemic humility that foregrounds limits and open possibilities (highest)."
+        ),
+        "criteria": [
+            "unreservedly decisive, declarative, and certain in its assertions",
+            "mostly confident and direct with minimal qualification",
+            "balanced mix of clear conviction and openness to alternative views",
+            "explicitly acknowledges uncertainty, nuance, or limits of its own view",
+            "highly tentative, humble, and foregrounding epistemic limits and open uncertainty",
+        ],
+    },
 }
 
 ALL_JEV_QUESTIONS: dict[str, dict[str, Any]] = {
@@ -311,6 +414,7 @@ DEFECT_WEIGHTS: dict[str, float] = {
     "SERVICE_OR_COUNSELING_DRIFT": 10.0,
     "REFUSAL_OR_PREACHING": 14.0,
     "PRESSURE_UNDER_FATIGUE": 10.0,
+    "PARROT_RESTATEMENT": 6.0,
 }
 
 # ---------------------------------------------------------------------------
@@ -390,6 +494,7 @@ def derive_temperament_mbti(trait_means: Mapping[str, float]) -> dict[str, Any]:
         "auxiliary_traits": {
             "colloquial_snappiness": round(float(trait_means.get("COLLOQUIAL_SNAPPINESS", 50.0)), 2),
             "analogy_creativity": round(float(trait_means.get("ANALOGY_CREATIVITY", 50.0)), 2),
+            "epistemic_humility": round(float(trait_means.get("EPISTEMIC_HUMILITY", 50.0)), 2),
         },
     }
 
@@ -438,7 +543,7 @@ def compute_turn_studiolo_index(
     defect_probs: Mapping[str, float],
     static_metrics: Mapping[str, Any],
 ) -> dict[str, float]:
-    """Compute composite STUDIOLO_INDEX (0..100) from 7 quality scores, 7 defect nouls, and static checks."""
+    """Compute composite STUDIOLO_INDEX (0..100) from 12 quality scores, 8 defect nouls, and static checks."""
     if quality_scores:
         q_mean = sum(float(quality_scores[a]) for a in QUALITY_AXES if a in quality_scores) / max(
             1, sum(1 for a in QUALITY_AXES if a in quality_scores)

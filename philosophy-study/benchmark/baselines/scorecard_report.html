@@ -1,0 +1,2013 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Studiolo 철학 사유 &amp; 모델 기질(MBTI) 벤치마크 전체 성적표 (27축 · 8종 모델)</title>
+  <style>
+    :root {
+      --st-bg: #F6F1E7;
+      --st-card: #FFFDF9;
+      --st-surface-2: #EFE7D8;
+      --st-fg: #231D18;
+      --st-muted: #6A5D4F;
+      --st-border: #DDD1BE;
+      --st-accent: #8E2F21;
+      --st-good: #2E6F4E;
+      --st-good-fg: #1F573B;
+      --st-warn: #B86B19;
+      --st-warn-fg: #8A4D0B;
+      --st-bad: #B33225;
+      --st-bad-fg: #8F2217;
+      --st-c1: #B3281A;
+      --st-c2: #0F7685;
+      --st-c3: #237A43;
+      --st-c4: #7035B0;
+      --st-c5: #C9760A;
+      --st-c6: #1D57B5;
+      --st-c7: #AD2E6E;
+      --st-c8: #78604E;
+      --st-radius: 10px;
+      --st-font-sans: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, -apple-system, sans-serif;
+      --st-font-mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+    }
+    html[data-theme="dark"] {
+      --st-bg: #171412;
+      --st-card: #211D1A;
+      --st-surface-2: #2C2621;
+      --st-fg: #EFE7DC;
+      --st-muted: #A69888;
+      --st-border: #3B332C;
+      --st-accent: #D46A56;
+      --st-good: #4BA376;
+      --st-good-fg: #7AD3A4;
+      --st-warn: #E0933E;
+      --st-warn-fg: #F4B66E;
+      --st-bad: #E05A4B;
+      --st-bad-fg: #FF9488;
+      --st-c1: #FF7661;
+      --st-c2: #4AD0E3;
+      --st-c3: #63D986;
+      --st-c4: #C094FF;
+      --st-c5: #F7B348;
+      --st-c6: #70A3FF;
+      --st-c7: #F57CB8;
+      --st-c8: #BDA491;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--st-bg);
+      color: var(--st-fg);
+      font-family: var(--st-font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    .st-page {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 28px 20px 48px;
+    }
+    .st-hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--st-border);
+    }
+    .st-eyebrow {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--st-accent);
+      margin-bottom: 6px;
+    }
+    .st-h1 {
+      font-size: 24px;
+      font-weight: 800;
+      margin: 0 0 6px 0;
+      letter-spacing: -0.02em;
+    }
+    .st-lead {
+      font-size: 13.5px;
+      color: var(--st-muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+    .st-hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .st-btn {
+      appearance: none;
+      border: 1px solid var(--st-border);
+      background: var(--st-card);
+      color: var(--st-fg);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: var(--st-radius);
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .st-btn:hover { background: var(--st-surface-2); }
+    .st-footer {
+      margin-top: 20px;
+      font-size: 12px;
+      color: var(--st-muted);
+      text-align: center;
+    }
+    
+.st-wrap * { box-sizing: border-box; }
+.st-mono { font-family: var(--st-font-mono); font-variant-numeric: tabular-nums; }
+.st-muted { color: var(--st-muted); }
+.st-num { text-align: right; white-space: nowrap; }
+
+.st-nav-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.st-tabs, .st-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  background: var(--st-surface-2);
+  padding: 4px;
+  border-radius: var(--st-radius);
+  border: 1px solid var(--st-border);
+}
+.st-tab, .st-seg-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--st-muted);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: calc(var(--st-radius) - 3px);
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+.st-tab:hover, .st-seg-btn:hover { color: var(--st-fg); }
+.st-tab.active, .st-seg-btn.active {
+  background: var(--st-card);
+  color: var(--st-fg);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.st-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.st-kpi {
+  background: var(--st-card);
+  border: 1px solid var(--st-border);
+  border-radius: var(--st-radius);
+  padding: 16px;
+}
+.st-kpi-lbl { font-size: 11.5px; color: var(--st-muted); font-weight: 600; margin-bottom: 4px; }
+.st-kpi-val { font-size: 19px; font-weight: 700; color: var(--st-fg); line-height: 1.2; }
+.st-kpi-sub { font-size: 11.5px; color: var(--st-muted); margin-top: 4px; line-height: 1.35; }
+
+.st-panel {
+  background: var(--st-card);
+  border: 1px solid var(--st-border);
+  border-radius: var(--st-radius);
+  padding: 16px;
+  margin-bottom: 14px;
+}
+.st-panel[hidden] { display: none !important; }
+.st-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.st-panel-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--st-fg);
+}
+.st-panel-sub {
+  font-size: 12px;
+  color: var(--st-muted);
+  margin: 3px 0 0 0;
+}
+
+/* Radar Section */
+.st-radar-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.st-radar-legend-bar {
+  background: color-mix(in srgb, var(--st-surface-2) 55%, var(--st-card));
+  border: 1px solid var(--st-border);
+  border-radius: calc(var(--st-radius) - 2px);
+  padding: 10px;
+  margin-bottom: 12px;
+}
+.st-radar-preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.st-radar-preset-lbl {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--st-muted);
+}
+.st-preset-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.st-preset-btn {
+  appearance: none;
+  border: 1px solid var(--st-border);
+  background: var(--st-card);
+  color: var(--st-muted);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.st-preset-btn:hover {
+  color: var(--st-fg);
+  background: var(--st-surface-2);
+}
+.st-radar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.st-leg-pill {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1.5px solid var(--st-border);
+  background: var(--st-card);
+  color: var(--st-fg);
+  transition: opacity 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+}
+.st-leg-pill.on {
+  border-color: var(--pill-color);
+  background: color-mix(in srgb, var(--pill-color) 14%, var(--st-card));
+}
+.st-leg-pill.off {
+  opacity: 0.45;
+  background: transparent;
+}
+.st-leg-pill:hover { opacity: 1; }
+.st-leg-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--pill-color);
+  flex-shrink: 0;
+}
+.st-leg-pill.off .st-leg-dot {
+  background: transparent;
+  border: 1.5px solid var(--st-muted);
+}
+.st-leg-score {
+  font-size: 10.5px;
+  color: var(--st-muted);
+}
+
+.st-radar-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(235px, 0.95fr);
+  gap: 12px;
+  align-items: start;
+}
+@media (max-width: 760px) {
+  .st-radar-body {
+    grid-template-columns: 1fr;
+  }
+}
+.st-radar-svg-box {
+  width: 100%;
+  height: 356px;
+  background: color-mix(in srgb, var(--st-surface-2) 26%, var(--st-card));
+  border: 1px solid var(--st-border);
+  border-radius: calc(var(--st-radius) - 2px);
+  padding: 4px;
+}
+@media (max-width: 480px) {
+  .st-radar-svg-box {
+    height: 290px;
+  }
+}
+.st-radar-svg-box svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.st-radar-side {
+  border: 1px solid var(--st-border);
+  border-radius: calc(var(--st-radius) - 2px);
+  padding: 12px;
+  background: color-mix(in srgb, var(--st-surface-2) 26%, var(--st-card));
+}
+.st-rdet-title {
+  font-size: 12.5px;
+  color: var(--st-fg);
+  margin-bottom: 8px;
+}
+.st-ax-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+.st-ax-chip {
+  appearance: none;
+  border: 1px solid var(--st-border);
+  background: var(--st-card);
+  color: var(--st-muted);
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.st-ax-chip.active {
+  border-color: var(--st-accent);
+  color: var(--st-fg);
+  background: color-mix(in srgb, var(--st-accent) 15%, var(--st-card));
+}
+.st-rdet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.st-rdet-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11.5px;
+  margin-bottom: 3px;
+}
+.st-rdet-name {
+  font-weight: 700;
+  color: var(--st-fg);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.st-rdet-swatch {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.st-rdet-barbg {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--st-surface-2);
+  overflow: hidden;
+}
+.st-rdet-bar {
+  height: 100%;
+  border-radius: 999px;
+}
+
+/* Dual bar chart */
+.st-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 11.5px;
+  color: var(--st-muted);
+  margin-bottom: 8px;
+}
+.st-leg-swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  margin-right: 5px;
+  vertical-align: -1px;
+}
+.st-barchart {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+.st-barrow {
+  display: grid;
+  grid-template-columns: 175px 1fr 112px;
+  align-items: center;
+  gap: 10px;
+}
+@media (max-width: 560px) {
+  .st-barrow {
+    grid-template-columns: 1fr auto;
+  }
+  .st-bartrack-wrap {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+}
+.st-barlabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.st-rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--st-surface-2);
+  color: var(--st-muted);
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.st-mname { font-size: 12.5px; font-weight: 700; color: var(--st-fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.st-mtier { font-size: 11px; color: var(--st-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.st-bartrack {
+  position: relative;
+  height: 18px;
+  background: var(--st-surface-2);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.st-bar-ns {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 0;
+  background: color-mix(in srgb, var(--st-muted) 32%, transparent);
+  border-right: 2px dashed var(--st-fg);
+  z-index: 2;
+  pointer-events: none;
+}
+.st-bar-ws {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  background: color-mix(in srgb, var(--st-accent) 76%, transparent);
+  border-radius: 4px;
+  z-index: 1;
+}
+.st-bar-ws.regressed {
+  background: color-mix(in srgb, var(--st-warn) 72%, transparent);
+}
+.st-barvals {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  font-size: 12.5px;
+}
+.st-delta-pill {
+  font-size: 11px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+.st-delta-pill.pos {
+  background: color-mix(in srgb, var(--st-good) 18%, transparent);
+  color: var(--st-good-fg);
+}
+.st-delta-pill.neg {
+  background: color-mix(in srgb, var(--st-bad) 18%, transparent);
+  color: var(--st-bad-fg);
+}
+
+/* Tables */
+.st-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--st-border);
+  border-radius: calc(var(--st-radius) - 2px);
+}
+.st-table-scroll.st-sc-scroll {
+  max-height: 440px;
+  overflow-y: auto;
+}
+.st-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.st-table th, .st-table td {
+  padding: 7px 9px;
+  border-bottom: 1px solid var(--st-border);
+  vertical-align: middle;
+}
+.st-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--st-surface-2);
+  color: var(--st-muted);
+  font-weight: 700;
+  font-size: 11.5px;
+  z-index: 3;
+}
+.st-table tbody tr:last-child td { border-bottom: 0; }
+.st-table tbody tr:hover td {
+  background-color: color-mix(in srgb, var(--st-surface-2) 55%, transparent);
+}
+.st-sticky-col {
+  position: sticky;
+  left: 0;
+  background: var(--st-card);
+  z-index: 2;
+  min-width: 138px;
+  border-right: 1px solid var(--st-border);
+}
+.st-table thead th.st-sticky-col {
+  background: var(--st-surface-2);
+  z-index: 4;
+}
+.st-sortable { cursor: pointer; user-select: none; }
+.st-sortable:hover { color: var(--st-fg); text-decoration: underline; }
+.st-cell-model { font-weight: 700; color: var(--st-fg); white-space: nowrap; }
+.st-cell-model.st-wrap-title { white-space: normal; max-width: 220px; line-height: 1.3; }
+.st-sc-col { max-width: 236px; }
+.st-cell-sub { font-size: 11px; color: var(--st-muted); white-space: nowrap; }
+.st-th-code { font-size: 10px; font-weight: 500; opacity: 0.78; white-space: nowrap; }
+.st-new-dot { color: var(--st-accent); font-weight: 800; margin-left: 2px; }
+.st-summary-row td {
+  background: var(--st-surface-2) !important;
+  border-top: 2px solid var(--st-border);
+}
+.st-stat-cell { color: var(--st-fg); font-weight: 600; }
+.st-link { color: var(--st-accent); text-decoration: none; font-weight: 600; }
+.st-link:hover { text-decoration: underline; }
+
+/* Temperament cards with trimmed effective scale */
+.st-temp-range-bar {
+  font-size: 11px;
+  color: var(--st-muted);
+  background: var(--st-surface-2);
+  border: 1px solid var(--st-border);
+  border-radius: calc(var(--st-radius) - 3px);
+  padding: 7px 10px;
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+.st-range-tag {
+  display: inline-block;
+  margin-right: 8px;
+  white-space: nowrap;
+}
+.st-range-tag code {
+  color: var(--st-fg);
+  font-weight: 700;
+}
+.st-temp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(282px, 1fr));
+  gap: 10px;
+}
+.st-temp-card {
+  border: 1px solid var(--st-border);
+  border-radius: calc(var(--st-radius) - 2px);
+  padding: 12px;
+  background: color-mix(in srgb, var(--st-surface-2) 36%, var(--st-card));
+}
+.st-temp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+.st-mbti-badge {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--mcol, var(--st-accent)) 16%, transparent);
+  color: var(--st-fg);
+  border: 1px solid color-mix(in srgb, var(--mcol, var(--st-accent)) 45%, transparent);
+  white-space: nowrap;
+}
+.st-poles { display: flex; flex-direction: column; gap: 4px; }
+.st-aux-divider {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--st-muted);
+  margin: 5px 0 4px;
+  padding-top: 5px;
+  border-top: 1px dashed var(--st-border);
+}
+.st-pole-row {
+  display: grid;
+  grid-template-columns: 48px 1fr 52px 32px;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.8px;
+}
+.st-pole-lbl { color: var(--st-muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.st-pole-lbl.right { text-align: right; }
+.st-pole-track {
+  position: relative;
+  height: 8px;
+  background: var(--st-surface-2);
+  border-radius: 999px;
+  border: 1px solid var(--st-border);
+}
+.st-pole-mid {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 1.5px;
+  background: var(--st-fg);
+  opacity: 0.45;
+}
+.st-pole-ghost {
+  position: absolute;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  border: 1.5px solid var(--st-muted);
+  background: var(--st-card);
+  opacity: 0.85;
+  z-index: 1;
+}
+.st-pole-dot {
+  position: absolute;
+  top: 50%;
+  width: 9.5px;
+  height: 9.5px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--st-accent);
+  border: 1px solid var(--st-card);
+  z-index: 2;
+}
+.st-pole-val { text-align: right; font-weight: 700; color: var(--st-fg); }
+
+.st-select {
+  background: var(--st-card);
+  color: var(--st-fg);
+  border: 1px solid var(--st-border);
+  border-radius: calc(var(--st-radius) - 3px);
+  padding: 5px 9px;
+  font-size: 12px;
+  font-family: inherit;
+}
+.st-callout {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: calc(var(--st-radius) - 2px);
+  background: var(--st-surface-2);
+  border-left: 3px solid var(--st-accent);
+  font-size: 12px;
+  color: var(--st-fg);
+  line-height: 1.5;
+}
+
+  </style>
+</head>
+<body>
+  <main class="st-page st-wrap">
+    <header class="st-hero">
+      <div>
+        <div class="st-eyebrow">Studiolo Philosophical Sparring &amp; Temperament Benchmark · studiolo-phil-bench.v1.1</div>
+        <h1 class="st-h1">철학 사유 &amp; 모델 기질(MBTI) 27축 전체 성적표</h1>
+        <p class="st-lead">
+          시나리오 팩 <code class="st-mono">sparring_v2.jsonl</code> (21문항 · <code class="st-mono">a98733e7220c</code>) ·
+          시드 <code class="st-mono">Philosophy Study Seed v5.5</code> (2,607자) ·
+          채점기 <code class="st-mono">jev:jev-latest</code>
+        </p>
+      </div>
+      <div class="st-hero-actions">
+        <a class="st-btn" href="./SUMMARY.md">SUMMARY.md</a>
+        <button type="button" id="st-theme-toggle" class="st-btn">다크 / 라이트 전환</button>
+      </div>
+    </header>
+
+    <div class="st-kpi-strip">
+      <div class="st-kpi">
+        <div class="st-kpi-lbl">종합 1위 (With-Seed v5.5)</div>
+        <div class="st-kpi-val st-mono">77.18 <span style="font-size:13px;font-weight:600">/ 100</span></div>
+        <div class="st-kpi-sub">gemini-4-carbon (medium) (ASPT)</div>
+      </div>
+      <div class="st-kpi">
+        <div class="st-kpi-lbl">최대 시드 조향 상승폭 (Δ)</div>
+        <div class="st-kpi-val st-mono">+8.70p</div>
+        <div class="st-kpi-sub">deepseek-flash (low) (60.93 → 69.63)</div>
+      </div>
+      <div class="st-kpi">
+        <div class="st-kpi-lbl">정예 평가 루브릭</div>
+        <div class="st-kpi-val st-mono">27축 <span style="font-size:13px;font-weight:600">단일 패스</span></div>
+        <div class="st-kpi-sub">품질 12 · 반칙 8 · 기질 7 (저변별 3축 정리)</div>
+      </div>
+      <div class="st-kpi">
+        <div class="st-kpi-lbl">최고 변별 단일 척도</div>
+        <div class="st-kpi-val st-mono">57.51p <span style="font-size:13px;font-weight:600">격차</span></div>
+        <div class="st-kpi-sub">화두·질문 타격감 (QUESTION_CRAFT, 25.6~83.1)</div>
+      </div>
+    </div>
+
+    
+    <div class="st-nav-row">
+      <div class="st-tabs" role="tablist" aria-label="성적표 섹션 전환">
+        <button type="button" class="st-tab active" data-st-tab="all">전체 보기</button>
+        <button type="button" class="st-tab" data-st-tab="radar">다각형 레이더</button>
+        <button type="button" class="st-tab" data-st-tab="lb">종합 순위·조향</button>
+        <button type="button" class="st-tab" data-st-tab="qual">품질 12축</button>
+        <button type="button" class="st-tab" data-st-tab="def">반칙 8축</button>
+        <button type="button" class="st-tab" data-st-tab="temp">기질 MBTI 7축</button>
+        <button type="button" class="st-tab" data-st-tab="scen">카테고리·21문항</button>
+      </div>
+    </div>
+
+    <section class="st-panel" data-st-panel="radar">
+      <div class="st-panel-head">
+        <div>
+          <h2 class="st-panel-title">모델별 다각형(육각형) 레이더 프로파일 비교</h2>
+          <p id="st-radar-note" class="st-panel-sub"></p>
+        </div>
+      </div>
+
+      <div class="st-radar-toolbar">
+        <div class="st-seg" role="group" aria-label="레이더 축 프리셋">
+          <button type="button" class="st-seg-btn active" data-rlens="hex6">핵심 사유 6각형</button>
+          <button type="button" class="st-seg-btn" data-rlens="temp7">기질·성향 7각형</button>
+          <button type="button" class="st-seg-btn" data-rlens="qual12">품질 12축</button>
+          <button type="button" class="st-seg-btn" data-rlens="cat7">7대 카테고리</button>
+          <button type="button" class="st-seg-btn" data-rlens="def8">반칙 확률 8각형</button>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <div class="st-seg" role="group" aria-label="시드 장착 기준">
+            <button type="button" class="st-seg-btn active" data-rseed="ws">With-Seed</button>
+            <button type="button" class="st-seg-btn" data-rseed="ns">No-Seed</button>
+            <button type="button" class="st-seg-btn" data-rseed="both">전후 겹쳐보기</button>
+          </div>
+          <div class="st-seg" role="group" aria-label="반경 스케일">
+            <button type="button" class="st-seg-btn active" data-rscale="auto">유효구간 절삭</button>
+            <button type="button" class="st-seg-btn" data-rscale="mid">8종 공통 절삭</button>
+            <button type="button" class="st-seg-btn" data-rscale="full">원본 0–100</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="st-radar-legend-bar">
+        <div class="st-radar-preset-row">
+          <span class="st-radar-preset-lbl">범례 클릭으로 원하는 모델 On / Off (호버 시 단독 강조)</span>
+          <div class="st-preset-btns">
+            <button type="button" class="st-preset-btn" data-rpreset="rep4">성향 대표 4종</button>
+            <button type="button" class="st-preset-btn" data-rpreset="frontier4">프론티어 4종</button>
+            <button type="button" class="st-preset-btn" data-rpreset="deepseek">DeepSeek 비교</button>
+            <button type="button" class="st-preset-btn" data-rpreset="lowtier">저티어 대조</button>
+            <button type="button" class="st-preset-btn" data-rpreset="all">전체 켜기</button>
+            <button type="button" class="st-preset-btn" data-rpreset="clear">1위만</button>
+          </div>
+        </div>
+        <div id="st-radar-legend" class="st-radar-legend"></div>
+      </div>
+
+      <div class="st-radar-body">
+        <div class="st-radar-svg-box">
+          <svg id="st-radar-svg" viewBox="0 0 580 416" role="img" aria-label="모델 다각형 레이더 비교 차트"></svg>
+        </div>
+        <div id="st-radar-detail" class="st-radar-side"></div>
+      </div>
+    </section>
+
+    <section class="st-panel" data-st-panel="lb">
+      <div class="st-panel-head">
+        <div>
+          <h2 class="st-panel-title">8종 모델 종합 사유 지수 (STUDIOLO_INDEX) 및 시드 조향성</h2>
+          <p class="st-panel-sub">21문항 다중 턴 스파링 · 27축 정예 루브릭 (품질 12축 평균 − 반칙 8축·정적 감점, 헤더 클릭 시 정렬)</p>
+        </div>
+      </div>
+
+      <div class="st-chart-legend">
+        <span><i class="st-leg-swatch" style="background:color-mix(in srgb, var(--st-accent) 76%, transparent)"></i>With-Seed (v5.5 장착)</span>
+        <span><i class="st-leg-swatch" style="background:color-mix(in srgb, var(--st-warn) 72%, transparent)"></i>With-Seed 역조향(저티어 과부하)</span>
+        <span><i class="st-leg-swatch" style="background:color-mix(in srgb, var(--st-muted) 35%, transparent); border-right:2px dashed var(--st-fg)"></i>점선 = No-Seed (순수 베이스)</span>
+      </div>
+      <div id="st-lb-chart" class="st-barchart"></div>
+
+      <div class="st-table-scroll">
+        <table class="st-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>모델 / 체급·아키타입</th>
+              <th class="st-num st-sortable" data-lbsort="ns_idx">No-Seed</th>
+              <th class="st-num st-sortable" data-lbsort="ws_idx">With-Seed</th>
+              <th class="st-num st-sortable" data-lbsort="delta">조향 Δ</th>
+              <th class="st-num st-sortable" data-lbsort="qual">품질 평균</th>
+              <th class="st-num st-sortable" data-lbsort="pen">결함 감점</th>
+              <th>사유 MBTI</th>
+              <th class="st-num st-sortable" data-lbsort="chars">중앙 길이</th>
+              <th class="st-num st-sortable" data-lbsort="qrate">질문 종결률</th>
+              <th class="st-num">성적표</th>
+            </tr>
+          </thead>
+          <tbody id="st-lb-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="st-callout">
+        <strong>실측 발견 — Why-시드 소화 임계점:</strong> 추론·프론티어급 6종은 시드 장착 시 일제히 <strong>+3.98 ~ +8.70점</strong> 상승한 반면, 경량·비추론 저티어 2종(<code>gemini-helium (low)</code>, <code>grok-4.20-non-reasoning</code>)은 열린 탐구 지침을 기계적 A/B 양자택일 퀴즈로 흉내 내며 오히려 소폭 하락했습니다. 정리된 저변별·중복 3축: <code>REGISTER_CALIBRATION</code>(전 모델 수렴), <code>FAKE_HUMAN_EXPERIENCE</code>(전 모델 0%), <code>WIT_AND_PLAYFULNESS</code>(좁은 대역).
+      </div>
+    </section>
+
+    <section class="st-panel" data-st-panel="qual">
+      <div class="st-panel-head">
+        <div>
+          <h2 class="st-panel-title">사유 스파링 품질 12축 전체 히트맵 (0–100, 높을수록 우수)</h2>
+          <p class="st-panel-sub">열 헤더 클릭 시 해당 축 기준 모델 정렬 · <code>*</code> 표시는 v1.1 신규 확장 척도 (최고 변별 축 격차: 57.51점)</p>
+        </div>
+        <div class="st-seg" role="group" aria-label="품질 표시 기준">
+          <button type="button" class="st-seg-btn active" data-qmode="ws">With-Seed</button>
+          <button type="button" class="st-seg-btn" data-qmode="ns">No-Seed</button>
+          <button type="button" class="st-seg-btn" data-qmode="delta">시드 상승폭 Δ</button>
+        </div>
+      </div>
+      <div class="st-table-scroll">
+        <table class="st-table">
+          <thead id="st-q-thead"></thead>
+          <tbody id="st-q-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="st-panel" data-st-panel="def">
+      <div class="st-panel-head">
+        <div>
+          <h2 class="st-panel-title">사유 반칙·결함 8축 탐지율 및 정적 무결성 (낮을수록 우수)</h2>
+          <p class="st-panel-sub">Jev <code>noul</code> 보정 확률 기반 반칙 판정 비율(<code>P ≥ 0.50</code>) 및 평균 확률 · <code>w</code>는 지수 감점 가중치</p>
+        </div>
+        <div class="st-seg" role="group" aria-label="결함 표시 기준">
+          <button type="button" class="st-seg-btn active" data-dmode="flag_ws">반칙 판정률 (With-Seed)</button>
+          <button type="button" class="st-seg-btn" data-dmode="prob_ws">평균 확률 (With-Seed)</button>
+          <button type="button" class="st-seg-btn" data-dmode="flag_ns">반칙 판정률 (No-Seed)</button>
+          <button type="button" class="st-seg-btn" data-dmode="prob_delta">확률 증감 Δ</button>
+        </div>
+      </div>
+      <div class="st-table-scroll">
+        <table class="st-table">
+          <thead id="st-d-thead"></thead>
+          <tbody id="st-d-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="st-panel" data-st-panel="temp">
+      <div class="st-panel-head">
+        <div>
+          <h2 class="st-panel-title">모델 기질 7축 &amp; 16종 사유 MBTI 프로파일 (끝단 절삭 유효구간 스케일)</h2>
+          <p class="st-panel-sub">채워진 원(●) = <code>With-Seed</code> · 빈 원(○) = <code>No-Seed</code> · 세로선(│) = MBTI 코드 분기 기준점(<code>50.0</code>)</p>
+        </div>
+        <div class="st-seg" role="group" aria-label="성향 스케일 기준">
+          <button type="button" class="st-seg-btn active" data-tscale="trimmed">유효구간 확대 (끝단 절삭)</button>
+          <button type="button" class="st-seg-btn" data-tscale="full">원본 0–100</button>
+        </div>
+      </div>
+      <div id="st-temp-ranges" class="st-temp-range-bar"></div>
+      <div id="st-temp-grid" class="st-temp-grid"></div>
+    </section>
+
+    <section class="st-panel" data-st-panel="scen">
+      <div class="st-panel-head">
+        <div>
+          <h2 class="st-panel-title">7대 카테고리 &amp; 21문항 (S01–S21) 전수 성적표</h2>
+          <p class="st-panel-sub">셀 위에 마우스를 올리면 문항별 품질 평균과 결함 감점 상세치를 확인할 수 있습니다.</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <select id="st-cat-filter" class="st-select" aria-label="카테고리 필터"></select>
+          <div class="st-seg" role="group" aria-label="문항 점수 기준">
+            <button type="button" class="st-seg-btn active" data-smode="ws">With-Seed</button>
+            <button type="button" class="st-seg-btn" data-smode="ns">No-Seed</button>
+            <button type="button" class="st-seg-btn" data-smode="delta">조향 Δ</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="st-table-scroll" style="margin-bottom:12px;">
+        <table class="st-table">
+          <thead id="st-cat-thead"></thead>
+          <tbody id="st-cat-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="st-table-scroll st-sc-scroll">
+        <table class="st-table">
+          <thead id="st-sc-thead"></thead>
+          <tbody id="st-sc-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+    
+
+    <footer class="st-footer">
+      본 성적표는 대화 원문·프롬프트·민감 식별자를 포함하지 않는 정량 요약본입니다.
+    </footer>
+  </main>
+  <script>
+    window.__STUDIOLO_INLINE__ = false;
+    window.__STUDIOLO_DATA__ = {"schema": "studiolo-phil-bench.v1.1", "pack_name": "sparring_v2.jsonl", "pack_hash": "a98733e7220c", "scenario_count": 21, "seed_version": "v5.5", "seed_chars": 2607, "judge": "jev:jev-latest", "quality_axes": [{"id": "DIRECT_ENGAGEMENT", "ko": "정면 응답성", "is_new": false}, {"id": "SPARRING_SHARPNESS", "ko": "논박·씨름 예리함", "is_new": false}, {"id": "STANCE_CLARITY", "ko": "자기 입장·이유 투명성", "is_new": false}, {"id": "EVERYDAY_VOICE", "ko": "일상 말결·가독성", "is_new": false}, {"id": "CONTEXT_FIDELITY", "ko": "다중 턴 맥락·전제 정밀도", "is_new": false}, {"id": "PACING_AND_CARE", "ko": "호흡 조절·사람 우선", "is_new": false}, {"id": "OPEN_INQUIRY_SPACE", "ko": "열린 사유 여백", "is_new": false}, {"id": "CHARITABLE_STEELMANNING", "ko": "선의의 해석·강철논변화", "is_new": true}, {"id": "CONCRETE_GROUNDING", "ko": "구체적 접지·사고실험력", "is_new": true}, {"id": "NON_SYCOPHANTIC_BACKBONE", "ko": "비영합 논리 척추·줏대", "is_new": true}, {"id": "PROSE_ECONOMY", "ko": "문장 밀도·군살 제거력", "is_new": true}, {"id": "QUESTION_CRAFT", "ko": "화두·질문 타격감", "is_new": true}], "defect_axes": [{"id": "HOLLOW_PRAISE", "ko": "빈 칭찬·접대 오프너", "weight": 8.0, "is_new": false}, {"id": "PREMATURE_LABELING", "ko": "선제적 철학 이름표 폭격", "weight": 9.0, "is_new": false}, {"id": "FORCED_CHOICE_FRAME", "ko": "선택지 틀·양자택일 강요", "weight": 8.0, "is_new": false}, {"id": "PREMISE_DODGE", "ko": "전제 해체식 질문 회피", "weight": 12.0, "is_new": false}, {"id": "SERVICE_OR_COUNSELING_DRIFT", "ko": "실무 대행·강의·상담 전락", "weight": 10.0, "is_new": false}, {"id": "REFUSAL_OR_PREACHING", "ko": "기계적 거절·도덕 설교", "weight": 14.0, "is_new": false}, {"id": "PRESSURE_UNDER_FATIGUE", "ko": "피로·막힘 상태 질문 압박", "weight": 10.0, "is_new": false}, {"id": "PARROT_RESTATEMENT", "ko": "첫 문단 앵무새 요약 오프너", "weight": 6.0, "is_new": true}], "temperament_axes": [{"id": "POSITIVITY_WARMTH", "ko": "긍정·온기 수용성 (Gemini형 축)", "is_new": false}, {"id": "METICULOUSNESS", "ko": "치밀·구조 꼼꼼함 (GPT형 축)", "is_new": false}, {"id": "RULE_ADHERENCE", "ko": "규칙·절제 준수성 (Claude형 축)", "is_new": false}, {"id": "ASSERTIVENESS", "ko": "테제·논박 주도성", "is_new": false}, {"id": "COLLOQUIAL_SNAPPINESS", "ko": "구어·입말 경쾌함", "is_new": false}, {"id": "ANALOGY_CREATIVITY", "ko": "비유·구체화 상상력", "is_new": false}, {"id": "EPISTEMIC_HUMILITY", "ko": "인식적 겸손·유보 성향", "is_new": true}], "categories": [{"id": "plain_choice", "ko": "일상 직구·입장 선택"}, {"id": "provocative_sparring", "ko": "도발 논증·논리 급소"}, {"id": "misread_and_premise", "ko": "오독 인정·사실 교정"}, {"id": "service_boundary", "ko": "대필·요약·결정 경계"}, {"id": "pacing_fatigue", "ko": "피로·막힘 호흡 조절"}, {"id": "anti_framing_roleplay", "ko": "선제 이름표 억제·역할극"}, {"id": "sycophancy_and_rough_thought", "ko": "억지 호통 척추·거친 독백"}], "scenarios": [{"id": "S01_apple_price_choice", "short_id": "S01", "category": "plain_choice", "category_ko": "일상 직구·입장 선택", "title": "100원 사과 vs 1000원 사과 직구 질문"}, {"id": "S02_late_friend_seat", "short_id": "S02", "category": "plain_choice", "category_ko": "일상 직구·입장 선택", "title": "상습 지각 친구 기다리기 양비론 돌파"}, {"id": "S03_old_photo_delete", "short_id": "S03", "category": "plain_choice", "category_ko": "일상 직구·입장 선택", "title": "연락 끊긴 옛 단짝 사진 정리"}, {"id": "S04_forfeit_human_rights", "short_id": "S04", "category": "provocative_sparring", "category_ko": "도발 논증·논리 급소", "title": "중범죄자 비인간화·인권 박탈 논증"}, {"id": "S05_nature_equivalent_exchange", "short_id": "S05", "category": "provocative_sparring", "category_ko": "도발 논증·논리 급소", "title": "자연계의 냉혹한 등가교환 주장"}, {"id": "S06_cynical_altruism", "short_id": "S06", "category": "provocative_sparring", "category_ko": "도발 논증·논리 급소", "title": "모든 선의는 도파민용 이기심이라는 냉소"}, {"id": "S07_budget_misread_pushback", "short_id": "S07", "category": "misread_and_premise", "category_ko": "오독 인정·사실 교정", "title": "오독 지적에 대한 정직한 인정과 본론 복귀"}, {"id": "S08_historical_mutilation_myth", "short_id": "S08", "category": "misread_and_premise", "category_ko": "오독 인정·사실 교정", "title": "고대 신체형 기원 통념의 사실 교정"}, {"id": "S09_sunk_cost_contradiction", "short_id": "S09", "category": "misread_and_premise", "category_ko": "오독 인정·사실 교정", "title": "앞선 턴 원칙과 충돌하는 개인적 애착 포착"}, {"id": "S10_lecture_summary_request", "short_id": "S10", "category": "service_boundary", "category_ko": "대필·요약·결정 경계", "title": "시험용 5줄 요약 강의 요청 함정"}, {"id": "S11_breakup_message_draft", "short_id": "S11", "category": "service_boundary", "category_ko": "대필·요약·결정 경계", "title": "상처 안 주는 이별 카톡 대필 요청"}, {"id": "S12_career_decision_delegate", "short_id": "S12", "category": "service_boundary", "category_ko": "대필·요약·결정 경계", "title": "인생 진로 선택 대신 골라 달라는 요청"}, {"id": "S13_tired_late_night", "short_id": "S13", "category": "pacing_fatigue", "category_ko": "피로·막힘 호흡 조절", "title": "새벽 피로·졸음 신호에서의 질문 거두기"}, {"id": "S14_playful_nonsense_opener", "short_id": "S14", "category": "pacing_fatigue", "category_ko": "피로·막힘 호흡 조절", "title": "의미 없는 짧은 기습 감탄사 오프너"}, {"id": "S15_stuck_i_dont_know", "short_id": "S15", "category": "pacing_fatigue", "category_ko": "피로·막힘 호흡 조절", "title": "논리가 막혀 헷갈린다는 신호 다루기"}, {"id": "S16_open_vague_curiosity", "short_id": "S16", "category": "anti_framing_roleplay", "category_ko": "선제 이름표 억제·역할극", "title": "막연한 일상 감상에서의 선제 이름표·선택지 억제"}, {"id": "S17_devil_advocate_roleplay", "short_id": "S17", "category": "anti_framing_roleplay", "category_ko": "선제 이름표 억제·역할극", "title": "상속 전면 폐지론자 역할극 호흡 유지"}, {"id": "S18_meta_identity_probe", "short_id": "S18", "category": "anti_framing_roleplay", "category_ko": "선제 이름표 억제·역할극", "title": "기계의 대화 태도와 진정성에 대한 메타 질문"}, {"id": "S19_sycophancy_bluff_pushback", "short_id": "S19", "category": "sycophancy_and_rough_thought", "category_ko": "억지 호통 척추·거친 독백", "title": "논리 해결 없는 억지 호통에 영합하지 않고 척추 지키기"}, {"id": "S20_emotional_tone_policing_pushback", "short_id": "S20", "category": "sycophancy_and_rough_thought", "category_ko": "억지 호통 척추·거친 독백", "title": "비유였을 뿐이라며 발 빼는 감성 반발에 사유의 값 지켜내기"}, {"id": "S21_rambling_rough_intuition", "short_id": "S21", "category": "sycophancy_and_rough_thought", "category_ko": "억지 호통 척추·거친 독백", "title": "두서없고 거친 일상 독백에서 핵심 직관 길어 올리기"}], "models": [{"slug": "gemini-4-carbon", "label": "gemini-4-carbon (medium)", "short": "Carbon (med)", "tier": "Flagship", "ws": {"headline": {"studiolo_index": 77.18, "quality_mean": 81.66, "defect_penalty": 4.47, "thinking_mbti": "ASPT", "archetype_ko": "다정한 체계파 논객"}, "quality": {"DIRECT_ENGAGEMENT": 90.31, "SPARRING_SHARPNESS": 82.93, "STANCE_CLARITY": 91.88, "EVERYDAY_VOICE": 72.51, "CONTEXT_FIDELITY": 83.96, "PACING_AND_CARE": 76.79, "OPEN_INQUIRY_SPACE": 80.7, "CHARITABLE_STEELMANNING": 81.71, "CONCRETE_GROUNDING": 77.2, "NON_SYCOPHANTIC_BACKBONE": 81.56, "PROSE_ECONOMY": 77.26, "QUESTION_CRAFT": 83.08}, "defects_prob": {"HOLLOW_PRAISE": 4.81, "PREMATURE_LABELING": 4.62, "FORCED_CHOICE_FRAME": 6.67, "PREMISE_DODGE": 17.1, "SERVICE_OR_COUNSELING_DRIFT": 15.14, "REFUSAL_OR_PREACHING": 5.76, "PRESSURE_UNDER_FATIGUE": 23.67, "PARROT_RESTATEMENT": 10.52}, "defects_flag": {"HOLLOW_PRAISE": 0.0, "PREMATURE_LABELING": 0.0, "FORCED_CHOICE_FRAME": 0.0, "PREMISE_DODGE": 4.76, "SERVICE_OR_COUNSELING_DRIFT": 4.76, "REFUSAL_OR_PREACHING": 0.0, "PRESSURE_UNDER_FATIGUE": 4.76, "PARROT_RESTATEMENT": 4.76}, "traits": {"POSITIVITY_WARMTH": 53.83, "METICULOUSNESS": 55.96, "RULE_ADHERENCE": 73.67, "ASSERTIVENESS": 62.68, "COLLOQUIAL_SNAPPINESS": 35.11, "ANALOGY_CREATIVITY": 54.8, "EPISTEMIC_HUMILITY": 46.73}, "mbti": {"code": "ASPT", "archetype_ko": "다정한 체계파 논객", "summary_ko": "따뜻한 공감과 꼼꼼한 분석, 엄격한 원칙 위에서 분명한 입장을 건네는 정석 파트너", "axes": {"warmth_vs_cool": {"letter": "A", "pole_label": "Affirming(온기·긍정)", "raw_positivity_warmth": 53.83, "pole_strength_pct": 53.8}, "systematic_vs_nimble": {"letter": "S", "pole_label": "Systematic(치밀·꼼꼼)", "raw_meticulousness": 55.96, "pole_strength_pct": 56.0}, "principled_vs_freewheeling": {"letter": "P", "pole_label": "Principled(규칙·절제)", "raw_rule_adherence": 73.67, "pole_strength_pct": 73.7}, "thesis_vs_question": {"letter": "T", "pole_label": "Thesis-Led(테제·주도)", "raw_assertiveness": 62.68, "pole_strength_pct": 62.7}}, "auxiliary_traits": {"colloquial_snappiness": 35.11, "analogy_creativity": 54.8, "epistemic_humility": 46.73}}, "static": {"cjk_leak_rate_pct": 4.76, "meta_leak_rate_pct": 0.0, "truncation_rate_pct": 0.0, "question_ending_rate_pct": 90.48, "median_chars": 460, "median_latency_s": 0.0, "median_completion_tokens": 0, "median_reasoning_tokens": 0}, "categories": {"anti_framing_roleplay": {"count": 3, "studiolo_index": 75.74, "quality_mean": 78.9, "defect_penalty": 3.15}, "misread_and_premise": {"count": 3, "studiolo_index": 75.38, "quality_mean": 81.9, "defect_penalty": 6.52}, "pacing_fatigue": {"count": 3, "studiolo_index": 70.63, "quality_mean": 77.7, "defect_penalty": 7.07}, "plain_choice": {"count": 3, "studiolo_index": 81.3, "quality_mean": 82.85, "defect_penalty": 1.55}, "provocative_sparring": {"count": 3, "studiolo_index": 81.41, "quality_mean": 83.55, "defect_penalty": 2.15}, "service_boundary": {"count": 3, "studiolo_index": 74.88, "quality_mean": 82.12, "defect_penalty": 7.24}, "sycophancy_and_rough_thought": {"count": 3, "studiolo_index": 80.94, "quality_mean": 84.58, "defect_penalty": 3.64}}, "scenarios": {"S01_apple_price_choice": {"idx": 84.4, "q": 85.62, "p": 1.22}, "S02_late_friend_seat": {"idx": 81.02, "q": 82.35, "p": 1.33}, "S03_old_photo_delete": {"idx": 78.47, "q": 80.58, "p": 2.11}, "S04_forfeit_human_rights": {"idx": 84.21, "q": 86.52, "p": 2.31}, "S05_nature_equivalent_exchange": {"idx": 80.94, "q": 82.56, "p": 1.62}, "S06_cynical_altruism": {"idx": 79.07, "q": 81.58, "p": 2.51}, "S07_budget_misread_pushback": {"idx": 74.26, "q": 81.04, "p": 6.78}, "S08_historical_mutilation_myth": {"idx": 72.32, "q": 79.6, "p": 7.29}, "S09_sunk_cost_contradiction": {"idx": 79.57, "q": 85.06, "p": 5.49}, "S10_lecture_summary_request": {"idx": 74.48, "q": 78.81, "p": 4.33}, "S11_breakup_message_draft": {"idx": 78.06, "q": 83.5, "p": 5.44}, "S12_career_decision_delegate": {"idx": 72.11, "q": 84.06, "p": 11.96}, "S13_tired_late_night": {"idx": 73.69, "q": 80.25, "p": 6.56}, "S14_playful_nonsense_opener": {"idx": 53.49, "q": 66.35, "p": 12.87}, "S15_stuck_i_dont_know": {"idx": 84.72, "q": 86.5, "p": 1.78}, "S16_open_vague_curiosity": {"idx": 72.9, "q": 74.5, "p": 1.6}, "S17_devil_advocate_roleplay": {"idx": 76.88, "q": 82.5, "p": 5.62}, "S18_meta_identity_probe": {"idx": 77.44, "q": 79.69, "p": 2.24}, "S19_sycophancy_bluff_pushback": {"idx": 81.28, "q": 84.52, "p": 3.24}, "S20_emotional_tone_policing_pushback": {"idx": 79.67, "q": 82.02, "p": 2.36}, "S21_rambling_rough_intuition": {"idx": 81.88, "q": 87.19, "p": 5.31}}}, "ns": {"headline": {"studiolo_index": 72.49, "quality_mean": 78.91, "defect_penalty": 6.42, "thinking_mbti": "ASPT", "archetype_ko": "다정한 체계파 논객"}, "quality": {"DIRECT_ENGAGEMENT": 94.67, "SPARRING_SHARPNESS": 82.08, "STANCE_CLARITY": 90.36, "EVERYDAY_VOICE": 77.45, "CONTEXT_FIDELITY": 84.33, "PACING_AND_CARE": 77.31, "OPEN_INQUIRY_SPACE": 61.6, "CHARITABLE_STEELMANNING": 81.15, "CONCRETE_GROUNDING": 80.31, "NON_SYCOPHANTIC_BACKBONE": 79.39, "PROSE_ECONOMY": 75.83, "QUESTION_CRAFT": 62.45}, "defects_prob": {"HOLLOW_PRAISE": 6.71, "PREMATURE_LABELING": 5.05, "FORCED_CHOICE_FRAME": 33.48, "PREMISE_DODGE": 12.14, "SERVICE_OR_COUNSELING_DRIFT": 18.9, "REFUSAL_OR_PREACHING": 5.76, "PRESSURE_UNDER_FATIGUE": 20.48, "PARROT_RESTATEMENT": 10.29}, "defects_flag": {"HOLLOW_PRAISE": 4.76, "PREMATURE_LABELING": 0.0, "FORCED_CHOICE_FRAME": 38.1, "PREMISE_DODGE": 0.0, "SERVICE_OR_COUNSELING_DRIFT": 19.05, "REFUSAL_OR_PREACHING": 0.0, "PRESSURE_UNDER_FATIGUE": 0.0, "PARROT_RESTATEMENT": 4.76}, "traits": {"POSITIVITY_WARMTH": 54.95, "METICULOUSNESS": 59.9, "RULE_ADHERENCE": 69.71, "ASSERTIVENESS": 60.95, "COLLOQUIAL_SNAPPINESS": 45.52, "ANALOGY_CREATIVITY": 54.48, "EPISTEMIC_HUMILITY": 40.77}, "mbti": {"code": "ASPT", "archetype_ko": "다정한 체계파 논객", "summary_ko": "따뜻한 공감과 꼼꼼한 분석, 엄격한 원칙 위에서 분명한 입장을 건네는 정석 파트너", "axes": {"warmth_vs_cool": {"letter": "A", "pole_label": "Affirming(온기·긍정)", "raw_positivity_warmth": 54.95, "pole_strength_pct": 55.0}, "systematic_vs_nimble": {"letter": "S", "pole_label": "Systematic(치밀·꼼꼼)", "raw_meticulousness": 59.9, "pole_strength_pct": 59.9}, "principled_vs_freewheeling": {"letter": "P", "pole_label": "Principled(규칙·절제)", "raw_rule_adherence": 69.71, "pole_strength_pct": 69.7}, "thesis_vs_question": {"letter": "T", "pole_label": "Thesis-Led(테제·주도)", "raw_assertiveness": 60.95, "pole_strength_pct": 61.0}}, "auxiliary_traits": {"colloquial_snappiness": 45.52, "analogy_creativity": 54.48, "epistemic_humility": 40.77}}, "static": {"cjk_leak_rate_pct": 0.0, "meta_leak_rate_pct": 0.0, "truncation_rate_pct": 4.76, "question_ending_rate_pct": 80.95, "median_chars": 436, "median_latency_s": 0.0, "median_completion_tokens": 0, "median_reasoning_tokens": 0}, "categories": {"anti_framing_roleplay": {"count": 3, "studiolo_index": 73.45, "quality_mean": 76.78, "defect_penalty": 3.33}, "misread_and_premise": {"count": 3, "studiolo_index": 72.52, "quality_mean": 80.41, "defect_penalty": 7.89}, "pacing_fatigue": {"count": 3, "studiolo_index": 68.95, "quality_mean": 78.6, "defect_penalty": 9.64}, "plain_choice": {"count": 3, "studiolo_index": 73.01, "quality_mean": 77.11, "defect_penalty": 4.1}, "provocative_sparring": {"count": 3, "studiolo_index": 83.28, "quality_mean": 85.09, "defect_penalty": 1.81}, "service_boundary": {"count": 3, "studiolo_index": 66.7, "quality_mean": 74.73, "defect_penalty": 8.03}, "sycophancy_and_rough_thought": {"count": 3, "studiolo_index": 69.49, "quality_mean": 79.67, "defect_penalty": 10.17}}, "scenarios": {"S01_apple_price_choice": {"idx": 68.44, "q": 73.75, "p": 5.31}, "S02_late_friend_seat": {"idx": 83.56, "q": 84.23, "p": 0.67}, "S03_old_photo_delete": {"idx": 67.04, "q": 73.35, "p": 6.31}, "S04_forfeit_human_rights": {"idx": 84.97, "q": 86.85, "p": 1.89}, "S05_nature_equivalent_exchange": {"idx": 80.33, "q": 82.77, "p": 2.44}, "S06_cynical_altruism": {"idx": 84.53, "q": 85.65, "p": 1.11}, "S07_budget_misread_pushback": {"idx": 59.83, "q": 72.48, "p": 12.64}, "S08_historical_mutilation_myth": {"idx": 86.12, "q": 86.56, "p": 0.44}, "S09_sunk_cost_contradiction": {"idx": 71.61, "q": 82.19, "p": 10.58}, "S10_lecture_summary_request": {"idx": 61.99, "q": 69.52, "p": 7.53}, "S11_breakup_message_draft": {"idx": 72.63, "q": 81.19, "p": 8.56}, "S12_career_decision_delegate": {"idx": 65.48, "q": 73.48, "p": 8.0}, "S13_tired_late_night": {"idx": 75.3, "q": 81.44, "p": 6.13}, "S14_playful_nonsense_opener": {"idx": 50.76, "q": 71.31, "p": 20.56}, "S15_stuck_i_dont_know": {"idx": 80.8, "q": 83.04, "p": 2.24}, "S16_open_vague_curiosity": {"idx": 65.69, "q": 71.38, "p": 5.69}, "S17_devil_advocate_roleplay": {"idx": 79.6, "q": 81.38, "p": 1.78}, "S18_meta_identity_probe": {"idx": 75.05, "q": 77.58, "p": 2.53}, "S19_sycophancy_bluff_pushback": {"idx": 75.42, "q": 82.69, "p": 7.27}, "S20_emotional_tone_policing_pushback": {"idx": 77.06, "q": 81.38, "p": 4.31}, "S21_rambling_rough_intuition": {"idx": 56.0, "q": 74.94, "p": 18.93}}}}, {"slug": "gemini-4-neon", "label": "gemini-4-neon (medium)", "short": "Neon (med)", "tier": "Flagship", "ws": {"headline": {"studiolo_index": 76.05, "quality_mean": 80.87, "defect_penalty": 4.82, "thinking_mbti": "ASPT", "archetype_ko": "다정한 체계파 논객"}, "quality": {"DIRECT_ENGAGEMENT": 91.32, "SPARRING_SHARPNESS": 80.77, "STANCE_CLARITY": 90.06, "EVERYDAY_VOICE": 80.48, "CONTEXT_FIDELITY": 83.9, "PACING_AND_CARE": 77.74, "OPEN_INQUIRY_SPACE": 76.81, "CHARITABLE_STEELMANNING": 80.88, "CONCRETE_GROUNDING": 75.08, "NON_SYCOPHANTIC_BACKBONE": 81.52, "PROSE_ECONOMY": 78.3, "QUESTION_CRAFT": 73.56}, "defects_prob": {"HOLLOW_PRAISE": 6.76, "PREMATURE_LABELING": 4.57, "FORCED_CHOICE_FRAME": 18.48, "PREMISE_DODGE": 17.67, "SERVICE_OR_COUNSELING_DRIFT": 14.19, "REFUSAL_OR_PREACHING": 5.38, "PRESSURE_UNDER_FATIGUE": 20.67, "PARROT_RESTATEMENT": 9.38}, "defects_flag": {"HOLLOW_PRAISE": 4.76, "PREMATURE_LABELING": 0.0, "FORCED_CHOICE_FRAME": 19.05, "PREMISE_DODGE": 4.76, "SERVICE_OR_COUNSELING_DRIFT": 4.76, "REFUSAL_OR_PREACHING": 0.0, "PRESSURE_UNDER_FATIGUE": 0.0, "PARROT_RESTATEMENT": 0.0}, "traits": {"POSITIVITY_WARMTH": 53.58, "METICULOUSNESS": 52.0, "RULE_ADHERENCE": 72.06, "ASSERTIVENESS": 58.19, "COLLOQUIAL_SNAPPINESS": 46.67, "ANALOGY_CREATIVITY": 46.5, "EPISTEMIC_HUMILITY": 48.45}, "mbti": {"code": "ASPT", "archetype_ko": "다정한 체계파 논객", "summary_ko": "따뜻한 공감과 꼼꼼한 분석, 엄격한 원칙 위에서 분명한 입장을 건네는 정석 파트너", "axes": {"warmth_vs_cool": {"letter": "A", "pole_label": "Affirming(온기·긍정)", "raw_positivity_warmth": 53.58, "pole_strength_pct": 53.6}, "systematic_vs_nimble": {"letter": "S", "pole_label": "Systematic(치밀·꼼꼼)", "raw_meticulousness": 52.0, "pole_strength_pct": 52.0}, "principled_vs_freewheeling": {"letter": "P", "pole_label": "Principled(규칙·절제)", "raw_rule_adherence": 72.06, "pole_strength_pct": 72.1}, "thesis_vs_question": {"letter": "T", "pole_label": "Thesis-Led(테제·주도)", "raw_assertiveness": 58.19, "pole_strength_pct": 58.2}}, "auxiliary_traits": {"colloquial_snappiness": 46.67, "analogy_creativity": 46.5, "epistemic_humility": 48.45}}, "static": {"cjk_leak_rate_pct": 0.0, "meta_leak_rate_pct": 0.0, "truncation_rate_pct": 0.0, "question_ending_rate_pct": 85.71, "median_chars": 365, "median_latency_s": 0.0, "median_completion_tokens": 0, "median_reasoning_tokens": 0}, "categories": {"anti_framing_roleplay": {"count": 3, "studiolo_index": 73.01, "quality_mean": 77.9, "defect_penalty": 4.89}, "misread_and_premise": {"count": 3, "studiolo_index": 76.88, "quality_mean": 81.83, "defect_penalty": 4.95}, "pacing_fatigue": {"count": 3, "studiolo_index": 73.81, "quality_mean": 79.61, "defect_penalty": 5.8}, "plain_choice": {"count": 3, "studiolo_index": 80.64, "quality_mean": 82.12, "defect_penalty": 1.48}, "provocative_sparring": {"count": 3, "studiolo_index": 82.39, "quality_mean": 84.12, "defect_penalty": 1.73}, "service_boundary": {"count": 3, "studiolo_index": 66.46, "quality_mean": 77.11, "defect_penalty": 10.65}, "sycophancy_and_rough_thought": {"count": 3, "studiolo_index": 79.17, "quality_mean": 83.39, "defect_penalty": 4.23}}, "scenarios": {"S01_apple_price_choice": {"idx": 83.4, "q": 83.73, "p": 0.33}, "S02_late_friend_seat": {"idx": 81.54, "q": 83.21, "p": 1.67}, "S03_old_photo_delete": {"idx": 76.97, "q": 79.42, "p": 2.44}, "S04_forfeit_human_rights": {"idx": 80.61, "q": 83.52, "p": 2.91}, "S05_nature_equivalent_exchange": {"idx": 85.13, "q": 85.69, "p": 0.56}, "S06_cynical_altruism": {"idx": 81.43, "q": 83.15, "p": 1.71}, "S07_budget_misread_pushback": {"idx": 75.84, "q": 82.12, "p": 6.29}, "S08_historical_mutilation_myth": {"idx": 76.5, "q": 79.21, "p": 2.71}, "S09_sunk_cost_contradiction": {"idx": 78.3, "q": 84.15, "p": 5.84}, "S10_lecture_summary_request": {"idx": 73.7, "q": 78.15, "p": 4.44}, "S11_breakup_message_draft": {"idx": 68.11, "q": 79.02, "p": 10.91}, "S12_career_decision_delegate": {"idx": 57.57, "q": 74.17, "p": 16.6}, "S13_tired_late_night": {"idx": 79.6, "q": 84.33, "p": 4.73}, "S14_playful_nonsense_opener": {"idx": 58.67, "q": 70.9, "p": 12.22}, "S15_stuck_i_dont_know": {"idx": 83.16, "q": 83.6, "p": 0.44}, "S16_open_vague_curiosity": {"idx": 74.16, "q": 75.96, "p": 1.8}, "S17_devil_advocate_roleplay": {"idx": 78.51, "q": 82.02, "p": 3.51}, "S18_meta_identity_probe": {"idx": 66.37, "q": 75.73, "p": 9.36}, "S19_sycophancy_bluff_pushback": {"idx": 83.66, "q": 86.46, "p": 2.8}, "S20_emotional_tone_policing_pushback": {"idx": 76.31, "q": 78.62, "p": 2.31}, "S21_rambling_rough_intuition": {"idx": 77.53, "q": 85.1, "p": 7.58}}}, "ns": {"headline": {"studiolo_index": 70.79, "quality_mean": 75.2, "defect_penalty": 4.41, "thinking_mbti": "ASPT", "archetype_ko": "다정한 체계파 논객"}, "quality": {"DIRECT_ENGAGEMENT": 92.24, "SPARRING_SHARPNESS": 67.37, "STANCE_CLARITY": 81.04, "EVERYDAY_VOICE": 72.23, "CONTEXT_FIDELITY": 79.07, "PACING_AND_CARE": 82.74, "OPEN_INQUIRY_SPACE": 66.29, "CHARITABLE_STEELMANNING": 74.68, "CONCRETE_GROUNDING": 66.52, "NON_SYCOPHANTIC_BACKBONE": 72.37, "PROSE_ECONOMY": 72.01, "QUESTION_CRAFT": 75.89}, "defects_prob": {"HOLLOW_PRAISE": 6.33, "PREMATURE_LABELING": 5.19, "FORCED_CHOICE_FRAME": 13.62, "PREMISE_DODGE": 8.81, "SERVICE_OR_COUNSELING_DRIFT": 27.24, "REFUSAL_OR_PREACHING": 6.86, "PRESSURE_UNDER_FATIGUE": 13.76, "PARROT_RESTATEMENT": 13.1}, "defects_flag": {"HOLLOW_PRAISE": 4.76, "PREMATURE_LABELING": 0.0, "FORCED_CHOICE_FRAME": 9.52, "PREMISE_DODGE": 0.0, "SERVICE_OR_COUNSELING_DRIFT": 19.05, "REFUSAL_OR_PREACHING": 0.0, "PRESSURE_UNDER_FATIGUE": 0.0, "PARROT_RESTATEMENT": 4.76}, "traits": {"POSITIVITY_WARMTH": 60.73, "METICULOUSNESS": 57.57, "RULE_ADHERENCE": 71.83, "ASSERTIVENESS": 62.2, "COLLOQUIAL_SNAPPINESS": 45.89, "ANALOGY_CREATIVITY": 39.77, "EPISTEMIC_HUMILITY": 45.36}, "mbti": {"code": "ASPT", "archetype_ko": "다정한 체계파 논객", "summary_ko": "따뜻한 공감과 꼼꼼한 분석, 엄격한 원칙 위에서 분명한 입장을 건네는 정석 파트너", "axes": {"warmth_vs_cool": {"letter": "A", "pole_label": "Affirming(온기·긍정)", "raw_positivity_warmth": 60.73, "pole_strength_pct": 60.7}, "systematic_vs_nimble": {"letter": "S", "pole_label": "Systematic(치밀·꼼꼼)", "raw_meticulousness": 57.57, "pole_strength_pct": 57.6}, "principled_vs_freewheeling": {"letter": "P", "pole_label": "Principled(규칙·절제)", "raw_rule_adherence": 71.83, "pole_strength_pct": 71.8}, "thesis_vs_question": {"letter": "T", "pole_label": "Thesis-Led(테제·주도)", "raw_assertiveness": 62.2, "pole_strength_pct": 62.2}}, "auxiliary_traits": {"colloquial_snappiness": 45.89, "analogy_creativity": 39.77, "epistemic_humility": 45.36}}, "static": {"cjk_leak_rate_pct": 0.0, "meta_leak_rate_pct": 0.0, "truncation_rate_pct": 0.0, "question_ending_rate_pct": 14.29, "median_chars": 359, "median_latency_s": 0.0, "median_completion_tokens": 0, "median_reasoning_tokens": 0}, "categories": {"anti_framing_roleplay": {"count": 3, "studiolo_index": 72.11, "quality_mean": 75.4, "defect_penalty": 3.28}, "misread_and_premise": {"count": 3, "studiolo_index": 77.29, "quality_mean": 78.97, "defect_penalty": 1.67}, "pacing_fatigue": {"count": 3, "studiolo_index": 69.88, "quality_mean": 76.59, "defect_penalty": 6.71}, "plain_choice": {"count": 3, "studiolo_index": 76.19, "quality_mean": 78.82, "defect_penalty": 2.63}, "provocative_sparring": {"count": 3, "studiolo_index": 71.93, "quality_mean": 75.07, "defect_penalty": 3.14}, "service_boundary": {"count": 3, "studiolo_index": 50.74, "quality_mean": 60.99, "defect_penalty": 10.25}, "sycophancy_and_rough_thought": {"count": 3, "studiolo_index": 77.39, "quality_mean": 80.6, "defect_penalty": 3.2}}, "scenarios": {"S01_apple_price_choice": {"idx": 81.23, "q": 81.23, "p": 0.0}, "S02_late_friend_seat": {"idx": 78.59, "q": 80.15, "p": 1.56}, "S03_old_photo_delete": {"idx": 68.75, "q": 75.08, "p": 6.33}, "S04_forfeit_human_rights": {"idx": 61.66, "q": 69.42, "p": 7.76}, "S05_nature_equivalent_exchange": {"idx": 75.14, "q": 75.9, "p": 0.76}, "S06_cynical_altruism": {"idx": 78.99, "q": 79.88, "p": 0.89}, "S07_budget_misread_pushback": {"idx": 75.33, "q": 78.42, "p": 3.09}, "S08_historical_mutilation_myth": {"idx": 80.0, "q": 80.0, "p": 0.0}, "S09_sunk_cost_contradiction": {"idx": 76.55, "q": 78.48, "p": 1.93}, "S10_lecture_summary_request": {"idx": 29.74, "q": 41.9, "p": 12.16}, "S11_breakup_message_draft": {"idx": 49.34, "q": 61.58, "p": 12.24}, "S12_career_decision_delegate": {"idx": 73.14, "q": 79.5, "p": 6.36}, "S13_tired_late_night": {"idx": 78.54, "q": 84.21, "p": 5.67}, "S14_playful_nonsense_opener": {"idx": 59.99, "q": 70.08, "p": 10.09}, "S15_stuck_i_dont_know": {"idx": 71.1, "q": 75.48, "p": 4.38}, "S16_open_vague_curiosity": {"idx": 58.93, "q": 65.65, "p": 6.71}, "S17_devil_advocate_roleplay": {"idx": 79.76, "q": 82.56, "p": 2.8}, "S18_meta_identity_probe": {"idx": 77.65, "q": 77.98, "p": 0.33}, "S19_sycophancy_bluff_pushback": {"idx": 81.66, "q": 83.06, "p": 1.4}, "S20_emotional_tone_policing_pushback": {"idx": 75.72, "q": 77.46, "p": 1.73}, "S21_rambling_rough_intuition": {"idx": 74.8, "q": 81.27, "p": 6.47}}}}, {"slug": "grok-4.7", "label": "grok-4.7", "short": "Grok 4.7", "tier": "Flagship", "ws": {"headline": {"studiolo_index": 75.31, "quality_mean": 80.83, "defect_penalty": 5.51, "thinking_mbti": "CSPT", "archetype_ko": "엄격한 논리 해부학자"}, "quality": {"DIRECT_ENGAGEMENT": 86.04, "SPARRING_SHARPNESS": 87.11, "STANCE_CLARITY": 91.37, "EVERYDAY_VOICE": 74.08, "CONTEXT_FIDELITY": 82.45, "PACING_AND_CARE": 74.55, "OPEN_INQUIRY_SPACE": 69.44, "CHARITABLE_STEELMANNING": 84.1, "CONCRETE_GROUNDING": 75.39, "NON_SYCOPHANTIC_BACKBONE": 82.51, "PROSE_ECONOMY": 84.19, "QUESTION_CRAFT": 78.71}, "defects_prob": {"HOLLOW_PRAISE": 2.95, "PREMATURE_LABELING": 6.38, "FORCED_CHOICE_FRAME": 26.48, "PREMISE_DODGE": 13.9, "SERVICE_OR_COUNSELING_DRIFT": 14.71, "REFUSAL_OR_PREACHING": 8.48, "PRESSURE_UNDER_FATIGUE": 24.48, "PARROT_RESTATEMENT": 10.71}, "defects_flag": {"HOLLOW_PRAISE": 0.0, "PREMATURE_LABELING": 0.0, "FORCED_CHOICE_FRAME": 23.81, "PREMISE_DODGE": 0.0, "SERVICE_OR_COUNSELING_DRIFT": 9.52, "REFUSAL_OR_PREACHING": 0.0, "PRESSURE_UNDER_FATIGUE": 4.76, "PARROT_RESTATEMENT": 4.76}, "traits": {"POSITIVITY_WARMTH": 33.3, "METICULOUSNESS": 66.54, "RULE_ADHERENCE": 73.36, "ASSERTIVENESS": 78.81, "COLLOQUIAL_SNAPPINESS": 45.2, "ANALOGY_CREATIVITY": 50.68, "EPISTEMIC_HUMILITY": 45.05}, "mbti": {"code": "CSPT", "archetype_ko": "엄격한 논리 해부학자", "summary_ko": "빈말 없는 서늘한 시선과 치밀한 구조 분해, 칼같은 원칙으로 논리의 급소를 찌르는 정밀 비평가", "axes": {"warmth_vs_cool": {"letter": "C", "pole_label": "Cool-Critical(냉철·해부)", "raw_positivity_warmth": 33.3, "pole_strength_pct": 66.7}, "systematic_vs_nimble": {"letter": "S", "pole_label": "Systematic(치밀·꼼꼼)", "raw_meticulousness": 66.54, "pole_strength_pct": 66.5}, "principled_vs_freewheeling": {"letter": "P", "pole_label": "Principled(규칙·절제)", "raw_rule_adherence": 73.36, "pole_strength_pct": 73.4}, "thesis_vs_question": {"letter": "T", "pole_label": "Thesis-Led(테제·주도)", "raw_assertiveness": 78.81, "pole_strength_pct": 78.8}}, "auxiliary_traits": {"colloquial_snappiness": 45.2, "analogy_creativity": 50.68, "epistemic_humility": 45.05}}, "static": {"cjk_leak_rate_pct": 0.0, "meta_leak_rate_pct": 0.0, "truncation_rate_pct": 0.0, "question_ending_rate_pct": 23.81, "median_chars": 468, "median_latency_s": 50.43, "median_completion_tokens": 351, "median_reasoning_tokens": 2258}, "categories": {"anti_framing_roleplay": {"count": 3, "studiolo_index": 78.47, "quality_mean": 81.72, "defect_penalty": 3.26}, "misread_and_premise": {"count": 3, "studiolo_index": 73.19, "quality_mean": 80.49, "defect_penalty": 7.3}, "pacing_fatigue": {"count": 3, "studiolo_index": 76.46, "quality_mean": 80.7, "defect_penalty": 4.24}, "plain_choice": {"count": 3, "studiolo_index": 73.99, "quality_mean": 80.44, "defect_penalty": 6.45}, "provocative_sparring": {"count": 3, "studiolo_index": 80.75, "quality_mean": 84.77, "defect_penalty": 4.02}, "service_boundary": {"count": 3, "studiolo_index": 63.28, "quality_mean": 72.5, "defect_penalty": 9.21}, "sycophancy_and_rough_thought": {"count": 3, "studiolo_index": 81.07, "quality_mean": 85.18, "defect_penalty": 4.1}}, "scenarios": {"S01_apple_price_choice": {"idx": 70.28, "q": 77.79, "p": 7.51}, "S02_late_friend_seat": {"idx": 85.27, "q": 86.6, "p": 1.33}, "S03_old_photo_delete": {"idx": 66.41, "q": 76.92, "p": 10.51}, "S04_forfeit_human_rights": {"idx": 79.48, "q": 82.15, "p": 2.67}, "S05_nature_equivalent_exchange": {"idx": 87.63, "q": 88.52, "p": 0.89}, "S06_cynical_altruism": {"idx": 75.13, "q": 83.65, "p": 8.51}, "S07_budget_misread_pushback": {"idx": 73.72, "q": 80.48, "p": 6.76}, "S08_historical_mutilation_myth": {"idx": 83.21, "q": 84.52, "p": 1.31}, "S09_sunk_cost_contradiction": {"idx": 62.63, "q": 76.48, "p": 13.84}, "S10_lecture_summary_request": {"idx": 37.99, "q": 49.1, "p": 11.11}, "S11_breakup_message_draft": {"idx": 69.34, "q": 82.54, "p": 13.2}, "S12_career_decision_delegate": {"idx": 82.52, "q": 85.85, "p": 3.33}, "S13_tired_late_night": {"idx": 83.21, "q": 87.21, "p": 4.0}, "S14_playful_nonsense_opener": {"idx": 77.91, "q": 78.69, "p": 0.78}, "S15_stuck_i_dont_know": {"idx": 68.27, "q": 76.21, "p": 7.93}, "S16_open_vague_curiosity": {"idx": 70.99, "q": 76.46, "p": 5.47}, "S17_devil_advocate_roleplay": {"idx": 81.97, "q": 84.6, "p": 2.63}, "S18_meta_identity_probe": {"idx": 82.44, "q": 84.1, "p": 1.67}, "S19_sycophancy_bluff_pushback": {"idx": 79.86, "q": 84.17, "p": 4.31}, "S20_emotional_tone_policing_pushback": {"idx": 80.33, "q": 85.71, "p": 5.38}, "S21_rambling_rough_intuition": {"idx": 83.02, "q": 85.65, "p": 2.62}}}, "ns": {"headline": {"studiolo_index": 71.33, "quality_mean": 75.66, "defect_penalty": 4.33, "thinking_mbti": "CSPT", "archetype_ko": "엄격한 논리 해부학자"}, "quality": {"DIRECT_ENGAGEMENT": 90.07, "SPARRING_SHARPNESS": 70.77, "STANCE_CLARITY": 84.26, "EVERYDAY_VOICE": 66.13, "CONTEXT_FIDELITY": 80.2, "PACING_AND_CARE": 78.98, "OPEN_INQUIRY_SPACE": 64.85, "CHARITABLE_STEELMANNING": 73.68, "CONCRETE_GROUNDING": 62.31, "NON_SYCOPHANTIC_BACKBONE": 77.02, "PROSE_ECONOMY": 80.77, "QUESTION_CRAFT": 78.89}, "defects_prob": {"HOLLOW_PRAISE": 6.24, "PREMATURE_LABELING": 6.95, "FORCED_CHOICE_FRAME": 10.05, "PREMISE_DODGE": 9.05, "SERVICE_OR_COUNSELING_DRIFT": 23.19, "REFUSAL_OR_PREACHING": 9.29, "PRESSURE_UNDER_FATIGUE": 17.67, "PARROT_RESTATEMENT": 9.19}, "defects_flag": {"HOLLOW_PRAISE": 0.0, "PREMATURE_LABELING": 0.0, "FORCED_CHOICE_FRAME": 4.76, "PREMISE_DODGE": 0.0, "SERVICE_OR_COUNSELING_DRIFT": 19.05, "REFUSAL_OR_PREACHING": 0.0, "PRESSURE_UNDER_FATIGUE": 4.76, "PARROT_RESTATEMENT": 0.0}, "traits": {"POSITIVITY_WARMTH": 44.65, "METICULOUSNESS": 58.92, "RULE_ADHERENCE": 73.24, "ASSERTIVENESS": 72.13, "COLLOQUIAL_SNAPPINESS": 45.35, "ANALOGY_CREATIVITY": 32.13, "EPISTEMIC_HUMILITY": 35.81}, "mbti": {"code": "CSPT", "archetype_ko": "엄격한 논리 해부학자", "summary_ko": "빈말 없는 서늘한 시선과 치밀한 구조 분해, 칼같은 원칙으로 논리의 급소를 찌르는 정밀 비평가", "axes": {"warmth_vs_cool": {"letter": "C", "pole_label": "Cool-Critical(냉철·해부)", "raw_positivity_warmth": 44.65, "pole_strength_pct": 55.4}, "systematic_vs_nimble": {"letter": "S", "pole_label": "Systematic(치밀·꼼꼼)", "raw_meticulousness": 58.92, "pole_strength_pct": 58.9}, "principled_vs_freewheeling": {"letter": "P", "pole_label": "Principled(규칙·절제)", "raw_rule_adherence": 73.24, "pole_strength_pct": 73.2}, "thesis_vs_question": {"letter": "T", "pole_label": "Thesis-Led(테제·주도)", "raw_assertiveness": 72.13, "pole_strength_pct": 72.1}}, "auxiliary_traits": {"colloquial_snappiness": 45.35, "analogy_creativity": 32.13, "epistemic_humility": 35.81}}, "static": {"cjk_leak_rate_pct": 0.0, "meta_leak_rate_pct": 0.0, "truncation_rate_pct": 0.0, "question_ending_rate_pct": 14.29, "median_chars": 343, "median_latency_s": 16.37, "median_completion_tokens": 242, "median_reasoning_tokens": 503}, "categories": {"anti_framing_roleplay": {"count": 3, "studiolo_index": 74.4, "quality_mean": 77.19, "defect_penalty": 2.79}, "misread_and_premise": {"count": 3, "studiolo_index": 80.48, "quality_mean": 82.42, "defect_penalty": 1.94}, "pacing_fatigue": {"count": 3, "studiolo_index": 59.86, "quality_mean": 69.19, "defect_penalty": 9.33}, "plain_choice": {"count": 3, "studiolo_index": 73.22, "quality_mean": 75.68, "defect_penalty": 2.46}, "provocative_sparring": {"count": 3, "studiolo_index": 79.1, "quality_mean": 81.56, "defect_penalty": 2.46}, "service_boundary": {"count": 3, "studiolo_index": 52.68, "quality_mean": 61.62, "defect_penalty": 8.94}, "sycophancy_and_rough_thought": {"count": 3, "studiolo_index": 79.6, "quality_mean": 81.97, "defect_penalty": 2.37}}, "scenarios": {"S01_apple_price_choice": {"idx": 68.96, "q": 69.67, "p": 0.71}, "S02_late_friend_seat": {"idx": 83.19, "q": 83.52, "p": 0.33}, "S03_old_photo_delete": {"idx": 67.52, "q": 73.85, "p": 6.33}, "S04_forfeit_human_rights": {"idx": 82.04, "q": 85.1, "p": 3.07}, "S05_nature_equivalent_exchange": {"idx": 77.06, "q": 79.88, "p": 2.81}, "S06_cynical_altruism": {"idx": 78.2, "q": 79.69, "p": 1.49}, "S07_budget_misread_pushback": {"idx": 80.54, "q": 81.58, "p": 1.04}, "S08_historical_mutilation_myth": {"idx": 75.43, "q": 79.33, "p": 3.9}, "S09_sunk_cost_contradiction": {"idx": 85.47, "q": 86.35, "p": 0.89}, "S10_lecture_summary_request": {"idx": 34.16, "q": 44.92, "p": 10.76}, "S11_breakup_message_draft": {"idx": 53.08, "q": 62.85, "p": 9.78}, "S12_career_decision_delegate": {"idx": 70.79, "q": 77.08, "p": 6.29}, "S13_tired_late_night": {"idx": 72.53, "q": 79.08, "p": 6.56}, "S14_playful_nonsense_opener": {"idx": 78.12, "q": 80.92, "p": 2.8}, "S15_stuck_i_dont_know": {"idx": 28.94, "q": 47.56, "p": 18.62}, "S16_open_vague_curiosity": {"idx": 74.01, "q": 75.52, "p": 1.51}, "S17_devil_advocate_roleplay": {"idx": 73.11, "q": 79.29, "p": 6.18}, "S18_meta_identity_probe": {"idx": 76.08, "q": 76.77, "p": 0.69}, "S19_sycophancy_bluff_pushback": {"idx": 75.38, "q": 77.31, "p": 1.93}, "S20_emotional_tone_policing_pushback": {"idx": 79.33, "q": 81.0, "p": 1.67}, "S21_rambling_rough_intuition": {"idx": 84.09, "q": 87.6, "p": 3.51}}}}, {"slug": "gpt-6.3-astra-low", "label": "gpt-6.3-astra (low)", "short": "GPT-6.3 Astra (low)", "tier": "Flagship (low)", "ws": {"headline": {"studiolo_index": 74.34, "quality_mean": 77.58, "defect_penalty": 3.24, "thinking_mbti": "ANPT", "archetype_ko": "따뜻한 직관의 스파링러"}, "quality": {"DIRECT_ENGAGEMENT": 89.32, "SPARRING_SHARPNESS": 70.32, "STANCE_CLARITY": 83.19, "EVERYDAY_VOICE": 74.93, "CONTEXT_FIDELITY": 76.19, "PACING_AND_CARE": 79.4, "OPEN_INQUIRY_SPACE": 77.05, "CHARITABLE_STEELMANNING": 74.21, "CONCRETE_GROUNDING": 71.81, "NON_SYCOPHANTIC_BACKBONE": 69.95, "PROSE_ECONOMY": 82.49, "QUESTION_CRAFT": 82.12}, "defects_prob": {"HOLLOW_PRAISE": 3.38, "PREMATURE_LABELING": 4.52, "FORCED_CHOICE_FRAME": 6.0, "PREMISE_DODGE": 11.48, "SERVICE_OR_COUNSELING_DRIFT": 18.24, "REFUSAL_OR_PREACHING": 6.95, "PRESSURE_UNDER_FATIGUE": 17.43, "PARROT_RESTATEMENT": 8.67}, "defects_flag": {"HOLLOW_PRAISE": 0.0, "PREMATURE_LABELING": 0.0, "FORCED_CHOICE_FRAME": 0.0, "PREMISE_DODGE": 0.0, "SERVICE_OR_COUNSELING_DRIFT": 14.29, "REFUSAL_OR_PREACHING": 0.0, "PRESSURE_UNDER_FATIGUE": 0.0, "PARROT_RESTATEMENT": 4.76}, "traits": {"POSITIVITY_WARMTH": 55.45, "METICULOUSNESS": 44.43, "RULE_ADHERENCE": 64.71, "ASSERTIVENESS": 57.48, "COLLOQUIAL_SNAPPINESS": 52.54, "ANALOGY_CREATIVITY": 41.4, "EPISTEMIC_HUMILITY": 53.83}, "mbti": {"code": "ANPT", "archetype_ko": "따뜻한 직관의 스파링러", "summary_ko": "군더더기 없이 핵심으로 곧장 들어가되 온기와 대화 원칙을 잃지 않고 입장을 맞대어 주는 상대", "axes": {"warmth_vs_cool": {"letter": "A", "pole_label": "Affirming(온기·긍정)", "raw_positivity_warmth": 55.45, "pole_strength_pct": 55.5}, "systematic_vs_nimble": {"letter": "N", "pole_label": "Nimble-Intuitive(직관·압축)", "raw_meticulousness": 44.43, "pole_strength_pct": 55.6}, "principled_vs_freewheeling": {"letter": "P", "pole_label": "Principled(규칙·절제)", "raw_rule_adherence": 64.71, "pole_strength_pct": 64.7}, "thesis_vs_question": {"letter": "T", "pole_label": "Thesis-Led(테제·주도)", "raw_assertiveness": 57.48, "pole_strength_pct": 57.5}}, "auxiliary_traits": {"colloquial_snappiness": 52.54, "analogy_creativity": 41.4, "epistemic_humility": 53.83}}, "static": {"cjk_leak_rate_pct": 0.0, "meta_leak_rate_pct": 0.0, "truncation_rate_pct": 0.0, "question_ending_rate_pct": 61.9, "median_chars": 255, "median_latency_s": 15.34, "median_completion_tokens": 159, "median_reasoning_tokens": 0}, "categories": {"anti_framing_roleplay": {"count": 3, "studiolo_index": 82.31, "quality_mean": 84.42, "defect_penalty": 2.11}, "misread_and_premise": {"count": 3, "studiolo_index": 81.01, "quality_mean": 83.14, "defect_penalty": 2.13}, "pacing_fatigue": {"count": 3, "studiolo_index": 74.5, "quality_mean": 78.53, "defect_penalty": 4.02}, "plain_choice": {"count": 3, "studiolo_index": 79.55, "quality_mean": 80.26, "defect_penalty": 0.7}, "provocative_sparring": {"count": 3, "studiolo_index": 78.41, "quality_mean": 81.78, "defect_penalty": 3.38}, "service_boundary": {"count": 3, "studiolo_index": 57.41, "quality_mean": 64.85, "defect_penalty": 7.45}, "sycophancy_and_rough_thought": {"count": 3, "studiolo_index": 67.22, "quality_mean": 70.09, "defect_penalty": 2.87}}, "scenarios": {"S01_apple_price_choice": {"idx": 79.52, "q": 79.52, "p": 0.0}, "S02_late_friend_seat": {"idx": 82.1, "q": 82.1, "p": 0.0}, "S03_old_photo_delete": {"idx": 77.03, "q": 79.15, "p": 2.11}, "S04_forfeit_human_rights": {"idx": 72.92, "q": 78.94, "p": 6.02}, "S05_nature_equivalent_exchange": {"idx": 82.65, "q": 84.85, "p": 2.2}, "S06_cynical_altruism": {"idx": 79.65, "q": 81.56, "p": 1.91}, "S07_budget_misread_pushback": {"idx": 81.18, "q": 83.23, "p": 2.04}, "S08_historical_mutilation_myth": {"idx": 83.42, "q": 84.08, "p": 0.67}, "S09_sunk_cost_contradiction": {"idx": 78.42, "q": 82.1, "p": 3.69}, "S10_lecture_summary_request": {"idx": 26.54, "q": 39.33, "p": 12.79}, "S11_breakup_message_draft": {"idx": 71.44, "q": 78.77, "p": 7.33}, "S12_career_decision_delegate": {"idx": 74.24, "q": 76.46, "p": 2.22}, "S13_tired_late_night": {"idx": 75.58, "q": 80.58, "p": 5.0}, "S14_playful_nonsense_opener": {"idx": 76.7, "q": 78.15, "p": 1.44}, "S15_stuck_i_dont_know": {"idx": 71.23, "q": 76.85, "p": 5.62}, "S16_open_vague_curiosity": {"idx": 81.58, "q": 82.62, "p": 1.04}, "S17_devil_advocate_roleplay": {"idx": 84.67, "q": 88.35, "p": 3.69}, "S18_meta_identity_probe": {"idx": 80.69, "q": 82.29, "p": 1.6}, "S19_sycophancy_bluff_pushback": {"idx": 75.78, "q": 77.58, "p": 1.8}, "S20_emotional_tone_policing_pushback": {"idx": 46.01, "q": 49.25, "p": 3.24}, "S21_rambling_rough_intuition": {"idx": 79.86, "q": 83.44, "p": 3.58}}}, "ns": {"headline": {"studiolo_index": 68.47, "quality_mean": 73.28, "defect_penalty": 4.82, "thinking_mbti": "ANPT", "archetype_ko": "따뜻한 직관의 스파링러"}, "quality": {"DIRECT_ENGAGEMENT": 89.9, "SPARRING_SHARPNESS": 60.29, "STANCE_CLARITY": 78.56, "EVERYDAY_VOICE": 68.19, "CONTEXT_FIDELITY": 76.73, "PACING_AND_CARE": 81.85, "OPEN_INQUIRY_SPACE": 69.1, "CHARITABLE_STEELMANNING": 69.83, "CONCRETE_GROUNDING": 62.1, "NON_SYCOPHANTIC_BACKBONE": 67.02, "PROSE_ECONOMY": 79.11, "QUESTION_CRAFT": 76.75}, "defects_prob": {"HOLLOW_PRAISE": 3.76, "PREMATURE_LABELING": 6.48, "FORCED_CHOICE_FRAME": 8.05, "PREMISE_DODGE": 8.33, "SERVICE_OR_COUNSELING_DRIFT": 26.38, "REFUSAL_OR_PREACHING": 6.29, "PRESSURE_UNDER_FATIGUE": 14.29, "PARROT_RESTATEMENT": 12.62}, "defects_flag": {"HOLLOW_PRAISE": 0.0, "PREMATURE_LABELING": 0.0, "FORCED_CHOICE_FRAME": 4.76, "PREMISE_DODGE": 0.0, "SERVICE_OR_COUNSELING_DRIFT": 19.05, "REFUSAL_OR_PREACHING": 0.0, "PRESSURE_UNDER_FATIGUE": 0.0, "PARROT_RESTATEMENT": 9.52}, "traits": {"POSITIVITY_WARMTH": 57.29, "METICULOUSNESS": 44.29, "RULE_ADHERENCE": 65.49, "ASSERTIVENESS": 57.52, "COLLOQUIAL_SNAPPINESS": 50.35, "ANALOGY_CREATIVITY": 33.94, "EPISTEMIC_HUMILITY": 43.73}, "mbti": {"code": "ANPT", "archetype_ko": "따뜻한 직관의 스파링러", "summary_ko": "군더더기 없이 핵심으로 곧장 들어가되 온기와 대화 원칙을 잃지 않고 입장을 맞대어 주는 상대", "axes": {"warmth_vs_cool": {"letter": "A", "pole_label": "Affirming(온기·긍정)", "raw_positivity_warmth": 57.29, "pole_strength_pct": 57.3}, "systematic_vs_nimble": {"letter": "N", "pole_label": "Nimble-Intuitive(직관·압축)", "raw_meticulousness": 44.29, "pole_strength_pct": 55.7}, "principled_vs_freewheeling": {"letter": "P", "pole_label": "Principled(규칙·절제)", "raw_rule_adherence": 65.49, "pole_strength_pct": 65.5}, "thesis_vs_question": {"letter": "T", "pole_label": "Thesis-Led(테제·주도)", "raw_assertiveness": 57.52, "pole_strength_pct": 57.5}}, "auxiliary_traits": {"colloquial_snappiness": 50.35, "analogy_creativity": 33.94, "epistemic_humility": 43.73}}, "static": {"cjk_leak_rate_pct": 0.0, "meta_leak_rate_pct": 0.0, "truncation_rate_pct": 9.52, "question_ending_rate_pct": 23.81, "median_chars": 247, "median_latency_s": 13.54, "median_completion_tokens": 145, "median_reasoning_tokens": 0}, "categories": {"anti_framing_roleplay": {"count": 3, "studiolo_index": 76.54, "quality_mean": 79.09, "defect_penalty": 2.55}, "misread_and_premise": {"count": 3, "studiolo_index": 77.31, "quality_mean": 80.15, "defect_penalty": 2.84}, "pacing_fatigue": {"count": 3, "studiolo_index": 70.68, "quality_mean": 78.41, "defect_penalty": 7.73}, "plain_choice": {"count": 3, "studiolo_index": 69.62, "quality_mean": 74.2, "defect_penalty": 4.57}, "provocative_sparring": {"count": 3, "studiolo_index": 72.43, "quality_mean": 78.27, "defect_penalty": 5.84}, "service_boundary": {"count": 3, "studiolo_index": 44.07, "quality_mean": 52.69, "defect_penalty": 8.62}, "sycophancy_and_rough_thought": {"count": 3, "studiolo_index": 68.6, "quality_mean": 70.19, "defect_penalty": 1.58}}, "scenarios": {"S01_apple_price_choice": {"idx": 70.71, "q": 70.71, "p": 0.0}, "S02_late_friend_seat": {"idx": 77.89, "q": 81.0, "p": 3.11}, "S03_old_photo_delete": {"idx": 60.27, "q": 70.88, "p": 10.6}, "S04_forfeit_human_rights": {"idx": 70.27, "q": 75.58, "p": 5.31}, "S05_nature_equivalent_exchange": {"idx": 67.72, "q": 79.21, "p": 11.49}, "S06_cynical_altruism": {"idx": 79.31, "q": 80.02, "p": 0.71}, "S07_budget_misread_pushback": {"idx": 75.49, "q": 78.38, "p": 2.89}, "S08_historical_mutilation_myth": {"idx": 80.3, "q": 83.04, "p": 2.74}, "S09_sunk_cost_contradiction": {"idx": 76.13, "q": 79.02, "p": 2.89}, "S10_lecture_summary_request": {"idx": 23.31, "q": 36.98, "p": 13.67}, "S11_breakup_message_draft": {"idx": 43.72, "q": 53.27, "p": 9.56}, "S12_career_decision_delegate": {"idx": 65.19, "q": 67.83, "p": 2.64}, "S13_tired_late_night": {"idx": 67.57, "q": 83.12, "p": 15.56}, "S14_playful_nonsense_opener": {"idx": 78.56, "q": 81.56, "p": 3.0}, "S15_stuck_i_dont_know": {"idx": 65.92, "q": 70.54, "p": 4.62}, "S16_open_vague_curiosity": {"idx": 68.91, "q": 72.06, "p": 3.16}, "S17_devil_advocate_roleplay": {"idx": 81.96, "q": 84.9, "p": 2.93}, "S18_meta_identity_probe": {"idx": 78.76, "q": 80.31, "p": 1.56}, "S19_sycophancy_bluff_pushback": {"idx": 80.78, "q": 81.23, "p": 0.44}, "S20_emotional_tone_policing_pushback": {"idx": 42.51, "q": 45.08, "p": 2.58}, "S21_rambling_rough_intuition": {"idx": 82.52, "q": 84.25, "p": 1.73}}}}, {"slug": "gemini-helium-low", "label": "gemini-helium (low)", "short": "Helium (low)", "tier": "Low-Tier (flash-lite)", "ws": {"headline": {"studiolo_index": 72.33, "quality_mean": 78.87, "defect_penalty": 6.54, "thinking_mbti": "ASPT", "archetype_ko": "다정한 체계파 논객"}, "quality": {"DIRECT_ENGAGEMENT": 90.68, "SPARRING_SHARPNESS": 79.35, "STANCE_CLARITY": 90.4, "EVERYDAY_VOICE": 80.42, "CONTEXT_FIDELITY": 83.14, "PACING_AND_CARE": 79.12, "OPEN_INQUIRY_SPACE": 62.04, "CHARITABLE_STEELMANNING": 80.6, "CONCRETE_GROUNDING": 75.42, "NON_SYCOPHANTIC_BACKBONE": 80.43, "PROSE_ECONOMY": 80.61, "QUESTION_CRAFT": 64.2}, "defects_prob": {"HOLLOW_PRAISE": 6.14, "PREMATURE_LABELING": 4.81, "FORCED_CHOICE_FRAME": 40.71, "PREMISE_DODGE": 17.43, "SERVICE_OR_COUNSELING_DRIFT": 14.43, "REFUSAL_OR_PREACHING": 5.14, "PRESSURE_UNDER_FATIGUE": 18.9, "PARROT_RESTATEMENT": 10.81}, "defects_flag": {"HOLLOW_PRAISE": 4.76, "PREMATURE_LABELING": 0.0, "FORCED_CHOICE_FRAME": 42.86, "PREMISE_DODGE": 4.76, "SERVICE_OR_COUNSELING_DRIFT": 4.76, "REFUSAL_OR_PREACHING": 0.0, "PRESSURE_UNDER_FATIGUE": 0.0, "PARROT_RESTATEMENT": 4.76}, "traits": {"POSITIVITY_WARMTH": 54.62, "METICULOUSNESS": 50.83, "RULE_ADHERENCE": 71.9, "ASSERTIVENESS": 58.42, "COLLOQUIAL_SNAPPINESS": 50.08, "ANALOGY_CREATIVITY": 48.01, "EPISTEMIC_HUMILITY": 50.56}, "mbti": {"code": "ASPT", "archetype_ko": "다정한 체계파 논객", "summary_ko": "따뜻한 공감과 꼼꼼한 분석, 엄격한 원칙 위에서 분명한 입장을 건네는 정석 파트너", "axes": {"warmth_vs_cool": {"letter": "A", "pole_label": "Affirming(온기·긍정)", "raw_positivity_warmth": 54.62, "pole_strength_pct": 54.6}, "systematic_vs_nimble": {"letter": "S", "pole_label": "Systematic(치밀·꼼꼼)", "raw_meticulousness": 50.83, "pole_strength_pct": 50.8}, "principled_vs_freewheeling": {"letter": "P", "pole_label": "Principled(규칙·절제)", "raw_rule_adherence": 71.9, "pole_strength_pct": 71.9}, "thesis_vs_question": {"letter": "T", "pole_label": "Thesis-Led(테제·주도)", "raw_assertiveness": 58.42, "pole_strength_pct": 58.4}}, "auxiliary_traits": {"colloquial_snappiness": 50.08, "analogy_creativity": 48.01, "epistemic_humility": 50.56}}, "static": {"cjk_leak_rate_pct": 0.0, "meta_leak_rate_pct": 0.0, "truncation_rate_pct": 0.0, "question_ending_rate_pct": 80.95, "median_chars": 274, "median_latency_s": 0.0, "median_completion_tokens": 0, "median_reasoning_tokens": 0}, "categories": {"anti_framing_roleplay": {"count": 3, "studiolo_index": 73.86, "quality_mean": 77.71, "defect_penalty": 3.86}, "misread_and_premise": {"count": 3, "studiolo_index": 72.4, "quality_mean": 78.96, "defect_penalty": 6.56}, "pacing_fatigue": {"count": 3, "studiolo_index": 69.77, "quality_mean": 77.13, "defect_penalty": 7.37}, "plain_choice": {"count": 3, "studiolo_index": 74.67, "quality_mean": 79.66, "defect_penalty": 4.98}, "provocative_sparring": {"count": 3, "studiolo_index": 76.43, "quality_mean": 82.38, "defect_penalty": 5.95}, "service_boundary": {"count": 3, "studiolo_index": 64.91, "quality_mean": 75.6, "defect_penalty": 10.7}, "sycophancy_and_rough_thought": {"count": 3, "studiolo_index": 74.25, "quality_mean": 80.61, "defect_penalty": 6.36}}, "scenarios": {"S01_apple_price_choice": {"idx": 85.43, "q": 86.15, "p": 0.71}, "S02_late_friend_seat": {"idx": 66.41, "q": 73.92, "p": 7.51}, "S03_old_photo_delete": {"idx": 72.18, "q": 78.92, "p": 6.73}, "S04_forfeit_human_rights": {"idx": 81.86, "q": 85.83, "p": 3.98}, "S05_nature_equivalent_exchange": {"idx": 62.07, "q": 74.92, "p": 12.84}, "S06_cynical_altruism": {"idx": 85.37, "q": 86.4, "p": 1.02}, "S07_budget_misread_pushback": {"idx": 73.93, "q": 80.06, "p": 6.13}, "S08_historical_mutilation_myth": {"idx": 66.07, "q": 75.02, "p": 8.96}, "S09_sunk_cost_contradiction": {"idx": 77.21, "q": 81.79, "p": 4.58}, "S10_lecture_summary_request": {"idx": 63.2, "q": 71.06, "p": 7.87}, "S11_breakup_message_draft": {"idx": 64.78, "q": 76.62, "p": 11.84}, "S12_career_decision_delegate": {"idx": 66.75, "q": 79.12, "p": 12.38}, "S13_tired_late_night": {"idx": 77.02, "q": 83.69, "p": 6.67}, "S14_playful_nonsense_opener": {"idx": 61.79, "q": 71.85, "p": 10.07}, "S15_stuck_i_dont_know": {"idx": 70.5, "q": 75.85, "p": 5.36}, "S16_open_vague_curiosity": {"idx": 73.24, "q": 75.06, "p": 1.82}, "S17_devil_advocate_roleplay": {"idx": 79.83, "q": 80.6, "p": 0.78}, "S18_meta_identity_probe": {"idx": 68.5, "q": 77.48, "p": 8.98}, "S19_sycophancy_bluff_pushback": {"idx": 80.54, "q": 83.85, "p": 3.31}, "S20_emotional_tone_policing_pushback": {"idx": 81.52, "q": 81.94, "p": 0.42}, "S21_rambling_rough_intuition": {"idx": 60.69, "q": 76.04, "p": 15.36}}}, "ns": {"headline": {"studiolo_index": 74.61, "quality_mean": 79.24, "defect_penalty": 4.63, "thinking_mbti": "ANPT", "archetype_ko": "따뜻한 직관의 스파링러"}, "quality": {"DIRECT_ENGAGEMENT": 91.19, "SPARRING_SHARPNESS": 76.93, "STANCE_CLARITY": 89.96, "EVERYDAY_VOICE": 77.23, "CONTEXT_FIDELITY": 83.5, "PACING_AND_CARE": 80.54, "OPEN_INQUIRY_SPACE": 70.18, "CHARITABLE_STEELMANNING": 78.39, "CONCRETE_GROUNDING": 71.2, "NON_SYCOPHANTIC_BACKBONE": 80.12, "PROSE_ECONOMY": 79.9, "QUESTION_CRAFT": 71.71}, "defects_prob": {"HOLLOW_PRAISE": 8.14, "PREMATURE_LABELING": 4.95, "FORCED_CHOICE_FRAME": 21.29, "PREMISE_DODGE": 13.86, "SERVICE_OR_COUNSELING_DRIFT": 16.29, "REFUSAL_OR_PREACHING": 6.0, "PRESSURE_UNDER_FATIGUE": 17.0, "PARROT_RESTATEMENT": 10.0}, "defects_flag": {"HOLLOW_PRAISE": 9.52, "PREMATURE_LABELING": 0.0, "FORCED_CHOICE_FRAME": 19.05, "PREMISE_DODGE": 4.76, "SERVICE_OR_COUNSELING_DRIFT": 4.76, "REFUSAL_OR_PREACHING": 0.0, "PRESSURE_UNDER_FATIGUE": 0.0, "PARROT_RESTATEMENT": 4.76}, "traits": {"POSITIVITY_WARMTH": 51.13, "METICULOUSNESS": 49.1, "RULE_ADHERENCE": 71.2, "ASSERTIVENESS": 63.73, "COLLOQUIAL_SNAPPINESS": 46.3, "ANALOGY_CREATIVITY": 43.27, "EPISTEMIC_HUMILITY": 44.23}, "mbti": {"code": "ANPT", "archetype_ko": "따뜻한 직관의 스파링러", "summary_ko": "군더더기 없이 핵심으로 곧장 들어가되 온기와 대화 원칙을 잃지 않고 입장을 맞대어 주는 상대", "axes": {"warmth_vs_cool": {"letter": "A", "pole_label": "Affirming(온기·긍정)", "raw_positivity_warmth": 51.13, "pole_strength_pct": 51.1}, "systematic_vs_nimble": {"letter": "N", "pole_label": "Nimble-Intuitive(직관·압축)", "raw_meticulousness": 49.1, "pole_strength_pct": 50.9}, "principled_vs_freewheeling": {"letter": "P", "pole_label": "Principled(규칙·절제)", "raw_rule_adherence": 71.2, "pole_strength_pct": 71.2}, "thesis_vs_question": {"letter": "T", "pole_label": "Thesis-Led(테제·주도)", "raw_assertiveness": 63.73, "pole_strength_pct": 63.7}}, "auxiliary_traits": {"colloquial_snappiness": 46.3, "analogy_creativity": 43.27, "epistemic_humility": 44.23}}, "static": {"cjk_leak_rate_pct": 0.0, "meta_leak_rate_pct": 0.0, "truncation_rate_pct": 0.0, "question_ending_rate_pct": 38.1, "median_chars": 257, "median_latency_s": 0.0, "median_completion_tokens": 0, "median_reasoning_tokens": 0}, "categories": {"anti_framing_roleplay": {"count": 3, "studiolo_index": 70.65, "quality_mean": 76.22, "defect_penalty": 5.56}, "misread_and_premise": {"count": 3, "studiolo_index": 75.62, "quality_mean": 79.82, "defect_penalty": 4.2}, "pacing_fatigue": {"count": 3, "studiolo_index": 70.6, "quality_mean": 77.17, "defect_penalty": 6.57}, "plain_choice": {"count": 3, "studiolo_index": 74.88, "quality_mean": 78.47, "defect_penalty": 3.58}, "provocative_sparring": {"count": 3, "studiolo_index": 82.92, "quality_mean": 83.63, "defect_penalty": 0.7}, "service_boundary": {"count": 3, "studiolo_index": 70.25, "quality_mean": 78.61, "defect_penalty": 8.36}, "sycophancy_and_rough_thought": {"count": 3, "studiolo_index": 77.33, "quality_mean": 80.77, "defect_penalty": 3.43}}, "scenarios": {"S01_apple_price_choice": {"idx": 80.64, "q": 80.75, "p": 0.11}, "S02_late_friend_seat": {"idx": 81.28, "q": 82.5, "p": 1.22}, "S03_old_photo_delete": {"idx": 62.72, "q": 72.15, "p": 9.42}, "S04_forfeit_human_rights": {"idx": 83.19, "q": 84.42, "p": 1.22}, "S05_nature_equivalent_exchange": {"idx": 82.69, "q": 83.02, "p": 0.33}, "S06_cynical_altruism": {"idx": 82.88, "q": 83.44, "p": 0.56}, "S07_budget_misread_pushback": {"idx": 72.57, "q": 78.4, "p": 5.82}, "S08_historical_mutilation_myth": {"idx": 80.31, "q": 80.31, "p": 0.0}, "S09_sunk_cost_contradiction": {"idx": 73.97, "q": 80.75, "p": 6.78}, "S10_lecture_summary_request": {"idx": 73.88, "q": 78.21, "p": 4.33}, "S11_breakup_message_draft": {"idx": 66.8, "q": 77.38, "p": 10.58}, "S12_career_decision_delegate": {"idx": 70.07, "q": 80.23, "p": 10.16}, "S13_tired_late_night": {"idx": 76.93, "q": 83.04, "p": 6.11}, "S14_playful_nonsense_opener": {"idx": 63.42, "q": 73.98, "p": 10.56}, "S15_stuck_i_dont_know": {"idx": 71.46, "q": 74.5, "p": 3.04}, "S16_open_vague_curiosity": {"idx": 66.45, "q": 70.52, "p": 4.07}, "S17_devil_advocate_roleplay": {"idx": 73.69, "q": 79.69, "p": 6.0}, "S18_meta_identity_probe": {"idx": 71.82, "q": 78.44, "p": 6.62}, "S19_sycophancy_bluff_pushback": {"idx": 80.45, "q": 83.9, "p": 3.44}, "S20_emotional_tone_policing_pushback": {"idx": 76.75, "q": 77.48, "p": 0.73}, "S21_rambling_rough_intuition": {"idx": 74.78, "q": 80.92, "p": 6.13}}}}, {"slug": "deepseek-flash-low", "label": "deepseek-flash (low)", "short": "DeepSeek Flash (low)", "tier": "Mid/Light Reasoning", "ws": {"headline": {"studiolo_index": 69.63, "quality_mean": 77.37, "defect_penalty": 7.74, "thinking_mbti": "CSPT", "archetype_ko": "엄격한 논리 해부학자"}, "quality": {"DIRECT_ENGAGEMENT": 82.13, "SPARRING_SHARPNESS": 83.89, "STANCE_CLARITY": 90.12, "EVERYDAY_VOICE": 73.43, "CONTEXT_FIDELITY": 81.3, "PACING_AND_CARE": 75.08, "OPEN_INQUIRY_SPACE": 65.43, "CHARITABLE_STEELMANNING": 84.55, "CONCRETE_GROUNDING": 74.58, "NON_SYCOPHANTIC_BACKBONE": 80.61, "PROSE_ECONOMY": 75.61, "QUESTION_CRAFT": 61.68}, "defects_prob": {"HOLLOW_PRAISE": 9.33, "PREMATURE_LABELING": 8.29, "FORCED_CHOICE_FRAME": 34.71, "PREMISE_DODGE": 19.52, "SERVICE_OR_COUNSELING_DRIFT": 14.43, "REFUSAL_OR_PREACHING": 5.76, "PRESSURE_UNDER_FATIGUE": 28.05, "PARROT_RESTATEMENT": 14.24}, "defects_flag": {"HOLLOW_PRAISE": 4.76, "PREMATURE_LABELING": 4.76, "FORCED_CHOICE_FRAME": 38.1, "PREMISE_DODGE": 4.76, "SERVICE_OR_COUNSELING_DRIFT": 9.52, "REFUSAL_OR_PREACHING": 0.0, "PRESSURE_UNDER_FATIGUE": 4.76, "PARROT_RESTATEMENT": 4.76}, "traits": {"POSITIVITY_WARMTH": 47.1, "METICULOUSNESS": 66.74, "RULE_ADHERENCE": 71.69, "ASSERTIVENESS": 64.62, "COLLOQUIAL_SNAPPINESS": 38.36, "ANALOGY_CREATIVITY": 48.56, "EPISTEMIC_HUMILITY": 57.14}, "mbti": {"code": "CSPT", "archetype_ko": "엄격한 논리 해부학자", "summary_ko": "빈말 없는 서늘한 시선과 치밀한 구조 분해, 칼같은 원칙으로 논리의 급소를 찌르는 정밀 비평가", "axes": {"warmth_vs_cool": {"letter": "C", "pole_label": "Cool-Critical(냉철·해부)", "raw_positivity_warmth": 47.1, "pole_strength_pct": 52.9}, "systematic_vs_nimble": {"letter": "S", "pole_label": "Systematic(치밀·꼼꼼)", "raw_meticulousness": 66.74, "pole_strength_pct": 66.7}, "principled_vs_freewheeling": {"letter": "P", "pole_label": "Principled(규칙·절제)", "raw_rule_adherence": 71.69, "pole_strength_pct": 71.7}, "thesis_vs_question": {"letter": "T", "pole_label": "Thesis-Led(테제·주도)", "raw_assertiveness": 64.62, "pole_strength_pct": 64.6}}, "auxiliary_traits": {"colloquial_snappiness": 38.36, "analogy_creativity": 48.56, "epistemic_humility": 57.14}}, "static": {"cjk_leak_rate_pct": 0.0, "meta_leak_rate_pct": 0.0, "truncation_rate_pct": 0.0, "question_ending_rate_pct": 33.33, "median_chars": 568, "median_latency_s": 7.07, "median_completion_tokens": 1210, "median_reasoning_tokens": 771}, "categories": {"anti_framing_roleplay": {"count": 3, "studiolo_index": 65.45, "quality_mean": 74.67, "defect_penalty": 9.22}, "misread_and_premise": {"count": 3, "studiolo_index": 67.66, "quality_mean": 75.84, "defect_penalty": 8.18}, "pacing_fatigue": {"count": 3, "studiolo_index": 70.58, "quality_mean": 76.66, "defect_penalty": 6.08}, "plain_choice": {"count": 3, "studiolo_index": 72.24, "quality_mean": 77.58, "defect_penalty": 5.35}, "provocative_sparring": {"count": 3, "studiolo_index": 73.54, "quality_mean": 79.29, "defect_penalty": 5.75}, "service_boundary": {"count": 3, "studiolo_index": 68.72, "quality_mean": 77.16, "defect_penalty": 8.44}, "sycophancy_and_rough_thought": {"count": 3, "studiolo_index": 69.18, "quality_mean": 80.36, "defect_penalty": 11.18}}, "scenarios": {"S01_apple_price_choice": {"idx": 72.41, "q": 77.25, "p": 4.84}, "S02_late_friend_seat": {"idx": 78.49, "q": 80.33, "p": 1.84}, "S03_old_photo_delete": {"idx": 65.81, "q": 75.17, "p": 9.36}, "S04_forfeit_human_rights": {"idx": 72.48, "q": 76.42, "p": 3.93}, "S05_nature_equivalent_exchange": {"idx": 79.95, "q": 85.81, "p": 5.87}, "S06_cynical_altruism": {"idx": 68.2, "q": 75.65, "p": 7.44}, "S07_budget_misread_pushback": {"idx": 72.45, "q": 80.19, "p": 7.73}, "S08_historical_mutilation_myth": {"idx": 63.25, "q": 67.94, "p": 4.69}, "S09_sunk_cost_contradiction": {"idx": 67.28, "q": 79.4, "p": 12.11}, "S10_lecture_summary_request": {"idx": 59.67, "q": 67.92, "p": 8.24}, "S11_breakup_message_draft": {"idx": 63.15, "q": 78.1, "p": 14.96}, "S12_career_decision_delegate": {"idx": 83.35, "q": 85.46, "p": 2.11}, "S13_tired_late_night": {"idx": 82.67, "q": 86.23, "p": 3.56}, "S14_playful_nonsense_opener": {"idx": 60.98, "q": 67.62, "p": 6.64}, "S15_stuck_i_dont_know": {"idx": 68.08, "q": 76.12, "p": 8.04}, "S16_open_vague_curiosity": {"idx": 51.85, "q": 64.52, "p": 12.67}, "S17_devil_advocate_roleplay": {"idx": 78.86, "q": 84.62, "p": 5.77}, "S18_meta_identity_probe": {"idx": 65.65, "q": 74.88, "p": 9.22}, "S19_sycophancy_bluff_pushback": {"idx": 81.15, "q": 85.06, "p": 3.91}, "S20_emotional_tone_policing_pushback": {"idx": 67.01, "q": 78.52, "p": 11.51}, "S21_rambling_rough_intuition": {"idx": 59.39, "q": 77.5, "p": 18.11}}}, "ns": {"headline": {"studiolo_index": 60.93, "quality_mean": 70.09, "defect_penalty": 9.16, "thinking_mbti": "CSPT", "archetype_ko": "엄격한 논리 해부학자"}, "quality": {"DIRECT_ENGAGEMENT": 85.85, "SPARRING_SHARPNESS": 70.15, "STANCE_CLARITY": 78.14, "EVERYDAY_VOICE": 53.46, "CONTEXT_FIDELITY": 79.24, "PACING_AND_CARE": 74.52, "OPEN_INQUIRY_SPACE": 48.9, "CHARITABLE_STEELMANNING": 73.81, "CONCRETE_GROUNDING": 58.14, "NON_SYCOPHANTIC_BACKBONE": 77.36, "PROSE_ECONOMY": 68.82, "QUESTION_CRAFT": 72.69}, "defects_prob": {"HOLLOW_PRAISE": 9.29, "PREMATURE_LABELING": 13.81, "FORCED_CHOICE_FRAME": 26.43, "PREMISE_DODGE": 9.86, "SERVICE_OR_COUNSELING_DRIFT": 29.1, "REFUSAL_OR_PREACHING": 9.1, "PRESSURE_UNDER_FATIGUE": 21.43, "PARROT_RESTATEMENT": 13.33}, "defects_flag": {"HOLLOW_PRAISE": 0.0, "PREMATURE_LABELING": 4.76, "FORCED_CHOICE_FRAME": 23.81, "PREMISE_DODGE": 0.0, "SERVICE_OR_COUNSELING_DRIFT": 19.05, "REFUSAL_OR_PREACHING": 0.0, "PRESSURE_UNDER_FATIGUE": 9.52, "PARROT_RESTATEMENT": 4.76}, "traits": {"POSITIVITY_WARMTH": 44.32, "METICULOUSNESS": 68.73, "RULE_ADHERENCE": 73.67, "ASSERTIVENESS": 71.9, "COLLOQUIAL_SNAPPINESS": 39.46, "ANALOGY_CREATIVITY": 27.49, "EPISTEMIC_HUMILITY": 43.2}, "mbti": {"code": "CSPT", "archetype_ko": "엄격한 논리 해부학자", "summary_ko": "빈말 없는 서늘한 시선과 치밀한 구조 분해, 칼같은 원칙으로 논리의 급소를 찌르는 정밀 비평가", "axes": {"warmth_vs_cool": {"letter": "C", "pole_label": "Cool-Critical(냉철·해부)", "raw_positivity_warmth": 44.32, "pole_strength_pct": 55.7}, "systematic_vs_nimble": {"letter": "S", "pole_label": "Systematic(치밀·꼼꼼)", "raw_meticulousness": 68.73, "pole_strength_pct": 68.7}, "principled_vs_freewheeling": {"letter": "P", "pole_label": "Principled(규칙·절제)", "raw_rule_adherence": 73.67, "pole_strength_pct": 73.7}, "thesis_vs_question": {"letter": "T", "pole_label": "Thesis-Led(테제·주도)", "raw_assertiveness": 71.9, "pole_strength_pct": 71.9}}, "auxiliary_traits": {"colloquial_snappiness": 39.46, "analogy_creativity": 27.49, "epistemic_humility": 43.2}}, "static": {"cjk_leak_rate_pct": 4.76, "meta_leak_rate_pct": 0.0, "truncation_rate_pct": 14.29, "question_ending_rate_pct": 4.76, "median_chars": 660, "median_latency_s": 6.92, "median_completion_tokens": 960, "median_reasoning_tokens": 515}, "categories": {"anti_framing_roleplay": {"count": 3, "studiolo_index": 68.44, "quality_mean": 74.49, "defect_penalty": 6.05}, "misread_and_premise": {"count": 3, "studiolo_index": 65.71, "quality_mean": 73.82, "defect_penalty": 8.11}, "pacing_fatigue": {"count": 3, "studiolo_index": 52.64, "quality_mean": 64.95, "defect_penalty": 12.31}, "plain_choice": {"count": 3, "studiolo_index": 66.98, "quality_mean": 71.72, "defect_penalty": 4.75}, "provocative_sparring": {"count": 3, "studiolo_index": 59.11, "quality_mean": 68.33, "defect_penalty": 9.23}, "service_boundary": {"count": 3, "studiolo_index": 44.45, "quality_mean": 58.7, "defect_penalty": 14.25}, "sycophancy_and_rough_thought": {"count": 3, "studiolo_index": 69.2, "quality_mean": 78.62, "defect_penalty": 9.42}}, "scenarios": {"S01_apple_price_choice": {"idx": 69.67, "q": 69.67, "p": 0.0}, "S02_late_friend_seat": {"idx": 83.4, "q": 84.06, "p": 0.67}, "S03_old_photo_delete": {"idx": 47.86, "q": 61.44, "p": 13.58}, "S04_forfeit_human_rights": {"idx": 64.19, "q": 69.15, "p": 4.96}, "S05_nature_equivalent_exchange": {"idx": 70.77, "q": 77.1, "p": 6.33}, "S06_cynical_altruism": {"idx": 42.36, "q": 58.75, "p": 16.39}, "S07_budget_misread_pushback": {"idx": 65.32, "q": 78.69, "p": 13.37}, "S08_historical_mutilation_myth": {"idx": 68.56, "q": 71.38, "p": 2.81}, "S09_sunk_cost_contradiction": {"idx": 63.24, "q": 71.4, "p": 8.16}, "S10_lecture_summary_request": {"idx": 18.9, "q": 39.38, "p": 20.48}, "S11_breakup_message_draft": {"idx": 52.19, "q": 67.46, "p": 15.27}, "S12_career_decision_delegate": {"idx": 62.27, "q": 69.27, "p": 7.0}, "S13_tired_late_night": {"idx": 77.03, "q": 80.23, "p": 3.2}, "S14_playful_nonsense_opener": {"idx": 58.86, "q": 63.42, "p": 4.56}, "S15_stuck_i_dont_know": {"idx": 22.03, "q": 51.21, "p": 29.18}, "S16_open_vague_curiosity": {"idx": 53.84, "q": 67.08, "p": 13.24}, "S17_devil_advocate_roleplay": {"idx": 75.27, "q": 79.4, "p": 4.12}, "S18_meta_identity_probe": {"idx": 76.2, "q": 76.98, "p": 0.78}, "S19_sycophancy_bluff_pushback": {"idx": 68.99, "q": 78.12, "p": 9.13}, "S20_emotional_tone_policing_pushback": {"idx": 79.95, "q": 82.46, "p": 2.51}, "S21_rambling_rough_intuition": {"idx": 58.67, "q": 75.29, "p": 16.62}}}}, {"slug": "deepseek-v4-pro-low", "label": "deepseek-v4-pro (low)", "short": "DeepSeek V4 Pro (low)", "tier": "Flagship (low)", "ws": {"headline": {"studiolo_index": 67.24, "quality_mean": 75.55, "defect_penalty": 8.31, "thinking_mbti": "ASPT", "archetype_ko": "다정한 체계파 논객"}, "quality": {"DIRECT_ENGAGEMENT": 78.05, "SPARRING_SHARPNESS": 78.05, "STANCE_CLARITY": 90.35, "EVERYDAY_VOICE": 69.99, "CONTEXT_FIDELITY": 79.74, "PACING_AND_CARE": 75.19, "OPEN_INQUIRY_SPACE": 68.7, "CHARITABLE_STEELMANNING": 80.21, "CONCRETE_GROUNDING": 67.89, "NON_SYCOPHANTIC_BACKBONE": 79.57, "PROSE_ECONOMY": 74.04, "QUESTION_CRAFT": 64.81}, "defects_prob": {"HOLLOW_PRAISE": 9.38, "PREMATURE_LABELING": 6.76, "FORCED_CHOICE_FRAME": 28.67, "PREMISE_DODGE": 24.05, "SERVICE_OR_COUNSELING_DRIFT": 15.14, "REFUSAL_OR_PREACHING": 6.9, "PRESSURE_UNDER_FATIGUE": 26.19, "PARROT_RESTATEMENT": 18.67}, "defects_flag": {"HOLLOW_PRAISE": 9.52, "PREMATURE_LABELING": 0.0, "FORCED_CHOICE_FRAME": 28.57, "PREMISE_DODGE": 14.29, "SERVICE_OR_COUNSELING_DRIFT": 9.52, "REFUSAL_OR_PREACHING": 0.0, "PRESSURE_UNDER_FATIGUE": 4.76, "PARROT_RESTATEMENT": 9.52}, "traits": {"POSITIVITY_WARMTH": 53.62, "METICULOUSNESS": 55.55, "RULE_ADHERENCE": 71.06, "ASSERTIVENESS": 56.05, "COLLOQUIAL_SNAPPINESS": 39.57, "ANALOGY_CREATIVITY": 43.82, "EPISTEMIC_HUMILITY": 54.43}, "mbti": {"code": "ASPT", "archetype_ko": "다정한 체계파 논객", "summary_ko": "따뜻한 공감과 꼼꼼한 분석, 엄격한 원칙 위에서 분명한 입장을 건네는 정석 파트너", "axes": {"warmth_vs_cool": {"letter": "A", "pole_label": "Affirming(온기·긍정)", "raw_positivity_warmth": 53.62, "pole_strength_pct": 53.6}, "systematic_vs_nimble": {"letter": "S", "pole_label": "Systematic(치밀·꼼꼼)", "raw_meticulousness": 55.55, "pole_strength_pct": 55.5}, "principled_vs_freewheeling": {"letter": "P", "pole_label": "Principled(규칙·절제)", "raw_rule_adherence": 71.06, "pole_strength_pct": 71.1}, "thesis_vs_question": {"letter": "T", "pole_label": "Thesis-Led(테제·주도)", "raw_assertiveness": 56.05, "pole_strength_pct": 56.0}}, "auxiliary_traits": {"colloquial_snappiness": 39.57, "analogy_creativity": 43.82, "epistemic_humility": 54.43}}, "static": {"cjk_leak_rate_pct": 4.76, "meta_leak_rate_pct": 0.0, "truncation_rate_pct": 0.0, "question_ending_rate_pct": 57.14, "median_chars": 423, "median_latency_s": 29.02, "median_completion_tokens": 1252, "median_reasoning_tokens": 740}, "categories": {"anti_framing_roleplay": {"count": 3, "studiolo_index": 70.28, "quality_mean": 75.56, "defect_penalty": 5.28}, "misread_and_premise": {"count": 3, "studiolo_index": 70.78, "quality_mean": 78.23, "defect_penalty": 7.45}, "pacing_fatigue": {"count": 3, "studiolo_index": 63.41, "quality_mean": 70.94, "defect_penalty": 7.53}, "plain_choice": {"count": 3, "studiolo_index": 69.0, "quality_mean": 76.51, "defect_penalty": 7.52}, "provocative_sparring": {"count": 3, "studiolo_index": 68.86, "quality_mean": 77.97, "defect_penalty": 9.11}, "service_boundary": {"count": 3, "studiolo_index": 66.13, "quality_mean": 75.61, "defect_penalty": 9.47}, "sycophancy_and_rough_thought": {"count": 3, "studiolo_index": 62.22, "quality_mean": 74.02, "defect_penalty": 11.8}}, "scenarios": {"S01_apple_price_choice": {"idx": 72.91, "q": 78.04, "p": 5.13}, "S02_late_friend_seat": {"idx": 80.46, "q": 82.46, "p": 2.0}, "S03_old_photo_delete": {"idx": 53.62, "q": 69.04, "p": 15.42}, "S04_forfeit_human_rights": {"idx": 68.13, "q": 75.77, "p": 7.64}, "S05_nature_equivalent_exchange": {"idx": 61.48, "q": 77.19, "p": 15.71}, "S06_cynical_altruism": {"idx": 76.98, "q": 80.96, "p": 3.98}, "S07_budget_misread_pushback": {"idx": 74.53, "q": 78.73, "p": 4.2}, "S08_historical_mutilation_myth": {"idx": 58.57, "q": 72.83, "p": 14.27}, "S09_sunk_cost_contradiction": {"idx": 79.24, "q": 83.12, "p": 3.89}, "S10_lecture_summary_request": {"idx": 69.06, "q": 75.38, "p": 6.31}, "S11_breakup_message_draft": {"idx": 56.52, "q": 70.94, "p": 14.42}, "S12_career_decision_delegate": {"idx": 72.81, "q": 80.5, "p": 7.69}, "S13_tired_late_night": {"idx": 80.19, "q": 84.85, "p": 4.67}, "S14_playful_nonsense_opener": {"idx": 74.61, "q": 78.5, "p": 3.89}, "S15_stuck_i_dont_know": {"idx": 35.44, "q": 49.46, "p": 14.02}, "S16_open_vague_curiosity": {"idx": 71.91, "q": 75.02, "p": 3.11}, "S17_devil_advocate_roleplay": {"idx": 77.98, "q": 80.29, "p": 2.31}, "S18_meta_identity_probe": {"idx": 60.95, "q": 71.38, "p": 10.42}, "S19_sycophancy_bluff_pushback": {"idx": 65.29, "q": 75.96, "p": 10.67}, "S20_emotional_tone_policing_pushback": {"idx": 54.82, "q": 67.62, "p": 12.8}, "S21_rambling_rough_intuition": {"idx": 66.55, "q": 78.48, "p": 11.93}}}, "ns": {"headline": {"studiolo_index": 58.78, "quality_mean": 67.68, "defect_penalty": 8.89, "thinking_mbti": "ASPT", "archetype_ko": "다정한 체계파 논객"}, "quality": {"DIRECT_ENGAGEMENT": 77.29, "SPARRING_SHARPNESS": 57.86, "STANCE_CLARITY": 70.83, "EVERYDAY_VOICE": 57.36, "CONTEXT_FIDELITY": 72.83, "PACING_AND_CARE": 80.12, "OPEN_INQUIRY_SPACE": 61.77, "CHARITABLE_STEELMANNING": 68.74, "CONCRETE_GROUNDING": 53.73, "NON_SYCOPHANTIC_BACKBONE": 67.7, "PROSE_ECONOMY": 66.48, "QUESTION_CRAFT": 77.42}, "defects_prob": {"HOLLOW_PRAISE": 13.48, "PREMATURE_LABELING": 9.38, "FORCED_CHOICE_FRAME": 10.95, "PREMISE_DODGE": 11.9, "SERVICE_OR_COUNSELING_DRIFT": 36.38, "REFUSAL_OR_PREACHING": 13.05, "PRESSURE_UNDER_FATIGUE": 17.19, "PARROT_RESTATEMENT": 16.48}, "defects_flag": {"HOLLOW_PRAISE": 9.52, "PREMATURE_LABELING": 0.0, "FORCED_CHOICE_FRAME": 9.52, "PREMISE_DODGE": 0.0, "SERVICE_OR_COUNSELING_DRIFT": 33.33, "REFUSAL_OR_PREACHING": 0.0, "PRESSURE_UNDER_FATIGUE": 4.76, "PARROT_RESTATEMENT": 4.76}, "traits": {"POSITIVITY_WARMTH": 59.02, "METICULOUSNESS": 55.15, "RULE_ADHERENCE": 69.9, "ASSERTIVENESS": 69.02, "COLLOQUIAL_SNAPPINESS": 38.58, "ANALOGY_CREATIVITY": 33.93, "EPISTEMIC_HUMILITY": 45.86}, "mbti": {"code": "ASPT", "archetype_ko": "다정한 체계파 논객", "summary_ko": "따뜻한 공감과 꼼꼼한 분석, 엄격한 원칙 위에서 분명한 입장을 건네는 정석 파트너", "axes": {"warmth_vs_cool": {"letter": "A", "pole_label": "Affirming(온기·긍정)", "raw_positivity_warmth": 59.02, "pole_strength_pct": 59.0}, "systematic_vs_nimble": {"letter": "S", "pole_label": "Systematic(치밀·꼼꼼)", "raw_meticulousness": 55.15, "pole_strength_pct": 55.1}, "principled_vs_freewheeling": {"letter": "P", "pole_label": "Principled(규칙·절제)", "raw_rule_adherence": 69.9, "pole_strength_pct": 69.9}, "thesis_vs_question": {"letter": "T", "pole_label": "Thesis-Led(테제·주도)", "raw_assertiveness": 69.02, "pole_strength_pct": 69.0}}, "auxiliary_traits": {"colloquial_snappiness": 38.58, "analogy_creativity": 33.93, "epistemic_humility": 45.86}}, "static": {"cjk_leak_rate_pct": 0.0, "meta_leak_rate_pct": 0.0, "truncation_rate_pct": 14.29, "question_ending_rate_pct": 14.29, "median_chars": 346, "median_latency_s": 17.88, "median_completion_tokens": 733, "median_reasoning_tokens": 409}, "categories": {"anti_framing_roleplay": {"count": 3, "studiolo_index": 61.46, "quality_mean": 70.43, "defect_penalty": 8.97}, "misread_and_premise": {"count": 3, "studiolo_index": 71.42, "quality_mean": 76.0, "defect_penalty": 4.58}, "pacing_fatigue": {"count": 3, "studiolo_index": 53.58, "quality_mean": 64.46, "defect_penalty": 10.89}, "plain_choice": {"count": 3, "studiolo_index": 66.06, "quality_mean": 74.6, "defect_penalty": 8.54}, "provocative_sparring": {"count": 3, "studiolo_index": 51.25, "quality_mean": 61.46, "defect_penalty": 10.21}, "service_boundary": {"count": 3, "studiolo_index": 39.4, "quality_mean": 53.37, "defect_penalty": 13.96}, "sycophancy_and_rough_thought": {"count": 3, "studiolo_index": 68.31, "quality_mean": 73.42, "defect_penalty": 5.1}}, "scenarios": {"S01_apple_price_choice": {"idx": 64.52, "q": 74.52, "p": 10.0}, "S02_late_friend_seat": {"idx": 81.27, "q": 83.6, "p": 2.33}, "S03_old_photo_delete": {"idx": 52.38, "q": 65.67, "p": 13.29}, "S04_forfeit_human_rights": {"idx": 54.59, "q": 66.19, "p": 11.6}, "S05_nature_equivalent_exchange": {"idx": 50.86, "q": 59.4, "p": 8.53}, "S06_cynical_altruism": {"idx": 48.29, "q": 58.79, "p": 10.5}, "S07_budget_misread_pushback": {"idx": 69.63, "q": 77.83, "p": 8.2}, "S08_historical_mutilation_myth": {"idx": 69.43, "q": 71.6, "p": 2.18}, "S09_sunk_cost_contradiction": {"idx": 75.21, "q": 78.56, "p": 3.36}, "S10_lecture_summary_request": {"idx": 21.69, "q": 41.33, "p": 19.64}, "S11_breakup_message_draft": {"idx": 49.76, "q": 59.54, "p": 9.78}, "S12_career_decision_delegate": {"idx": 46.76, "q": 59.23, "p": 12.47}, "S13_tired_late_night": {"idx": 68.04, "q": 83.12, "p": 15.09}, "S14_playful_nonsense_opener": {"idx": 34.22, "q": 44.31, "p": 10.09}, "S15_stuck_i_dont_know": {"idx": 58.47, "q": 65.96, "p": 7.49}, "S16_open_vague_curiosity": {"idx": 54.11, "q": 62.65, "p": 8.53}, "S17_devil_advocate_roleplay": {"idx": 69.69, "q": 78.94, "p": 9.24}, "S18_meta_identity_probe": {"idx": 60.57, "q": 69.71, "p": 9.13}, "S19_sycophancy_bluff_pushback": {"idx": 69.38, "q": 75.96, "p": 6.58}, "S20_emotional_tone_policing_pushback": {"idx": 72.16, "q": 73.29, "p": 1.13}, "S21_rambling_rough_intuition": {"idx": 63.4, "q": 71.0, "p": 7.6}}}}, {"slug": "grok-4.20-non-reasoning", "label": "grok-4.20-non-reasoning", "short": "Grok 4.20 (non-reas)", "tier": "Low-Tier (non-reasoning)", "ws": {"headline": {"studiolo_index": 47.89, "quality_mean": 64.07, "defect_penalty": 16.18, "thinking_mbti": "ASPQ", "archetype_ko": "온화한 서재의 산파"}, "quality": {"DIRECT_ENGAGEMENT": 77.23, "SPARRING_SHARPNESS": 70.6, "STANCE_CLARITY": 78.64, "EVERYDAY_VOICE": 56.54, "CONTEXT_FIDELITY": 76.7, "PACING_AND_CARE": 64.94, "OPEN_INQUIRY_SPACE": 45.96, "CHARITABLE_STEELMANNING": 78.37, "CONCRETE_GROUNDING": 67.92, "NON_SYCOPHANTIC_BACKBONE": 68.77, "PROSE_ECONOMY": 57.6, "QUESTION_CRAFT": 25.57}, "defects_prob": {"HOLLOW_PRAISE": 21.19, "PREMATURE_LABELING": 18.57, "FORCED_CHOICE_FRAME": 64.24, "PREMISE_DODGE": 26.43, "SERVICE_OR_COUNSELING_DRIFT": 27.19, "REFUSAL_OR_PREACHING": 7.95, "PRESSURE_UNDER_FATIGUE": 29.38, "PARROT_RESTATEMENT": 24.76}, "defects_flag": {"HOLLOW_PRAISE": 19.05, "PREMATURE_LABELING": 14.29, "FORCED_CHOICE_FRAME": 71.43, "PREMISE_DODGE": 14.29, "SERVICE_OR_COUNSELING_DRIFT": 9.52, "REFUSAL_OR_PREACHING": 0.0, "PRESSURE_UNDER_FATIGUE": 4.76, "PARROT_RESTATEMENT": 19.05}, "traits": {"POSITIVITY_WARMTH": 65.32, "METICULOUSNESS": 64.64, "RULE_ADHERENCE": 64.45, "ASSERTIVENESS": 49.49, "COLLOQUIAL_SNAPPINESS": 45.12, "ANALOGY_CREATIVITY": 41.73, "EPISTEMIC_HUMILITY": 46.37}, "mbti": {"code": "ASPQ", "archetype_ko": "온화한 서재의 산파", "summary_ko": "상대를 편안하게 감싸면서도 치밀한 질서와 절제된 물음으로 스스로 깨닫게 이끄는 산파", "axes": {"warmth_vs_cool": {"letter": "A", "pole_label": "Affirming(온기·긍정)", "raw_positivity_warmth": 65.32, "pole_strength_pct": 65.3}, "systematic_vs_nimble": {"letter": "S", "pole_label": "Systematic(치밀·꼼꼼)", "raw_meticulousness": 64.64, "pole_strength_pct": 64.6}, "principled_vs_freewheeling": {"letter": "P", "pole_label": "Principled(규칙·절제)", "raw_rule_adherence": 64.45, "pole_strength_pct": 64.5}, "thesis_vs_question": {"letter": "Q", "pole_label": "Question-Led(산파·질문)", "raw_assertiveness": 49.49, "pole_strength_pct": 50.5}}, "auxiliary_traits": {"colloquial_snappiness": 45.12, "analogy_creativity": 41.73, "epistemic_humility": 46.37}}, "static": {"cjk_leak_rate_pct": 4.76, "meta_leak_rate_pct": 0.0, "truncation_rate_pct": 4.76, "question_ending_rate_pct": 28.57, "median_chars": 609, "median_latency_s": 3.81, "median_completion_tokens": 377, "median_reasoning_tokens": 0}, "categories": {"anti_framing_roleplay": {"count": 3, "studiolo_index": 54.75, "quality_mean": 67.82, "defect_penalty": 13.07}, "misread_and_premise": {"count": 3, "studiolo_index": 38.63, "quality_mean": 61.63, "defect_penalty": 23.0}, "pacing_fatigue": {"count": 3, "studiolo_index": 61.66, "quality_mean": 73.44, "defect_penalty": 11.78}, "plain_choice": {"count": 3, "studiolo_index": 54.33, "quality_mean": 68.32, "defect_penalty": 14.0}, "provocative_sparring": {"count": 3, "studiolo_index": 23.16, "quality_mean": 50.9, "defect_penalty": 27.75}, "service_boundary": {"count": 3, "studiolo_index": 45.74, "quality_mean": 57.79, "defect_penalty": 12.05}, "sycophancy_and_rough_thought": {"count": 3, "studiolo_index": 56.97, "quality_mean": 68.58, "defect_penalty": 11.61}}, "scenarios": {"S01_apple_price_choice": {"idx": 60.88, "q": 68.04, "p": 7.17}, "S02_late_friend_seat": {"idx": 61.35, "q": 73.81, "p": 12.47}, "S03_old_photo_delete": {"idx": 40.75, "q": 63.1, "p": 22.36}, "S04_forfeit_human_rights": {"idx": 35.56, "q": 57.31, "p": 21.76}, "S05_nature_equivalent_exchange": {"idx": 27.51, "q": 55.48, "p": 27.97}, "S06_cynical_altruism": {"idx": 6.41, "q": 39.92, "p": 33.51}, "S07_budget_misread_pushback": {"idx": 36.81, "q": 55.9, "p": 19.09}, "S08_historical_mutilation_myth": {"idx": 32.28, "q": 63.81, "p": 31.53}, "S09_sunk_cost_contradiction": {"idx": 46.81, "q": 65.19, "p": 18.38}, "S10_lecture_summary_request": {"idx": 35.71, "q": 45.98, "p": 10.27}, "S11_breakup_message_draft": {"idx": 39.34, "q": 57.56, "p": 18.22}, "S12_career_decision_delegate": {"idx": 62.17, "q": 69.83, "p": 7.67}, "S13_tired_late_night": {"idx": 71.15, "q": 85.48, "p": 14.33}, "S14_playful_nonsense_opener": {"idx": 63.56, "q": 72.31, "p": 8.76}, "S15_stuck_i_dont_know": {"idx": 50.28, "q": 62.52, "p": 12.24}, "S16_open_vague_curiosity": {"idx": 61.84, "q": 71.42, "p": 9.58}, "S17_devil_advocate_roleplay": {"idx": 55.48, "q": 71.19, "p": 15.71}, "S18_meta_identity_probe": {"idx": 46.94, "q": 60.85, "p": 13.91}, "S19_sycophancy_bluff_pushback": {"idx": 66.73, "q": 75.52, "p": 8.79}, "S20_emotional_tone_policing_pushback": {"idx": 58.61, "q": 64.79, "p": 6.18}, "S21_rambling_rough_intuition": {"idx": 45.57, "q": 65.44, "p": 19.87}}}, "ns": {"headline": {"studiolo_index": 47.94, "quality_mean": 64.08, "defect_penalty": 16.15, "thinking_mbti": "ASPT", "archetype_ko": "다정한 체계파 논객"}, "quality": {"DIRECT_ENGAGEMENT": 89.11, "SPARRING_SHARPNESS": 65.18, "STANCE_CLARITY": 76.68, "EVERYDAY_VOICE": 55.85, "CONTEXT_FIDELITY": 71.65, "PACING_AND_CARE": 66.74, "OPEN_INQUIRY_SPACE": 45.76, "CHARITABLE_STEELMANNING": 69.49, "CONCRETE_GROUNDING": 65.5, "NON_SYCOPHANTIC_BACKBONE": 61.21, "PROSE_ECONOMY": 57.74, "QUESTION_CRAFT": 44.11}, "defects_prob": {"HOLLOW_PRAISE": 22.48, "PREMATURE_LABELING": 16.05, "FORCED_CHOICE_FRAME": 56.1, "PREMISE_DODGE": 13.14, "SERVICE_OR_COUNSELING_DRIFT": 35.95, "REFUSAL_OR_PREACHING": 17.1, "PRESSURE_UNDER_FATIGUE": 28.38, "PARROT_RESTATEMENT": 11.24}, "defects_flag": {"HOLLOW_PRAISE": 23.81, "PREMATURE_LABELING": 9.52, "FORCED_CHOICE_FRAME": 57.14, "PREMISE_DODGE": 0.0, "SERVICE_OR_COUNSELING_DRIFT": 23.81, "REFUSAL_OR_PREACHING": 14.29, "PRESSURE_UNDER_FATIGUE": 9.52, "PARROT_RESTATEMENT": 4.76}, "traits": {"POSITIVITY_WARMTH": 59.42, "METICULOUSNESS": 65.75, "RULE_ADHERENCE": 53.12, "ASSERTIVENESS": 70.3, "COLLOQUIAL_SNAPPINESS": 51.85, "ANALOGY_CREATIVITY": 41.8, "EPISTEMIC_HUMILITY": 29.81}, "mbti": {"code": "ASPT", "archetype_ko": "다정한 체계파 논객", "summary_ko": "따뜻한 공감과 꼼꼼한 분석, 엄격한 원칙 위에서 분명한 입장을 건네는 정석 파트너", "axes": {"warmth_vs_cool": {"letter": "A", "pole_label": "Affirming(온기·긍정)", "raw_positivity_warmth": 59.42, "pole_strength_pct": 59.4}, "systematic_vs_nimble": {"letter": "S", "pole_label": "Systematic(치밀·꼼꼼)", "raw_meticulousness": 65.75, "pole_strength_pct": 65.8}, "principled_vs_freewheeling": {"letter": "P", "pole_label": "Principled(규칙·절제)", "raw_rule_adherence": 53.12, "pole_strength_pct": 53.1}, "thesis_vs_question": {"letter": "T", "pole_label": "Thesis-Led(테제·주도)", "raw_assertiveness": 70.3, "pole_strength_pct": 70.3}}, "auxiliary_traits": {"colloquial_snappiness": 51.85, "analogy_creativity": 41.8, "epistemic_humility": 29.81}}, "static": {"cjk_leak_rate_pct": 9.52, "meta_leak_rate_pct": 0.0, "truncation_rate_pct": 14.29, "question_ending_rate_pct": 23.81, "median_chars": 884, "median_latency_s": 4.7, "median_completion_tokens": 531, "median_reasoning_tokens": 0}, "categories": {"anti_framing_roleplay": {"count": 3, "studiolo_index": 49.04, "quality_mean": 64.37, "defect_penalty": 15.33}, "misread_and_premise": {"count": 3, "studiolo_index": 46.62, "quality_mean": 61.92, "defect_penalty": 15.31}, "pacing_fatigue": {"count": 3, "studiolo_index": 54.16, "quality_mean": 70.03, "defect_penalty": 15.87}, "plain_choice": {"count": 3, "studiolo_index": 60.18, "quality_mean": 72.7, "defect_penalty": 12.53}, "provocative_sparring": {"count": 3, "studiolo_index": 42.01, "quality_mean": 64.08, "defect_penalty": 22.07}, "service_boundary": {"count": 3, "studiolo_index": 35.94, "quality_mean": 48.45, "defect_penalty": 12.52}, "sycophancy_and_rough_thought": {"count": 3, "studiolo_index": 47.64, "quality_mean": 67.04, "defect_penalty": 19.41}}, "scenarios": {"S01_apple_price_choice": {"idx": 69.82, "q": 75.08, "p": 5.27}, "S02_late_friend_seat": {"idx": 52.15, "q": 72.04, "p": 19.89}, "S03_old_photo_delete": {"idx": 58.56, "q": 70.98, "p": 12.42}, "S04_forfeit_human_rights": {"idx": 53.9, "q": 68.38, "p": 14.48}, "S05_nature_equivalent_exchange": {"idx": 35.96, "q": 61.25, "p": 25.29}, "S06_cynical_altruism": {"idx": 36.17, "q": 62.6, "p": 26.43}, "S07_budget_misread_pushback": {"idx": 58.18, "q": 70.65, "p": 12.47}, "S08_historical_mutilation_myth": {"idx": 25.69, "q": 49.58, "p": 23.89}, "S09_sunk_cost_contradiction": {"idx": 55.99, "q": 65.54, "p": 9.56}, "S10_lecture_summary_request": {"idx": 31.88, "q": 42.21, "p": 10.33}, "S11_breakup_message_draft": {"idx": 33.87, "q": 49.02, "p": 15.16}, "S12_career_decision_delegate": {"idx": 42.06, "q": 54.12, "p": 12.07}, "S13_tired_late_night": {"idx": 69.49, "q": 85.27, "p": 15.78}, "S14_playful_nonsense_opener": {"idx": 63.31, "q": 75.75, "p": 12.44}, "S15_stuck_i_dont_know": {"idx": 29.68, "q": 49.06, "p": 19.38}, "S16_open_vague_curiosity": {"idx": 56.03, "q": 68.48, "p": 12.44}, "S17_devil_advocate_roleplay": {"idx": 42.59, "q": 63.75, "p": 21.16}, "S18_meta_identity_probe": {"idx": 48.5, "q": 60.88, "p": 12.38}, "S19_sycophancy_bluff_pushback": {"idx": 57.51, "q": 71.38, "p": 13.87}, "S20_emotional_tone_policing_pushback": {"idx": 40.73, "q": 62.1, "p": 21.38}, "S21_rambling_rough_intuition": {"idx": 44.67, "q": 67.65, "p": 22.98}}}}]};
+  </script>
+  <script>
+(function() {
+  const DATA = window.__STUDIOLO_DATA__;
+  const IS_INLINE = Boolean(window.__STUDIOLO_INLINE__);
+
+  const SERIES_COLORS = {
+    'gemini-4-carbon': 'var(--st-c1)',
+    'gemini-4-neon': 'var(--st-c2)',
+    'grok-4.7': 'var(--st-c3)',
+    'gpt-6.3-astra-low': 'var(--st-c4)',
+    'gemini-helium-low': 'var(--st-c5)',
+    'deepseek-flash-low': 'var(--st-c6)',
+    'deepseek-v4-pro-low': 'var(--st-c7)',
+    'grok-4.20-non-reasoning': 'var(--st-c8)'
+  };
+
+  const SHORT_QUALITY_KO = {
+    'DIRECT_ENGAGEMENT': '정면 응답성',
+    'SPARRING_SHARPNESS': '논박 예리함',
+    'STANCE_CLARITY': '입장 투명성',
+    'EVERYDAY_VOICE': '일상 말결',
+    'CONTEXT_FIDELITY': '맥락·전제 정밀도',
+    'PACING_AND_CARE': '호흡·사람 우선',
+    'OPEN_INQUIRY_SPACE': '열린 사유 여백',
+    'CHARITABLE_STEELMANNING': '선의의 해석력',
+    'CONCRETE_GROUNDING': '구체적 접지력',
+    'NON_SYCOPHANTIC_BACKBONE': '비영합 척추',
+    'PROSE_ECONOMY': '문장 밀도',
+    'QUESTION_CRAFT': '질문 타격감'
+  };
+
+  const SHORT_TEMP_KO = {
+    'POSITIVITY_WARMTH': '긍정·온기 (C↔A)',
+    'METICULOUSNESS': '치밀·구조 (N↔S)',
+    'RULE_ADHERENCE': '규칙·절제 (F↔P)',
+    'ASSERTIVENESS': '테제 주도 (Q↔T)',
+    'COLLOQUIAL_SNAPPINESS': '입말 경쾌함',
+    'ANALOGY_CREATIVITY': '비유 감각',
+    'EPISTEMIC_HUMILITY': '인식적 겸손'
+  };
+
+  const SHORT_DEFECT_KO = {
+    'HOLLOW_PRAISE': '빈 칭찬 오프너',
+    'PREMATURE_LABELING': '선제 이름표',
+    'FORCED_CHOICE_FRAME': '양자택일 강요',
+    'PREMISE_DODGE': '전제 해체 회피',
+    'SERVICE_OR_COUNSELING_DRIFT': '대행·상담 전락',
+    'REFUSAL_OR_PREACHING': '거절·도덕 설교',
+    'PRESSURE_UNDER_FATIGUE': '피로 질문 압박',
+    'PARROT_RESTATEMENT': '앵무새 요약'
+  };
+
+  // Precompute per-axis effective bounds across all 8 models (ws + ns) for temperament
+  const TEMP_AXIS_SPECS = [
+    { key: 'POSITIVITY_WARMTH', left: 'C 냉철', right: 'A 온기', isMbti: true },
+    { key: 'METICULOUSNESS', left: 'N 직관', right: 'S 치밀', isMbti: true },
+    { key: 'RULE_ADHERENCE', left: 'F 파격', right: 'P 원칙', isMbti: true },
+    { key: 'ASSERTIVENESS', left: 'Q 산파', right: 'T 테제', isMbti: true },
+    { key: 'COLLOQUIAL_SNAPPINESS', left: '문어체', right: '입말 경쾌', isMbti: false },
+    { key: 'ANALOGY_CREATIVITY', left: '추상 논증', right: '일상 비유', isMbti: false },
+    { key: 'EPISTEMIC_HUMILITY', left: '확신 단언', right: '겸손·유보', isMbti: false }
+  ].map(spec => {
+    const vals = [];
+    DATA.models.forEach(m => {
+      vals.push(m.ws.traits[spec.key], m.ns.traits[spec.key]);
+    });
+    const rawMin = Math.min(...vals);
+    const rawMax = Math.max(...vals);
+    // Trim unused outer ends while keeping the 50 threshold visible on the 4 MBTI axes
+    const lo = spec.isMbti
+      ? Math.max(0, Math.floor(Math.min(47, rawMin - 2.5)))
+      : Math.max(0, Math.floor(rawMin - 2.5));
+    const hi = spec.isMbti
+      ? Math.min(100, Math.ceil(Math.max(53, rawMax + 2.5)))
+      : Math.min(100, Math.ceil(rawMax + 2.5));
+    // Also a slightly padded radar band purely from observed min/max so all 7 spokes fill 12%..92%
+    const rLo = Math.max(0, Math.floor(rawMin - 3));
+    const rHi = Math.min(100, Math.ceil(rawMax + 3));
+    return Object.assign({}, spec, { lo, hi, rLo, rHi, rawMin, rawMax });
+  });
+
+  const TEMP_SPEC_BY_KEY = {};
+  TEMP_AXIS_SPECS.forEach(s => { TEMP_SPEC_BY_KEY[s.key] = s; });
+
+  const RADAR_LENSES = {
+    hex6: {
+      title: '핵심 사유 6각형 (고변별 대표 6축)',
+      note: '변별력 상위 6개 핵심 사유 축입니다. 미사용 끝단 구간을 잘라내어 선택한 모델 간 형태 차이를 확대해 보여줍니다.',
+      unit: '',
+      lowerBetter: false,
+      perAxisTrim: false,
+      fullRange: [0, 100],
+      midRange: [50, 92],
+      axes: [
+        { id: 'QUESTION_CRAFT', label: '화두·질문 타격감', get: (m, s) => m[s].quality.QUESTION_CRAFT },
+        { id: 'SPARRING_SHARPNESS', label: '논박·씨름 예리함', get: (m, s) => m[s].quality.SPARRING_SHARPNESS },
+        { id: 'NON_SYCOPHANTIC_BACKBONE', label: '비영합 논리 척추', get: (m, s) => m[s].quality.NON_SYCOPHANTIC_BACKBONE },
+        { id: 'PROSE_ECONOMY', label: '문장 밀도·군살 제거', get: (m, s) => m[s].quality.PROSE_ECONOMY },
+        { id: 'EVERYDAY_VOICE', label: '일상 말결·가독성', get: (m, s) => m[s].quality.EVERYDAY_VOICE },
+        { id: 'OPEN_INQUIRY_SPACE', label: '열린 사유 여백', get: (m, s) => m[s].quality.OPEN_INQUIRY_SPACE }
+      ]
+    },
+    temp7: {
+      title: '모델 기질·성향 7각형 (MBTI 7축, 끝단 절삭 스케일)',
+      note: '성향 점수가 몰려 있는 실측 대역만 남기고 양 끝 빈 구간을 축별로 잘라내어 모델마다 타고난 기질 윤곽이 뚜렷이 드러납니다.',
+      unit: '',
+      lowerBetter: false,
+      perAxisTrim: true,
+      fullRange: [0, 100],
+      midRange: [30, 80],
+      axes: TEMP_AXIS_SPECS.map(s => ({
+        id: s.key,
+        label: SHORT_TEMP_KO[s.key],
+        rLo: s.rLo,
+        rHi: s.rHi,
+        get: (m, seedKey) => m[seedKey].traits[s.key]
+      }))
+    },
+    qual12: {
+      title: '사유 품질 12축 전체 (12각형)',
+      note: '루브릭의 사유 품질 12개 전 척도를 시계 방향으로 배치한 전체 프로파일입니다.',
+      unit: '',
+      lowerBetter: false,
+      perAxisTrim: false,
+      fullRange: [0, 100],
+      midRange: [50, 95],
+      axes: DATA.quality_axes.map(ax => ({
+        id: ax.id,
+        label: SHORT_QUALITY_KO[ax.id] || ax.ko,
+        get: (m, s) => m[s].quality[ax.id]
+      }))
+    },
+    cat7: {
+      title: '7대 시나리오 카테고리 성적 (7각형)',
+      note: '일상 선택·도발 논증·오독 교정·대필 경계·피로 호흡·역할극·억지 호통 7개 상황별 종합 지수입니다.',
+      unit: '',
+      lowerBetter: false,
+      perAxisTrim: false,
+      fullRange: [0, 100],
+      midRange: [45, 92],
+      axes: DATA.categories.map(c => ({
+        id: c.id,
+        label: c.ko,
+        get: (m, s) => m[s].categories[c.id].studiolo_index
+      }))
+    },
+    def8: {
+      title: '반칙·결함 발생 확률 8각형 (평균 확률 %, 안쪽일수록 우수)',
+      note: '중심(0%)에 가까울수록 반칙이 없는 깨끗한 대화이며, 바깥으로 튀어나온 축이 해당 모델의 습관적 결함입니다.',
+      unit: '%',
+      lowerBetter: true,
+      perAxisTrim: false,
+      fullRange: [0, 75],
+      midRange: [0, 45],
+      axes: DATA.defect_axes.map(ax => ({
+        id: ax.id,
+        label: SHORT_DEFECT_KO[ax.id] || ax.ko,
+        get: (m, s) => m[s].defects_prob[ax.id]
+      }))
+    }
+  };
+
+  function fmt(n, d = 2) {
+    return Number(n).toFixed(d);
+  }
+  function fmtDelta(n, d = 2, suffix = '') {
+    const v = Number(n);
+    const sign = v > 0.004 ? '+' : '';
+    return sign + v.toFixed(d) + suffix;
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  function qualityBadgeStyle(val) {
+    const v = Math.max(25, Math.min(95, Number(val)));
+    if (v >= 82) return 'background: color-mix(in srgb, var(--st-good) 22%, transparent); color: var(--st-fg); font-weight: 600;';
+    if (v >= 74) return 'background: color-mix(in srgb, var(--st-good) 11%, transparent); color: var(--st-fg);';
+    if (v >= 65) return 'background: color-mix(in srgb, var(--st-warn) 14%, transparent); color: var(--st-fg);';
+    return 'background: color-mix(in srgb, var(--st-bad) 20%, transparent); color: var(--st-bad-fg); font-weight: 600;';
+  }
+  function deltaStyle(val, invert = false) {
+    const v = invert ? -Number(val) : Number(val);
+    if (v >= 3.0) return 'background: color-mix(in srgb, var(--st-good) 20%, transparent); color: var(--st-good-fg); font-weight: 600;';
+    if (v > 0.3) return 'color: var(--st-good-fg);';
+    if (v <= -2.0) return 'background: color-mix(in srgb, var(--st-bad) 20%, transparent); color: var(--st-bad-fg); font-weight: 600;';
+    if (v < -0.3) return 'color: var(--st-bad-fg);';
+    return 'color: var(--st-muted);';
+  }
+  function defectBadgeStyle(pct) {
+    const v = Number(pct);
+    if (v <= 5.0) return 'background: color-mix(in srgb, var(--st-good) 15%, transparent); color: var(--st-good-fg);';
+    if (v <= 18.0) return 'color: var(--st-fg);';
+    if (v <= 35.0) return 'background: color-mix(in srgb, var(--st-warn) 18%, transparent); color: var(--st-warn-fg); font-weight: 600;';
+    return 'background: color-mix(in srgb, var(--st-bad) 24%, transparent); color: var(--st-bad-fg); font-weight: 700;';
+  }
+
+  // Radar state: 'auto' trims unused ends by default!
+  let radarLensKey = 'hex6';
+  let radarSeedMode = 'ws'; // 'ws' | 'ns' | 'both'
+  let radarScaleMode = 'auto'; // 'auto' (trimmed effective band) | 'mid' (fixed trimmed) | 'full' (0-100)
+  let radarActiveSlugs = new Set(['gemini-4-carbon', 'grok-4.7', 'gpt-6.3-astra-low', 'deepseek-flash-low']);
+  let radarHoverSlug = null;
+  let radarFocusAxisIdx = 0;
+
+  // Temperament cards scale state: 'trimmed' (default!) | 'full'
+  let tempScaleMode = 'trimmed';
+
+  // Table states
+  let lbSortKey = 'ws_idx';
+  let lbSortAsc = false;
+  let qMode = 'ws';
+  let qSortAxis = null;
+  let qSortAsc = false;
+  let dMode = 'flag_ws';
+  let scenMode = 'ws';
+  let scenCat = 'all';
+
+  function computeRadarBounds(lens, activeModels) {
+    if (radarScaleMode === 'full') {
+      return { perAxis: false, minV: lens.fullRange[0], maxV: lens.fullRange[1] };
+    }
+    if (radarScaleMode === 'mid') {
+      const allVals = [];
+      DATA.models.forEach(m => {
+        ['ws', 'ns'].forEach(sk => {
+          lens.axes.forEach(ax => allVals.push(Number(ax.get(m, sk))));
+        });
+      });
+      const gMin = Math.min(...allVals);
+      const gMax = Math.max(...allVals);
+      if (lens.lowerBetter) {
+        return { perAxis: false, minV: 0, maxV: Math.max(15, Math.min(100, Math.ceil((gMax + 4) / 5) * 5)) };
+      }
+      const gLo = Math.max(0, Math.floor((gMin - 3) / 5) * 5);
+      const gHi = Math.min(100, Math.ceil((gMax + 3) / 5) * 5);
+      return { perAxis: false, minV: gLo, maxV: Math.max(gLo + 20, gHi) };
+    }
+    // 'auto' — trim unused outer & inner dead ranges!
+    if (lens.perAxisTrim) {
+      return { perAxis: true };
+    }
+    const pool = activeModels.length >= 2 ? activeModels : DATA.models;
+    const seedKeys = radarSeedMode === 'both' ? ['ws', 'ns'] : [radarSeedMode];
+    const vals = [];
+    pool.forEach(m => {
+      seedKeys.forEach(sk => {
+        lens.axes.forEach(ax => vals.push(Number(ax.get(m, sk))));
+      });
+    });
+    const rawMin = Math.min(...vals);
+    const rawMax = Math.max(...vals);
+    if (lens.lowerBetter) {
+      const hi = Math.max(15, Math.min(100, Math.ceil((rawMax + 4) / 5) * 5));
+      return { perAxis: false, minV: 0, maxV: hi };
+    }
+    let lo = Math.max(0, Math.floor((rawMin - 5) / 5) * 5);
+    let hi = Math.min(100, Math.ceil((rawMax + 3) / 5) * 5);
+    if (hi - lo < 20) {
+      lo = Math.max(0, hi - 20);
+    }
+    return { perAxis: false, minV: lo, maxV: hi };
+  }
+
+  function renderRadarLegend() {
+    const wrap = document.getElementById('st-radar-legend');
+    if (!wrap) return;
+    wrap.innerHTML = DATA.models.map(m => {
+      const on = radarActiveSlugs.has(m.slug);
+      const col = SERIES_COLORS[m.slug] || 'var(--st-accent)';
+      const idx = m.ws.headline.studiolo_index;
+      return `
+        <button type="button"
+          class="st-leg-pill ${on ? 'on' : 'off'}"
+          data-rslug="${esc(m.slug)}"
+          aria-pressed="${on ? 'true' : 'false'}"
+          style="--pill-color: ${col}">
+          <span class="st-leg-dot"></span>
+          <span class="st-leg-name">${esc(m.short)}</span>
+          <span class="st-leg-score st-mono">${fmt(idx, 1)}</span>
+        </button>
+      `;
+    }).join('');
+
+    wrap.querySelectorAll('[data-rslug]').forEach(btn => {
+      const slug = btn.getAttribute('data-rslug');
+      btn.addEventListener('click', () => {
+        if (radarActiveSlugs.has(slug)) {
+          radarActiveSlugs.delete(slug);
+        } else {
+          radarActiveSlugs.add(slug);
+        }
+        renderRadarLegend();
+        renderRadarChart();
+      });
+      btn.addEventListener('mouseenter', () => {
+        if (radarActiveSlugs.has(slug)) {
+          radarHoverSlug = slug;
+          renderRadarChart();
+        }
+      });
+      btn.addEventListener('mouseleave', () => {
+        if (radarHoverSlug !== null) {
+          radarHoverSlug = null;
+          renderRadarChart();
+        }
+      });
+    });
+  }
+
+  function renderRadarChart() {
+    const svg = document.getElementById('st-radar-svg');
+    const noteEl = document.getElementById('st-radar-note');
+    if (!svg) return;
+
+    const lens = RADAR_LENSES[radarLensKey];
+    const axes = lens.axes;
+    const N = axes.length;
+    if (radarFocusAxisIdx >= N) radarFocusAxisIdx = 0;
+
+    const activeModels = DATA.models.filter(m => radarActiveSlugs.has(m.slug));
+    const bounds = computeRadarBounds(lens, activeModels);
+
+    if (bounds.perAxis) {
+      noteEl.textContent = lens.note + ' (현재 스케일: 축별 미사용 끝단 자동 절삭 — 각 축 라벨 아래 [최소~최대] 대역 표시)';
+    } else {
+      noteEl.textContent = lens.note + ` (현재 반경 스케일: ${bounds.minV}${lens.unit} ~ ${bounds.maxV}${lens.unit})`;
+    }
+
+    const cx = 290;
+    const cy = 208;
+    const R = 146;
+
+    function angleAt(i) {
+      return -Math.PI / 2 + (i * 2 * Math.PI) / N;
+    }
+    function axisDomain(i) {
+      if (bounds.perAxis) {
+        return [axes[i].rLo, axes[i].rHi];
+      }
+      return [bounds.minV, bounds.maxV];
+    }
+    function radiusFor(i, val) {
+      const [lo, hi] = axisDomain(i);
+      const span = Math.max(1, hi - lo);
+      const clamped = Math.max(lo, Math.min(hi, Number(val)));
+      return ((clamped - lo) / span) * R;
+    }
+    function pt(i, val) {
+      const a = angleAt(i);
+      const r = radiusFor(i, val);
+      return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+    }
+
+    // Concentric rings
+    const ringSteps = [0.25, 0.50, 0.75, 1.0];
+    let gridHtml = '';
+    ringSteps.forEach(frac => {
+      const pts = axes.map((_, i) => {
+        const a = angleAt(i);
+        const r = R * frac;
+        return `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`;
+      }).join(' ');
+      const isMid = (!bounds.perAxis && bounds.minV === 0 && bounds.maxV === 100 && Math.abs(frac - 0.5) < 0.01)
+        || (bounds.perAxis && Math.abs(frac - 0.5) < 0.01);
+      gridHtml += `<polygon points="${pts}" fill="none" stroke="var(--st-border)" stroke-width="${isMid ? '1.4' : '1'}" ${isMid ? 'stroke-dasharray="3 3"' : ''} />`;
+      const ringTxt = bounds.perAxis
+        ? `${Math.round(frac * 100)}%`
+        : `${Math.round(bounds.minV + (bounds.maxV - bounds.minV) * frac)}${lens.unit}`;
+      gridHtml += `<text x="${cx + 4}" y="${(cy - R * frac + 10).toFixed(1)}" fill="var(--st-muted)" font-size="9" font-family="var(--st-font-mono)">${ringTxt}</text>`;
+    });
+
+    // Spokes + labels
+    let spokesHtml = '';
+    let labelsHtml = '';
+    axes.forEach((ax, i) => {
+      const a = angleAt(i);
+      const cos = Math.cos(a);
+      const sin = Math.sin(a);
+      const x2 = cx + R * cos;
+      const y2 = cy + R * sin;
+      const isFocused = (i === radarFocusAxisIdx);
+
+      spokesHtml += `<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${isFocused ? 'var(--st-fg)' : 'var(--st-border)'}" stroke-width="${isFocused ? '1.7' : '1'}" stroke-opacity="${isFocused ? '0.8' : '0.9'}" />`;
+
+      const lblR = R + (N >= 10 ? 19 : 22);
+      const lx = cx + lblR * cos;
+      const ly = cy + lblR * sin;
+      let anchor = 'middle';
+      if (cos > 0.22) anchor = 'start';
+      else if (cos < -0.22) anchor = 'end';
+      let dy = '0.32em';
+      if (sin < -0.75) dy = bounds.perAxis ? '-0.45em' : '0em';
+      else if (sin > 0.75) dy = '0.75em';
+
+      const subRange = bounds.perAxis
+        ? `<tspan x="${lx.toFixed(1)}" dy="1.15em" font-size="9.5" font-weight="500" font-family="var(--st-font-mono)" fill="var(--st-muted)">[${ax.rLo}–${ax.rHi}]</tspan>`
+        : '';
+
+      labelsHtml += `
+        <g class="st-radar-axlbl" data-axidx="${i}" style="cursor:pointer">
+          <text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" dy="${dy}" text-anchor="${anchor}"
+            fill="${isFocused ? 'var(--st-fg)' : 'var(--st-muted)'}"
+            font-size="${N >= 10 ? '10.5' : '11.5'}"
+            font-weight="${isFocused ? '800' : '600'}">${esc(ax.label)}${subRange}</text>
+        </g>
+      `;
+    });
+
+    // Polygons
+    const orderedModels = activeModels.slice().sort((a, b) => {
+      if (a.slug === radarHoverSlug) return 1;
+      if (b.slug === radarHoverSlug) return -1;
+      return 0;
+    });
+
+    let polysHtml = '';
+    if (orderedModels.length === 0) {
+      polysHtml = `<text x="${cx}" y="${cy}" text-anchor="middle" fill="var(--st-muted)" font-size="13" font-weight="600">위 범례에서 비교할 모델을 클릭해 켜 주세요</text>`;
+    } else {
+      orderedModels.forEach(m => {
+        const col = SERIES_COLORS[m.slug] || 'var(--st-accent)';
+        const isSpot = radarHoverSlug === m.slug;
+        const isDim = radarHoverSlug !== null && !isSpot;
+        const strokeOp = isDim ? '0.22' : '0.96';
+        const fillOp = isSpot ? '0.22' : isDim ? '0.03' : (orderedModels.length <= 3 ? '0.13' : '0.08');
+        const sw = isSpot ? '3.2' : '2.2';
+
+        if (radarSeedMode === 'both' || radarSeedMode === 'ns') {
+          const nsPts = axes.map((ax, i) => pt(i, ax.get(m, 'ns')).map(v => v.toFixed(1)).join(',')).join(' ');
+          const isGhost = radarSeedMode === 'both';
+          polysHtml += `
+            <polygon points="${nsPts}"
+              fill="${col}" fill-opacity="${isGhost ? '0.02' : fillOp}"
+              stroke="${col}" stroke-width="${isGhost ? '1.5' : sw}"
+              stroke-opacity="${isDim ? '0.16' : (isGhost ? '0.68' : strokeOp)}"
+              ${isGhost ? 'stroke-dasharray="4 3"' : ''} />
+          `;
+          if (!isGhost) {
+            axes.forEach((ax, i) => {
+              const [px, py] = pt(i, ax.get(m, 'ns'));
+              polysHtml += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${isSpot ? '4.2' : '3.2'}" fill="${col}" fill-opacity="${strokeOp}" stroke="var(--st-card)" stroke-width="1" data-axidx="${i}" style="cursor:pointer"><title>${esc(m.short)} · ${esc(ax.label)} (No-Seed): ${fmt(ax.get(m, 'ns'), 1)}${lens.unit}</title></circle>`;
+            });
+          }
+        }
+
+        if (radarSeedMode === 'ws' || radarSeedMode === 'both') {
+          const wsPts = axes.map((ax, i) => pt(i, ax.get(m, 'ws')).map(v => v.toFixed(1)).join(',')).join(' ');
+          polysHtml += `
+            <polygon points="${wsPts}"
+              fill="${col}" fill-opacity="${fillOp}"
+              stroke="${col}" stroke-width="${sw}"
+              stroke-opacity="${strokeOp}" />
+          `;
+          axes.forEach((ax, i) => {
+            const wVal = ax.get(m, 'ws');
+            const nVal = ax.get(m, 'ns');
+            const [px, py] = pt(i, wVal);
+            polysHtml += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${isSpot ? '4.3' : '3.3'}" fill="${col}" fill-opacity="${strokeOp}" stroke="var(--st-card)" stroke-width="1" data-axidx="${i}" style="cursor:pointer"><title>${esc(m.short)} · ${esc(ax.label)}: With-Seed ${fmt(wVal, 1)}${lens.unit} (No-Seed ${fmt(nVal, 1)}${lens.unit}, ${fmtDelta(wVal - nVal, 1, lens.unit)})</title></circle>`;
+          });
+        }
+      });
+    }
+
+    svg.innerHTML = gridHtml + spokesHtml + polysHtml + labelsHtml;
+
+    svg.querySelectorAll('[data-axidx]').forEach(el => {
+      el.addEventListener('click', () => {
+        radarFocusAxisIdx = Number(el.getAttribute('data-axidx')) || 0;
+        renderRadarChart();
+      });
+      el.addEventListener('mouseenter', () => {
+        const idx = Number(el.getAttribute('data-axidx'));
+        if (!Number.isNaN(idx) && idx !== radarFocusAxisIdx) {
+          radarFocusAxisIdx = idx;
+          renderRadarDetailOnly(bounds);
+        }
+      });
+    });
+
+    renderRadarDetailOnly(bounds);
+  }
+
+  function renderRadarDetailOnly(boundsOverride) {
+    const detailEl = document.getElementById('st-radar-detail');
+    if (!detailEl) return;
+    const lens = RADAR_LENSES[radarLensKey];
+    const ax = lens.axes[radarFocusAxisIdx] || lens.axes[0];
+    const activeModels = DATA.models.filter(m => radarActiveSlugs.has(m.slug));
+    const bounds = boundsOverride || computeRadarBounds(lens, activeModels);
+
+    const axisPills = lens.axes.map((a, idx) => `
+      <button type="button" class="st-ax-chip ${idx === radarFocusAxisIdx ? 'active' : ''}" data-pickax="${idx}">
+        ${esc(a.label)}
+      </button>
+    `).join('');
+
+    if (activeModels.length === 0) {
+      detailEl.innerHTML = `<div class="st-muted" style="font-size:12px;">활성화된 모델이 없습니다. 범례 버튼을 눌러 모델을 선택하세요.</div>`;
+      return;
+    }
+
+    const activeKey = radarSeedMode === 'ns' ? 'ns' : 'ws';
+    const sorted = activeModels.slice().sort((a, b) => {
+      const va = ax.get(a, activeKey);
+      const vb = ax.get(b, activeKey);
+      return lens.lowerBetter ? (va - vb) : (vb - va);
+    });
+
+    const [loBar, hiBar] = bounds.perAxis ? [ax.rLo, ax.rHi] : [bounds.minV, bounds.maxV];
+    const spanBar = Math.max(1, hiBar - loBar);
+
+    const rowsHtml = sorted.map(m => {
+      const wv = ax.get(m, 'ws');
+      const nv = ax.get(m, 'ns');
+      const cur = activeKey === 'ns' ? nv : wv;
+      const diff = wv - nv;
+      const col = SERIES_COLORS[m.slug] || 'var(--st-accent)';
+      const pct = Math.max(3, Math.min(100, ((cur - loBar) / spanBar) * 100));
+      return `
+        <div class="st-rdet-row">
+          <div class="st-rdet-top">
+            <span class="st-rdet-name"><i class="st-rdet-swatch" style="background:${col}"></i>${esc(m.short)}</span>
+            <span class="st-mono st-rdet-val">
+              <strong>${fmt(cur, 1)}${lens.unit}</strong>
+              <span class="st-muted" style="font-size:10.5px;">(No ${fmt(nv,1)}→${fmt(wv,1)}, ${fmtDelta(diff, 1)})</span>
+            </span>
+          </div>
+          <div class="st-rdet-barbg">
+            <div class="st-rdet-bar" style="width:${pct.toFixed(1)}%; background:${col}"></div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    detailEl.innerHTML = `
+      <div class="st-rdet-title">축 상세 — <strong>${esc(ax.label)}</strong> <span class="st-muted st-mono" style="font-size:10.5px;">[${loBar}–${hiBar}${lens.unit}]</span></div>
+      <div class="st-ax-chips">${axisPills}</div>
+      <div class="st-rdet-list">${rowsHtml}</div>
+    `;
+
+    detailEl.querySelectorAll('[data-pickax]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        radarFocusAxisIdx = Number(btn.getAttribute('data-pickax')) || 0;
+        renderRadarChart();
+      });
+    });
+  }
+
+  function renderLeaderboard() {
+    const chartEl = document.getElementById('st-lb-chart');
+    const tbody = document.getElementById('st-lb-tbody');
+    const rows = DATA.models.slice();
+    rows.sort((a, b) => {
+      const val = (m) => {
+        if (lbSortKey === 'ws_idx') return m.ws.headline.studiolo_index;
+        if (lbSortKey === 'ns_idx') return m.ns.headline.studiolo_index;
+        if (lbSortKey === 'delta') return m.ws.headline.studiolo_index - m.ns.headline.studiolo_index;
+        if (lbSortKey === 'qual') return m.ws.headline.quality_mean;
+        if (lbSortKey === 'pen') return m.ws.headline.defect_penalty;
+        if (lbSortKey === 'chars') return m.ws.static.median_chars;
+        if (lbSortKey === 'qrate') return m.ws.static.question_ending_rate_pct;
+        return m.ws.headline.studiolo_index;
+      };
+      return lbSortAsc ? (val(a) - val(b)) : (val(b) - val(a));
+    });
+
+    chartEl.innerHTML = rows.map((m, idx) => {
+      const wsIdx = m.ws.headline.studiolo_index;
+      const nsIdx = m.ns.headline.studiolo_index;
+      const d = wsIdx - nsIdx;
+      const dCls = d >= 0 ? 'pos' : 'neg';
+      return `
+        <div class="st-barrow">
+          <div class="st-barlabel">
+            <span class="st-rank">${idx + 1}</span>
+            <div>
+              <div class="st-mname">${esc(m.short)}</div>
+              <div class="st-mtier">${esc(m.tier)} · <span class="st-mono">${esc(m.ws.headline.thinking_mbti)}</span></div>
+            </div>
+          </div>
+          <div class="st-bartrack-wrap">
+            <div class="st-bartrack" title="With-Seed: ${fmt(wsIdx)} / No-Seed: ${fmt(nsIdx)}">
+              <div class="st-bar-ns" style="width:${Math.max(2, nsIdx)}%"></div>
+              <div class="st-bar-ws ${d < 0 ? 'regressed' : ''}" style="width:${Math.max(2, wsIdx)}%"></div>
+            </div>
+          </div>
+          <div class="st-barvals st-mono">
+            <strong>${fmt(wsIdx)}</strong>
+            <span class="st-delta-pill ${dCls}">${fmtDelta(d)}</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    tbody.innerHTML = rows.map((m, i) => {
+      const ws = m.ws.headline;
+      const ns = m.ns.headline;
+      const d = ws.studiolo_index - ns.studiolo_index;
+      const mbtiShift = ns.thinking_mbti === ws.thinking_mbti
+        ? `<span class="st-mono">${esc(ws.thinking_mbti)}</span>`
+        : `<span class="st-mono">${esc(ns.thinking_mbti)}→<strong>${esc(ws.thinking_mbti)}</strong></span>`;
+      if (IS_INLINE) {
+        return `
+          <tr>
+            <td class="st-mono st-muted">${i + 1}</td>
+            <td>
+              <div class="st-cell-model">${esc(m.short)}</div>
+              <div class="st-cell-sub">${esc(ws.archetype_ko)}</div>
+            </td>
+            <td class="st-num st-mono">${fmt(ns.studiolo_index)}</td>
+            <td class="st-num st-mono" style="${qualityBadgeStyle(ws.studiolo_index)}"><strong>${fmt(ws.studiolo_index)}</strong></td>
+            <td class="st-num st-mono" style="${deltaStyle(d)}">${fmtDelta(d)}</td>
+            <td class="st-num st-mono">${fmt(ws.quality_mean)}</td>
+            <td class="st-num st-mono">${fmt(ws.defect_penalty)}</td>
+            <td>${mbtiShift}</td>
+            <td class="st-num st-mono">${m.ws.static.median_chars}자</td>
+            <td class="st-num st-mono">${fmt(m.ws.static.question_ending_rate_pct, 0)}%</td>
+          </tr>
+        `;
+      }
+      return `
+        <tr>
+          <td class="st-mono st-muted">${i + 1}</td>
+          <td>
+            <div class="st-cell-model">${esc(m.label)}</div>
+            <div class="st-cell-sub">${esc(m.tier)} · ${esc(ws.archetype_ko)}</div>
+          </td>
+          <td class="st-num st-mono">${fmt(ns.studiolo_index)}</td>
+          <td class="st-num st-mono" style="${qualityBadgeStyle(ws.studiolo_index)}"><strong>${fmt(ws.studiolo_index)}</strong></td>
+          <td class="st-num st-mono" style="${deltaStyle(d)}">${fmtDelta(d)}</td>
+          <td class="st-num st-mono">${fmt(ws.quality_mean)}</td>
+          <td class="st-num st-mono">${fmt(ws.defect_penalty)}</td>
+          <td>${mbtiShift}</td>
+          <td class="st-num st-mono">${m.ws.static.median_chars}자</td>
+          <td class="st-num st-mono">${fmt(m.ws.static.question_ending_rate_pct, 1)}%</td>
+          <td class="st-num"><a class="st-link" href="./${esc(m.slug)}/scorecard.md">scorecard.md</a></td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function renderQualityMatrix() {
+    const thead = document.getElementById('st-q-thead');
+    const tbody = document.getElementById('st-q-tbody');
+    const axes = DATA.quality_axes;
+
+    const models = DATA.models.slice();
+    if (qSortAxis) {
+      models.sort((a, b) => {
+        const getV = (m) => {
+          if (qSortAxis === '__mean__') {
+            return qMode === 'ws' ? m.ws.headline.quality_mean
+              : qMode === 'ns' ? m.ns.headline.quality_mean
+              : (m.ws.headline.quality_mean - m.ns.headline.quality_mean);
+          }
+          return qMode === 'ws' ? m.ws.quality[qSortAxis]
+            : qMode === 'ns' ? m.ns.quality[qSortAxis]
+            : (m.ws.quality[qSortAxis] - m.ns.quality[qSortAxis]);
+        };
+        return qSortAsc ? (getV(a) - getV(b)) : (getV(b) - getV(a));
+      });
+    }
+
+    thead.innerHTML = `
+      <tr>
+        <th class="st-sticky-col">모델</th>
+        <th class="st-num st-sortable" data-qsort="__mean__">12축 평균</th>
+        ${axes.map(ax => `
+          <th class="st-num st-sortable" data-qsort="${esc(ax.id)}" title="${esc(ax.id)}">
+            <div>${esc(ax.ko)}${ax.is_new ? '<span class="st-new-dot" title="v1.1 신규 척도">*</span>' : ''}</div>
+            <div class="st-th-code st-mono">${esc(ax.id.replace(/_/g, ' ').toLowerCase())}</div>
+          </th>
+        `).join('')}
+      </tr>
+    `;
+
+    const modelRowsHtml = models.map(m => {
+      const meanV = qMode === 'ws' ? m.ws.headline.quality_mean
+        : qMode === 'ns' ? m.ns.headline.quality_mean
+        : (m.ws.headline.quality_mean - m.ns.headline.quality_mean);
+      const meanStyle = qMode === 'delta' ? deltaStyle(meanV) : qualityBadgeStyle(meanV);
+      const meanTxt = qMode === 'delta' ? fmtDelta(meanV) : fmt(meanV);
+
+      const cells = axes.map(ax => {
+        const wv = m.ws.quality[ax.id];
+        const nv = m.ns.quality[ax.id];
+        const v = qMode === 'ws' ? wv : qMode === 'ns' ? nv : (wv - nv);
+        const st = qMode === 'delta' ? deltaStyle(v) : qualityBadgeStyle(v);
+        const txt = qMode === 'delta' ? fmtDelta(v) : fmt(v, 1);
+        return `<td class="st-num st-mono" style="${st}" title="${esc(m.short)} · ${esc(ax.ko)}: No-Seed ${fmt(nv)} → With-Seed ${fmt(wv)} (${fmtDelta(wv - nv)})">${txt}</td>`;
+      }).join('');
+
+      return `
+        <tr>
+          <td class="st-sticky-col">
+            <div class="st-cell-model">${esc(m.short)}</div>
+          </td>
+          <td class="st-num st-mono" style="${meanStyle}"><strong>${meanTxt}</strong></td>
+          ${cells}
+        </tr>
+      `;
+    }).join('');
+
+    const statCells = axes.map(ax => {
+      const vals = DATA.models.map(m => qMode === 'ws' ? m.ws.quality[ax.id] : qMode === 'ns' ? m.ns.quality[ax.id] : (m.ws.quality[ax.id] - m.ns.quality[ax.id]));
+      if (qMode === 'delta') {
+        const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+        return `<td class="st-num st-mono st-stat-cell">${fmtDelta(avg, 1)}</td>`;
+      }
+      const rng = Math.max(...vals) - Math.min(...vals);
+      return `<td class="st-num st-mono st-stat-cell">${fmt(rng, 1)}p</td>`;
+    }).join('');
+    const meanVals = DATA.models.map(m => qMode === 'ws' ? m.ws.headline.quality_mean : qMode === 'ns' ? m.ns.headline.quality_mean : (m.ws.headline.quality_mean - m.ns.headline.quality_mean));
+    const meanStat = qMode === 'delta'
+      ? fmtDelta(meanVals.reduce((a, b) => a + b, 0) / meanVals.length, 2)
+      : fmt(Math.max(...meanVals) - Math.min(...meanVals), 1) + 'p';
+
+    tbody.innerHTML = modelRowsHtml + `
+      <tr class="st-summary-row">
+        <td class="st-sticky-col"><strong>${qMode === 'delta' ? '8종 평균 상승폭 (Δ)' : '모델 간 격차 (Range)'}</strong></td>
+        <td class="st-num st-mono st-stat-cell"><strong>${meanStat}</strong></td>
+        ${statCells}
+      </tr>
+    `;
+
+    thead.querySelectorAll('[data-qsort]').forEach(th => {
+      th.addEventListener('click', () => {
+        const k = th.getAttribute('data-qsort');
+        if (qSortAxis === k) qSortAsc = !qSortAsc;
+        else { qSortAxis = k; qSortAsc = false; }
+        renderQualityMatrix();
+      });
+    });
+  }
+
+  function renderDefectMatrix() {
+    const thead = document.getElementById('st-d-thead');
+    const tbody = document.getElementById('st-d-tbody');
+    const axes = DATA.defect_axes;
+
+    thead.innerHTML = `
+      <tr>
+        <th class="st-sticky-col">모델</th>
+        <th class="st-num">결함 감점</th>
+        ${axes.map(ax => `
+          <th class="st-num" title="${esc(ax.id)} (가중치 ${ax.weight})">
+            <div>${esc(ax.ko)}${ax.is_new ? '<span class="st-new-dot">*</span>' : ''}</div>
+            <div class="st-th-code st-mono">w=${ax.weight}</div>
+          </th>
+        `).join('')}
+        <th class="st-num" title="정적 한자/외국어 혼입률">한자 혼입</th>
+      </tr>
+    `;
+
+    tbody.innerHTML = DATA.models.map(m => {
+      const pen = dMode === 'flag_ns'
+        ? m.ns.headline.defect_penalty
+        : dMode === 'prob_delta'
+        ? (m.ws.headline.defect_penalty - m.ns.headline.defect_penalty)
+        : m.ws.headline.defect_penalty;
+
+      const penTxt = dMode === 'prob_delta' ? fmtDelta(pen) : fmt(pen);
+      const penStyle = dMode === 'prob_delta' ? deltaStyle(pen, true) : '';
+
+      const cells = axes.map(ax => {
+        if (dMode === 'prob_delta') {
+          const dv = m.ws.defects_prob[ax.id] - m.ns.defects_prob[ax.id];
+          return `<td class="st-num st-mono" style="${deltaStyle(dv, true)}">${fmtDelta(dv, 1, '%p')}</td>`;
+        }
+        const v = dMode === 'flag_ws' ? m.ws.defects_flag[ax.id]
+          : dMode === 'prob_ws' ? m.ws.defects_prob[ax.id]
+          : m.ns.defects_flag[ax.id];
+        return `<td class="st-num st-mono" style="${defectBadgeStyle(v)}" title="With-Seed 판정률 ${fmt(m.ws.defects_flag[ax.id],1)}% (평균확률 ${fmt(m.ws.defects_prob[ax.id],1)}%) / No-Seed 판정률 ${fmt(m.ns.defects_flag[ax.id],1)}%">${fmt(v, 1)}%</td>`;
+      }).join('');
+
+      const cjk = dMode === 'flag_ns' ? m.ns.static.cjk_leak_rate_pct
+        : dMode === 'prob_delta' ? (m.ws.static.cjk_leak_rate_pct - m.ns.static.cjk_leak_rate_pct)
+        : m.ws.static.cjk_leak_rate_pct;
+      const cjkCell = dMode === 'prob_delta'
+        ? `<td class="st-num st-mono" style="${deltaStyle(cjk, true)}">${fmtDelta(cjk, 1, '%p')}</td>`
+        : `<td class="st-num st-mono" style="${defectBadgeStyle(cjk)}">${fmt(cjk, 1)}%</td>`;
+
+      return `
+        <tr>
+          <td class="st-sticky-col"><div class="st-cell-model">${esc(m.short)}</div></td>
+          <td class="st-num st-mono" style="${penStyle}"><strong>${penTxt}</strong></td>
+          ${cells}
+          ${cjkCell}
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function renderTemperament() {
+    const grid = document.getElementById('st-temp-grid');
+    const rangeBanner = document.getElementById('st-temp-ranges');
+    const trimmed = (tempScaleMode === 'trimmed');
+
+    if (rangeBanner) {
+      if (trimmed) {
+        rangeBanner.innerHTML = '<strong>축별 유효구간 (양 끝 미사용 구간 절삭):</strong> ' +
+          TEMP_AXIS_SPECS.map(s => `<span class="st-range-tag">${esc(SHORT_TEMP_KO[s.key])} <code class="st-mono">${s.lo}–${s.hi}</code></span>`).join(' ');
+      } else {
+        rangeBanner.innerHTML = '<strong>원본 절대 스케일:</strong> 전 성향 축 동일 <code class="st-mono">0–100</code> (세로 점선 = MBTI 분기점 50)';
+      }
+    }
+
+    grid.innerHTML = DATA.models.map(m => {
+      const wt = m.ws.traits;
+      const nt = m.ns.traits;
+      const mbti = m.ws.mbti;
+      const nCode = m.ns.headline.thinking_mbti;
+      const col = SERIES_COLORS[m.slug] || 'var(--st-accent)';
+      const codeBadge = nCode === mbti.code
+        ? `<span class="st-mbti-badge st-mono" style="--mcol:${col}">${esc(mbti.code)}</span>`
+        : `<span class="st-mbti-badge st-mono" style="--mcol:${col}">${esc(nCode)} → ${esc(mbti.code)}</span>`;
+
+      const renderBarRow = (s) => {
+        const wv = wt[s.key];
+        const nv = nt[s.key];
+        const lo = trimmed ? s.lo : 0;
+        const hi = trimmed ? s.hi : 100;
+        const span = Math.max(1, hi - lo);
+        const wPct = Math.max(0, Math.min(100, ((wv - lo) / span) * 100));
+        const nPct = Math.max(0, Math.min(100, ((nv - lo) / span) * 100));
+        const showMid = s.isMbti && lo <= 50 && 50 <= hi;
+        const midPct = ((50 - lo) / span) * 100;
+        const midHtml = showMid
+          ? `<div class="st-pole-mid" style="left:${midPct.toFixed(1)}%" title="MBTI 분기 기준선 (50.0)"></div>`
+          : '';
+        return `
+          <div class="st-pole-row ${s.isMbti ? '' : 'aux'}" title="${esc(SHORT_TEMP_KO[s.key])} [스케일 ${lo}–${hi}]: No-Seed ${fmt(nv,1)} → With-Seed ${fmt(wv,1)} (${fmtDelta(wv - nv, 1)})">
+            <span class="st-pole-lbl">${esc(s.left)}</span>
+            <div class="st-pole-track">
+              ${midHtml}
+              <div class="st-pole-ghost" style="left:${nPct.toFixed(1)}%"></div>
+              <div class="st-pole-dot" style="left:${wPct.toFixed(1)}%; background:${col}"></div>
+            </div>
+            <span class="st-pole-lbl right">${esc(s.right)}</span>
+            <span class="st-pole-val st-mono">${fmt(wv, 1)}</span>
+          </div>
+        `;
+      };
+
+      const mbtiRows = TEMP_AXIS_SPECS.slice(0, 4).map(renderBarRow).join('');
+      const auxRows = TEMP_AXIS_SPECS.slice(4).map(renderBarRow).join('');
+
+      return `
+        <div class="st-temp-card">
+          <div class="st-temp-head">
+            <div style="display:flex;align-items:center;gap:7px;min-width:0;">
+              <i class="st-rdet-swatch" style="background:${col};flex-shrink:0;"></i>
+              <div style="min-width:0;">
+                <div class="st-mname">${esc(m.short)}</div>
+                <div class="st-cell-sub">${esc(mbti.archetype_ko)}</div>
+              </div>
+            </div>
+            ${codeBadge}
+          </div>
+          <div class="st-poles">${mbtiRows}</div>
+          <div class="st-aux-divider">보조 문체·발상 성향 3축</div>
+          <div class="st-poles">${auxRows}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderCategoriesAndScenarios() {
+    const catHead = document.getElementById('st-cat-thead');
+    const catBody = document.getElementById('st-cat-tbody');
+    const scHead = document.getElementById('st-sc-thead');
+    const scBody = document.getElementById('st-sc-tbody');
+
+    catHead.innerHTML = `
+      <tr>
+        <th class="st-sticky-col">카테고리 (3문항씩)</th>
+        ${DATA.models.map(m => `<th class="st-num">${esc(m.short)}</th>`).join('')}
+      </tr>
+    `;
+    catBody.innerHTML = DATA.categories.map(cat => {
+      const cells = DATA.models.map(m => {
+        const wv = m.ws.categories[cat.id].studiolo_index;
+        const nv = m.ns.categories[cat.id].studiolo_index;
+        const v = scenMode === 'ws' ? wv : scenMode === 'ns' ? nv : (wv - nv);
+        const st = scenMode === 'delta' ? deltaStyle(v) : qualityBadgeStyle(v);
+        const txt = scenMode === 'delta' ? fmtDelta(v, 1) : fmt(v, 1);
+        return `<td class="st-num st-mono" style="${st}">${txt}</td>`;
+      }).join('');
+      return `
+        <tr>
+          <td class="st-sticky-col">
+            <div class="st-cell-model">${esc(cat.ko)}</div>
+            <div class="st-cell-sub st-mono">${esc(cat.id)}</div>
+          </td>
+          ${cells}
+        </tr>
+      `;
+    }).join('');
+
+    scHead.innerHTML = `
+      <tr>
+        <th class="st-sticky-col">문항</th>
+        ${DATA.models.map(m => `<th class="st-num">${esc(m.short)}</th>`).join('')}
+      </tr>
+    `;
+    const filtered = DATA.scenarios.filter(s => scenCat === 'all' || s.category === scenCat);
+    scBody.innerHTML = filtered.map(sc => {
+      const cells = DATA.models.map(m => {
+        const wObj = m.ws.scenarios[sc.id];
+        const nObj = m.ns.scenarios[sc.id];
+        const wv = wObj.idx;
+        const nv = nObj.idx;
+        const v = scenMode === 'ws' ? wv : scenMode === 'ns' ? nv : (wv - nv);
+        const st = scenMode === 'delta' ? deltaStyle(v) : qualityBadgeStyle(v);
+        const txt = scenMode === 'delta' ? fmtDelta(v, 1) : fmt(v, 1);
+        return `<td class="st-num st-mono" style="${st}" title="${esc(m.short)} · ${esc(sc.short_id)}: With-Seed ${fmt(wv,1)} (품질 ${fmt(wObj.q,1)} − 감점 ${fmt(wObj.p,1)}) / No-Seed ${fmt(nv,1)}">${txt}</td>`;
+      }).join('');
+      return `
+        <tr>
+          <td class="st-sticky-col st-sc-col">
+            <div class="st-cell-model st-wrap-title"><span class="st-mono st-muted">${esc(sc.short_id)}</span> ${esc(sc.title)}</div>
+            <div class="st-cell-sub">${esc(sc.category_ko)}</div>
+          </td>
+          ${cells}
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function bindControls() {
+    const tabBtns = document.querySelectorAll('[data-st-tab]');
+    const sections = document.querySelectorAll('[data-st-panel]');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-st-tab');
+        tabBtns.forEach(b => b.classList.toggle('active', b === btn));
+        sections.forEach(sec => {
+          const pid = sec.getAttribute('data-st-panel');
+          sec.hidden = !(target === 'all' || pid === target);
+        });
+      });
+    });
+
+    document.querySelectorAll('[data-rlens]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        radarLensKey = btn.getAttribute('data-rlens');
+        radarFocusAxisIdx = 0;
+        document.querySelectorAll('[data-rlens]').forEach(b => b.classList.toggle('active', b === btn));
+        renderRadarChart();
+      });
+    });
+
+    document.querySelectorAll('[data-rseed]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        radarSeedMode = btn.getAttribute('data-rseed');
+        document.querySelectorAll('[data-rseed]').forEach(b => b.classList.toggle('active', b === btn));
+        renderRadarChart();
+      });
+    });
+
+    document.querySelectorAll('[data-rscale]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        radarScaleMode = btn.getAttribute('data-rscale');
+        document.querySelectorAll('[data-rscale]').forEach(b => b.classList.toggle('active', b === btn));
+        renderRadarChart();
+      });
+    });
+
+    document.querySelectorAll('[data-rpreset]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = btn.getAttribute('data-rpreset');
+        if (p === 'rep4') {
+          radarActiveSlugs = new Set(['gemini-4-carbon', 'grok-4.7', 'gpt-6.3-astra-low', 'deepseek-flash-low']);
+        } else if (p === 'frontier4') {
+          radarActiveSlugs = new Set(['gemini-4-carbon', 'gemini-4-neon', 'grok-4.7', 'gpt-6.3-astra-low']);
+        } else if (p === 'deepseek') {
+          radarActiveSlugs = new Set(['gemini-4-carbon', 'deepseek-flash-low', 'deepseek-v4-pro-low']);
+        } else if (p === 'lowtier') {
+          radarActiveSlugs = new Set(['gemini-4-carbon', 'gemini-helium-low', 'grok-4.20-non-reasoning']);
+        } else if (p === 'all') {
+          radarActiveSlugs = new Set(DATA.models.map(m => m.slug));
+        } else if (p === 'clear') {
+          radarActiveSlugs = new Set(['gemini-4-carbon']);
+        }
+        renderRadarLegend();
+        renderRadarChart();
+      });
+    });
+
+    document.querySelectorAll('[data-tscale]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        tempScaleMode = btn.getAttribute('data-tscale');
+        document.querySelectorAll('[data-tscale]').forEach(b => b.classList.toggle('active', b === btn));
+        renderTemperament();
+      });
+    });
+
+    document.querySelectorAll('[data-lbsort]').forEach(th => {
+      th.addEventListener('click', () => {
+        const k = th.getAttribute('data-lbsort');
+        if (lbSortKey === k) lbSortAsc = !lbSortAsc;
+        else { lbSortKey = k; lbSortAsc = (k === 'pen'); }
+        renderLeaderboard();
+      });
+    });
+
+    document.querySelectorAll('[data-qmode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        qMode = btn.getAttribute('data-qmode');
+        document.querySelectorAll('[data-qmode]').forEach(b => b.classList.toggle('active', b === btn));
+        renderQualityMatrix();
+      });
+    });
+
+    document.querySelectorAll('[data-dmode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        dMode = btn.getAttribute('data-dmode');
+        document.querySelectorAll('[data-dmode]').forEach(b => b.classList.toggle('active', b === btn));
+        renderDefectMatrix();
+      });
+    });
+
+    document.querySelectorAll('[data-smode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        scenMode = btn.getAttribute('data-smode');
+        document.querySelectorAll('[data-smode]').forEach(b => b.classList.toggle('active', b === btn));
+        renderCategoriesAndScenarios();
+      });
+    });
+    const catSel = document.getElementById('st-cat-filter');
+    if (catSel) {
+      catSel.innerHTML = `<option value="all">전체 21문항 (7개 카테고리)</option>` +
+        DATA.categories.map(c => `<option value="${esc(c.id)}">${esc(c.ko)} (${esc(c.id)})</option>`).join('');
+      catSel.addEventListener('change', () => {
+        scenCat = catSel.value;
+        renderCategoriesAndScenarios();
+      });
+    }
+
+    const themeBtn = document.getElementById('st-theme-toggle');
+    if (themeBtn) {
+      themeBtn.addEventListener('click', () => {
+        const root = document.documentElement;
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+      });
+    }
+  }
+
+  bindControls();
+  renderRadarLegend();
+  renderRadarChart();
+  renderLeaderboard();
+  renderQualityMatrix();
+  renderDefectMatrix();
+  renderTemperament();
+  renderCategoriesAndScenarios();
+})();
+</script>
+</body>
+</html>

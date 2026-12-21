@@ -33,7 +33,7 @@
 | Folder | Seed / Tool | Language | What it is |
 |---|---|---|---|
 | [`philosophy-study/`](./philosophy-study/philosophy_study_seed.md) | **Philosophy Study Seed v5.5** | Korean | A dialogue-engine seed that turns your everyday interests into genuine philosophical inquiry — without textbook lectures, multiple-choice quizzes, or therapy loops. |
-| [`philosophy-study/benchmark/`](./philosophy-study/benchmark/README.md) | **Philosophical Sparring & Model MBTI Benchmark** | Python (stdlib) · Korean | Disposable multi-turn sparring benchmark & 16-archetype model temperament profiler powered by single-pass 20-axis Jev scoring (zero-transcript intranet-safe scorecards; includes [`deepseek-flash` baseline](./philosophy-study/benchmark/baselines/deepseek-flash-low/scorecard.md)). |
+| [`philosophy-study/benchmark/`](./philosophy-study/benchmark/README.md) | **Philosophical Sparring & Model MBTI Benchmark** | Python (stdlib) · Korean | Disposable multi-turn sparring benchmark & 16-archetype model temperament profiler powered by single-pass 27-axis Jev scoring (includes [8-model live comparison](./philosophy-study/benchmark/baselines/SUMMARY.md) & [interactive HTML scorecard](./philosophy-study/benchmark/baselines/scorecard_report.html)). |
 
 ---
 
