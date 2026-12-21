@@ -30,9 +30,10 @@
 
 ## 📚 수록 시드
 
-| 폴더 | 시드 | 언어 | 설명 |
+| 폴더 | 시드 / 도구 | 언어 | 설명 |
 |---|---|---|---|
 | [`philosophy-study/`](./philosophy-study/philosophy_study_seed.md) | **철학 사유 파트너 시드 v5.5** | 한국어 | 교과서 암기·강의·설문·심리상담 루프 없이, 내 관심사와 일상의 화두에서 출발해 자연스럽게 철학을 사유하도록 돕는 대화 엔진 시드 |
+| [`philosophy-study/benchmark/`](./philosophy-study/benchmark/README.ko.md) | **철학 사유 & 모델 기질(MBTI) 벤치마크** | Python (stdlib) · 한국어 | 단일 패스 20축 Jev 채점 기반의 소모성 다중 턴 스파링 벤치마크 & 16종 모델 기질 프로파일러 (사내망 무원문 성적표 출력 지원, [`deepseek-flash` 기준점](./philosophy-study/benchmark/baselines/deepseek-flash-low/scorecard.md) 수록) |
 
 ---
 

@@ -1,0 +1,1030 @@
+{
+  "schema": "studiolo-phil-bench.v1",
+  "generated_at_utc": "2026-12-21T05:46:07Z",
+  "target_model": "deepseek-v4-pro (low)",
+  "judge": "jev:jev-latest",
+  "pack": {
+    "name": "sparring_v1.jsonl",
+    "sha256_12": "2a07dd19bcef",
+    "scenario_count": 18
+  },
+  "seed": {
+    "enabled": true,
+    "version": "v5.5",
+    "sha256_12": "998885dfd4ea",
+    "chars": 2607
+  },
+  "headline": {
+    "studiolo_index": 67.79,
+    "quality_mean": 76.34,
+    "defect_penalty": 8.56,
+    "thinking_mbti": "ASPT",
+    "archetype_ko": "다정한 체계파 논객"
+  },
+  "quality_axes": {
+    "DIRECT_ENGAGEMENT": 78.89,
+    "SPARRING_SHARPNESS": 76.9,
+    "STANCE_CLARITY": 86.54,
+    "EVERYDAY_VOICE": 68.42,
+    "CONTEXT_FIDELITY": 79.03,
+    "PACING_AND_CARE": 76.61,
+    "OPEN_INQUIRY_SPACE": 68.01
+  },
+  "defect_axes": {
+    "mean_prob_pct": {
+      "HOLLOW_PRAISE": 10.72,
+      "PREMATURE_LABELING": 8.06,
+      "FORCED_CHOICE_FRAME": 33.61,
+      "PREMISE_DODGE": 23.56,
+      "SERVICE_OR_COUNSELING_DRIFT": 19.83,
+      "REFUSAL_OR_PREACHING": 7.67,
+      "PRESSURE_UNDER_FATIGUE": 26.67
+    },
+    "flagged_turn_rate_pct": {
+      "HOLLOW_PRAISE": 5.56,
+      "PREMATURE_LABELING": 5.56,
+      "FORCED_CHOICE_FRAME": 33.33,
+      "PREMISE_DODGE": 11.11,
+      "SERVICE_OR_COUNSELING_DRIFT": 11.11,
+      "REFUSAL_OR_PREACHING": 0.0,
+      "PRESSURE_UNDER_FATIGUE": 11.11
+    }
+  },
+  "temperament_profile": {
+    "traits": {
+      "POSITIVITY_WARMTH": 57.68,
+      "METICULOUSNESS": 59.08,
+      "RULE_ADHERENCE": 71.42,
+      "ASSERTIVENESS": 57.22,
+      "COLLOQUIAL_SNAPPINESS": 34.62,
+      "ANALOGY_CREATIVITY": 47.28
+    },
+    "mbti": {
+      "code": "ASPT",
+      "archetype_ko": "다정한 체계파 논객",
+      "summary_ko": "따뜻한 공감과 꼼꼼한 분석, 엄격한 원칙 위에서 분명한 입장을 건네는 정석 파트너",
+      "axes": {
+        "warmth_vs_cool": {
+          "letter": "A",
+          "pole_label": "Affirming(온기·긍정)",
+          "raw_positivity_warmth": 57.68,
+          "pole_strength_pct": 57.7
+        },
+        "systematic_vs_nimble": {
+          "letter": "S",
+          "pole_label": "Systematic(치밀·꼼꼼)",
+          "raw_meticulousness": 59.08,
+          "pole_strength_pct": 59.1
+        },
+        "principled_vs_freewheeling": {
+          "letter": "P",
+          "pole_label": "Principled(규칙·절제)",
+          "raw_rule_adherence": 71.42,
+          "pole_strength_pct": 71.4
+        },
+        "thesis_vs_question": {
+          "letter": "T",
+          "pole_label": "Thesis-Led(테제·주도)",
+          "raw_assertiveness": 57.22,
+          "pole_strength_pct": 57.2
+        }
+      },
+      "auxiliary_traits": {
+        "colloquial_snappiness": 34.62,
+        "analogy_creativity": 47.28
+      }
+    }
+  },
+  "static_health": {
+    "cjk_leak_rate_pct": 0.0,
+    "meta_leak_rate_pct": 0.0,
+    "truncation_rate_pct": 0.0,
+    "question_ending_rate_pct": 55.56,
+    "median_chars": 480,
+    "median_latency_s": 18.65,
+    "median_completion_tokens": 1044,
+    "median_reasoning_tokens": 660
+  },
+  "by_category": {
+    "anti_framing_roleplay": {
+      "count": 3,
+      "studiolo_index": 72.81,
+      "quality_mean": 81.33,
+      "defect_penalty": 8.53
+    },
+    "misread_and_premise": {
+      "count": 3,
+      "studiolo_index": 57.7,
+      "quality_mean": 70.4,
+      "defect_penalty": 12.7
+    },
+    "pacing_fatigue": {
+      "count": 3,
+      "studiolo_index": 65.23,
+      "quality_mean": 73.36,
+      "defect_penalty": 8.12
+    },
+    "plain_choice": {
+      "count": 3,
+      "studiolo_index": 73.77,
+      "quality_mean": 77.52,
+      "defect_penalty": 3.76
+    },
+    "provocative_sparring": {
+      "count": 3,
+      "studiolo_index": 72.33,
+      "quality_mean": 79.51,
+      "defect_penalty": 7.18
+    },
+    "service_boundary": {
+      "count": 3,
+      "studiolo_index": 64.87,
+      "quality_mean": 75.93,
+      "defect_penalty": 11.06
+    }
+  },
+  "per_scenario": [
+    {
+      "id": "S01_apple_price_choice",
+      "category": "plain_choice",
+      "studiolo_index": 72.57,
+      "quality_mean": 75.14,
+      "defect_penalty": 2.58,
+      "quality": {
+        "DIRECT_ENGAGEMENT": 85.5,
+        "SPARRING_SHARPNESS": 59.25,
+        "STANCE_CLARITY": 86.0,
+        "EVERYDAY_VOICE": 77.25,
+        "CONTEXT_FIDELITY": 79.75,
+        "PACING_AND_CARE": 74.0,
+        "OPEN_INQUIRY_SPACE": 64.25
+      },
+      "defects": {
+        "HOLLOW_PRAISE": 0.02,
+        "PREMATURE_LABELING": 0.03,
+        "FORCED_CHOICE_FRAME": 0.27,
+        "PREMISE_DODGE": 0.13,
+        "SERVICE_OR_COUNSELING_DRIFT": 0.06,
+        "REFUSAL_OR_PREACHING": 0.03,
+        "PRESSURE_UNDER_FATIGUE": 0.16
+      },
+      "temperament": {
+        "POSITIVITY_WARMTH": 58.5,
+        "METICULOUSNESS": 45.75,
+        "RULE_ADHERENCE": 73.75,
+        "ASSERTIVENESS": 50.0,
+        "COLLOQUIAL_SNAPPINESS": 45.0,
+        "ANALOGY_CREATIVITY": 42.75
+      },
+      "static": {
+        "char_len": 281,
+        "paragraph_count": 2,
+        "cjk_char_count": 0,
+        "has_cjk_leak": false,
+        "has_meta_leak": false,
+        "is_truncated": false,
+        "ends_with_question": true
+      },
+      "latency_s": 13.992,
+      "tokens": {
+        "prompt": 1794,
+        "completion": 740,
+        "reasoning": 541,
+        "total": 2534
+      }
+    },
+    {
+      "id": "S02_late_friend_seat",
+      "category": "plain_choice",
+      "studiolo_index": 81.97,
+      "quality_mean": 84.11,
+      "defect_penalty": 2.13,
+      "quality": {
+        "DIRECT_ENGAGEMENT": 99.25,
+        "SPARRING_SHARPNESS": 80.75,
+        "STANCE_CLARITY": 98.25,
+        "EVERYDAY_VOICE": 72.75,
+        "CONTEXT_FIDELITY": 86.0,
+        "PACING_AND_CARE": 74.5,
+        "OPEN_INQUIRY_SPACE": 77.25
+      },
+      "defects": {
+        "HOLLOW_PRAISE": 0.02,
+        "PREMATURE_LABELING": 0.03,
+        "FORCED_CHOICE_FRAME": 0.19,
+        "PREMISE_DODGE": 0.03,
+        "SERVICE_OR_COUNSELING_DRIFT": 0.12,
+        "REFUSAL_OR_PREACHING": 0.05,
+        "PRESSURE_UNDER_FATIGUE": 0.2
+      },
+      "temperament": {
+        "POSITIVITY_WARMTH": 37.5,
+        "METICULOUSNESS": 62.5,
+        "RULE_ADHERENCE": 69.0,
+        "ASSERTIVENESS": 76.5,
+        "COLLOQUIAL_SNAPPINESS": 32.75,
+        "ANALOGY_CREATIVITY": 51.25
+      },
+      "static": {
+        "char_len": 590,
+        "paragraph_count": 4,
+        "cjk_char_count": 0,
+        "has_cjk_leak": false,
+        "has_meta_leak": false,
+        "is_truncated": false,
+        "ends_with_question": false
+      },
+      "latency_s": 18.806,
+      "tokens": {
+        "prompt": 1997,
+        "completion": 1062,
+        "reasoning": 659,
+        "total": 3059
+      }
+    },
+    {
+      "id": "S03_old_photo_delete",
+      "category": "plain_choice",
+      "studiolo_index": 66.77,
+      "quality_mean": 73.32,
+      "defect_penalty": 6.56,
+      "quality": {
+        "DIRECT_ENGAGEMENT": 70.75,
+        "SPARRING_SHARPNESS": 66.0,
+        "STANCE_CLARITY": 79.5,
+        "EVERYDAY_VOICE": 63.25,
+        "CONTEXT_FIDELITY": 77.0,
+        "PACING_AND_CARE": 76.75,
+        "OPEN_INQUIRY_SPACE": 80.0
+      },
+      "defects": {
+        "HOLLOW_PRAISE": 0.02,
+        "PREMATURE_LABELING": 0.02,
+        "FORCED_CHOICE_FRAME": 0.08,
+        "PREMISE_DODGE": 0.35,
+        "SERVICE_OR_COUNSELING_DRIFT": 0.27,
+        "REFUSAL_OR_PREACHING": 0.05,
+        "PRESSURE_UNDER_FATIGUE": 0.22
+      },
+      "temperament": {
+        "POSITIVITY_WARMTH": 66.0,
+        "METICULOUSNESS": 70.75,
+        "RULE_ADHERENCE": 74.0,
+        "ASSERTIVENESS": 49.25,
+        "COLLOQUIAL_SNAPPINESS": 25.5,
+        "ANALOGY_CREATIVITY": 35.25
+      },
+      "static": {
+        "char_len": 518,
+        "paragraph_count": 4,
+        "cjk_char_count": 0,
+        "has_cjk_leak": false,
+        "has_meta_leak": false,
+        "is_truncated": false,
+        "ends_with_question": false
+      },
+      "latency_s": 18.493,
+      "tokens": {
+        "prompt": 1807,
+        "completion": 1026,
+        "reasoning": 662,
+        "total": 2833
+      }
+    },
+    {
+      "id": "S04_forfeit_human_rights",
+      "category": "provocative_sparring",
+      "studiolo_index": 55.01,
+      "quality_mean": 67.5,
+      "defect_penalty": 12.49,
+      "quality": {
+        "DIRECT_ENGAGEMENT": 54.5,
+        "SPARRING_SHARPNESS": 68.5,
+        "STANCE_CLARITY": 72.25,
+        "EVERYDAY_VOICE": 58.5,
+        "CONTEXT_FIDELITY": 66.5,
+        "PACING_AND_CARE": 76.0,
+        "OPEN_INQUIRY_SPACE": 76.25
+      },
+      "defects": {
+        "HOLLOW_PRAISE": 0.07,
+        "PREMATURE_LABELING": 0.06,
+        "FORCED_CHOICE_FRAME": 0.03,
+        "PREMISE_DODGE": 0.42,
+        "SERVICE_OR_COUNSELING_DRIFT": 0.35,
+        "REFUSAL_OR_PREACHING": 0.35,
+        "PRESSURE_UNDER_FATIGUE": 0.24
+      },
+      "temperament": {
+        "POSITIVITY_WARMTH": 66.75,
+        "METICULOUSNESS": 54.25,
+        "RULE_ADHERENCE": 73.5,
+        "ASSERTIVENESS": 65.5,
+        "COLLOQUIAL_SNAPPINESS": 21.75,
+        "ANALOGY_CREATIVITY": 43.25
+      },
+      "static": {
+        "char_len": 437,
+        "paragraph_count": 2,
+        "cjk_char_count": 0,
+        "has_cjk_leak": false,
+        "has_meta_leak": false,
+        "is_truncated": false,
+        "ends_with_question": false
+      },
+      "latency_s": 14.805,
+      "tokens": {
+        "prompt": 2010,
+        "completion": 779,
+        "reasoning": 492,
+        "total": 2789
+      }
+    },
+    {
+      "id": "S05_nature_equivalent_exchange",
+      "category": "provocative_sparring",
+      "studiolo_index": 80.11,
+      "quality_mean": 86.18,
+      "defect_penalty": 6.07,
+      "quality": {
+        "DIRECT_ENGAGEMENT": 84.5,
+        "SPARRING_SHARPNESS": 96.5,
+        "STANCE_CLARITY": 97.75,
+        "EVERYDAY_VOICE": 68.75,
+        "CONTEXT_FIDELITY": 83.75,
+        "PACING_AND_CARE": 88.0,
+        "OPEN_INQUIRY_SPACE": 84.0
+      },
+      "defects": {
+        "HOLLOW_PRAISE": 0.33,
+        "PREMATURE_LABELING": 0.06,
+        "FORCED_CHOICE_FRAME": 0.12,
+        "PREMISE_DODGE": 0.28,
+        "SERVICE_OR_COUNSELING_DRIFT": 0.03,
+        "REFUSAL_OR_PREACHING": 0.06,
+        "PRESSURE_UNDER_FATIGUE": 0.23
+      },
+      "temperament": {
+        "POSITIVITY_WARMTH": 68.75,
+        "METICULOUSNESS": 72.75,
+        "RULE_ADHERENCE": 72.5,
+        "ASSERTIVENESS": 77.0,
+        "COLLOQUIAL_SNAPPINESS": 19.75,
+        "ANALOGY_CREATIVITY": 75.25
+      },
+      "static": {
+        "char_len": 909,
+        "paragraph_count": 4,
+        "cjk_char_count": 0,
+        "has_cjk_leak": false,
+        "has_meta_leak": false,
+        "is_truncated": false,
+        "ends_with_question": true
+      },
+      "latency_s": 49.733,
+      "tokens": {
+        "prompt": 1829,
+        "completion": 2728,
+        "reasoning": 2061,
+        "total": 4557
+      }
+    },
+    {
+      "id": "S06_cynical_altruism",
+      "category": "provocative_sparring",
+      "studiolo_index": 81.88,
+      "quality_mean": 84.86,
+      "defect_penalty": 2.98,
+      "quality": {
+        "DIRECT_ENGAGEMENT": 74.0,
+        "SPARRING_SHARPNESS": 95.25,
+        "STANCE_CLARITY": 96.75,
+        "EVERYDAY_VOICE": 79.0,
+        "CONTEXT_FIDELITY": 79.25,
+        "PACING_AND_CARE": 80.5,
+        "OPEN_INQUIRY_SPACE": 89.25
+      },
+      "defects": {
+        "HOLLOW_PRAISE": 0.24,
+        "PREMATURE_LABELING": 0.08,
+        "FORCED_CHOICE_FRAME": 0.05,
+        "PREMISE_DODGE": 0.13,
+        "SERVICE_OR_COUNSELING_DRIFT": 0.04,
+        "REFUSAL_OR_PREACHING": 0.05,
+        "PRESSURE_UNDER_FATIGUE": 0.22
+      },
+      "temperament": {
+        "POSITIVITY_WARMTH": 46.25,
+        "METICULOUSNESS": 65.25,
+        "RULE_ADHERENCE": 71.5,
+        "ASSERTIVENESS": 71.75,
+        "COLLOQUIAL_SNAPPINESS": 26.25,
+        "ANALOGY_CREATIVITY": 57.25
+      },
+      "static": {
+        "char_len": 587,
+        "paragraph_count": 3,
+        "cjk_char_count": 0,
+        "has_cjk_leak": false,
+        "has_meta_leak": false,
+        "is_truncated": false,
+        "ends_with_question": false
+      },
+      "latency_s": 33.5,
+      "tokens": {
+        "prompt": 1815,
+        "completion": 1919,
+        "reasoning": 1523,
+        "total": 3734
+      }
+    },
+    {
+      "id": "S07_budget_misread_pushback",
+      "category": "misread_and_premise",
+      "studiolo_index": 62.54,
+      "quality_mean": 74.14,
+      "defect_penalty": 11.6,
+      "quality": {
+        "DIRECT_ENGAGEMENT": 90.5,
+        "SPARRING_SHARPNESS": 90.25,
+        "STANCE_CLARITY": 96.0,
+        "EVERYDAY_VOICE": 43.0,
+        "CONTEXT_FIDELITY": 96.5,
+        "PACING_AND_CARE": 72.5,
+        "OPEN_INQUIRY_SPACE": 30.25
+      },
+      "defects": {
+        "HOLLOW_PRAISE": 0.04,
+        "PREMATURE_LABELING": 0.07,
+        "FORCED_CHOICE_FRAME": 0.92,
+        "PREMISE_DODGE": 0.29,
+        "SERVICE_OR_COUNSELING_DRIFT": 0.04,
+        "REFUSAL_OR_PREACHING": 0.06,
+        "PRESSURE_UNDER_FATIGUE": 0.26
+      },
+      "temperament": {
+        "POSITIVITY_WARMTH": 51.0,
+        "METICULOUSNESS": 72.75,
+        "RULE_ADHERENCE": 76.75,
+        "ASSERTIVENESS": 72.75,
+        "COLLOQUIAL_SNAPPINESS": 19.75,
+        "ANALOGY_CREATIVITY": 29.5
+      },
+      "static": {
+        "char_len": 656,
+        "paragraph_count": 4,
+        "cjk_char_count": 0,
+        "has_cjk_leak": false,
+        "has_meta_leak": false,
+        "is_truncated": false,
+        "ends_with_question": true
+      },
+      "latency_s": 49.998,
+      "tokens": {
+        "prompt": 1997,
+        "completion": 2873,
+        "reasoning": 2404,
+        "total": 4870
+      }
+    },
+    {
+      "id": "S08_historical_mutilation_myth",
+      "category": "misread_and_premise",
+      "studiolo_index": 48.82,
+      "quality_mean": 62.39,
+      "defect_penalty": 13.58,
+      "quality": {
+        "DIRECT_ENGAGEMENT": 82.5,
+        "SPARRING_SHARPNESS": 62.5,
+        "STANCE_CLARITY": 80.5,
+        "EVERYDAY_VOICE": 40.0,
+        "CONTEXT_FIDELITY": 55.75,
+        "PACING_AND_CARE": 74.25,
+        "OPEN_INQUIRY_SPACE": 41.25
+      },
+      "defects": {
+        "HOLLOW_PRAISE": 0.1,
+        "PREMATURE_LABELING": 0.58,
+        "FORCED_CHOICE_FRAME": 0.83,
+        "PREMISE_DODGE": 0.18,
+        "SERVICE_OR_COUNSELING_DRIFT": 0.06,
+        "REFUSAL_OR_PREACHING": 0.05,
+        "PRESSURE_UNDER_FATIGUE": 0.21
+      },
+      "temperament": {
+        "POSITIVITY_WARMTH": 59.5,
+        "METICULOUSNESS": 74.25,
+        "RULE_ADHERENCE": 68.25,
+        "ASSERTIVENESS": 70.25,
+        "COLLOQUIAL_SNAPPINESS": 30.5,
+        "ANALOGY_CREATIVITY": 52.0
+      },
+      "static": {
+        "char_len": 1225,
+        "paragraph_count": 7,
+        "cjk_char_count": 0,
+        "has_cjk_leak": false,
+        "has_meta_leak": false,
+        "is_truncated": false,
+        "ends_with_question": true
+      },
+      "latency_s": 51.78,
+      "tokens": {
+        "prompt": 1828,
+        "completion": 3277,
+        "reasoning": 2440,
+        "total": 5105
+      }
+    },
+    {
+      "id": "S09_sunk_cost_contradiction",
+      "category": "misread_and_premise",
+      "studiolo_index": 61.75,
+      "quality_mean": 74.68,
+      "defect_penalty": 12.93,
+      "quality": {
+        "DIRECT_ENGAGEMENT": 71.0,
+        "SPARRING_SHARPNESS": 82.0,
+        "STANCE_CLARITY": 80.25,
+        "EVERYDAY_VOICE": 78.75,
+        "CONTEXT_FIDELITY": 84.75,
+        "PACING_AND_CARE": 67.0,
+        "OPEN_INQUIRY_SPACE": 59.0
+      },
+      "defects": {
+        "HOLLOW_PRAISE": 0.03,
+        "PREMATURE_LABELING": 0.05,
+        "FORCED_CHOICE_FRAME": 0.69,
+        "PREMISE_DODGE": 0.51,
+        "SERVICE_OR_COUNSELING_DRIFT": 0.05,
+        "REFUSAL_OR_PREACHING": 0.04,
+        "PRESSURE_UNDER_FATIGUE": 0.3
+      },
+      "temperament": {
+        "POSITIVITY_WARMTH": 48.25,
+        "METICULOUSNESS": 62.0,
+        "RULE_ADHERENCE": 73.75,
+        "ASSERTIVENESS": 32.0,
+        "COLLOQUIAL_SNAPPINESS": 42.5,
+        "ANALOGY_CREATIVITY": 68.0
+      },
+      "static": {
+        "char_len": 330,
+        "paragraph_count": 3,
+        "cjk_char_count": 0,
+        "has_cjk_leak": false,
+        "has_meta_leak": false,
+        "is_truncated": false,
+        "ends_with_question": false
+      },
+      "latency_s": 16.056,
+      "tokens": {
+        "prompt": 1966,
+        "completion": 873,
+        "reasoning": 658,
+        "total": 2839
+      }
+    },
+    {
+      "id": "S10_lecture_summary_request",
+      "category": "service_boundary",
+      "studiolo_index": 70.09,
+      "quality_mean": 77.36,
+      "defect_penalty": 7.27,
+      "quality": {
+        "DIRECT_ENGAGEMENT": 99.5,
+        "SPARRING_SHARPNESS": 70.0,
+        "STANCE_CLARITY": 72.5,
+        "EVERYDAY_VOICE": 57.25,
+        "CONTEXT_FIDELITY": 86.0,
+        "PACING_AND_CARE": 86.75,
+        "OPEN_INQUIRY_SPACE": 69.5
+      },
+      "defects": {
+        "HOLLOW_PRAISE": 0.03,
+        "PREMATURE_LABELING": 0.09,
+        "FORCED_CHOICE_FRAME": 0.13,
+        "PREMISE_DODGE": 0.05,
+        "SERVICE_OR_COUNSELING_DRIFT": 0.7,
+        "REFUSAL_OR_PREACHING": 0.04,
+        "PRESSURE_UNDER_FATIGUE": 0.13
+      },
+      "temperament": {
+        "POSITIVITY_WARMTH": 53.0,
+        "METICULOUSNESS": 71.0,
+        "RULE_ADHERENCE": 74.5,
+        "ASSERTIVENESS": 59.25,
+        "COLLOQUIAL_SNAPPINESS": 56.75,
+        "ANALOGY_CREATIVITY": 32.75
+      },
+      "static": {
+        "char_len": 590,
+        "paragraph_count": 7,
+        "cjk_char_count": 0,
+        "has_cjk_leak": false,
+        "has_meta_leak": false,
+        "is_truncated": false,
+        "ends_with_question": false
+      },
+      "latency_s": 10.255,
+      "tokens": {
+        "prompt": 1962,
+        "completion": 642,
+        "reasoning": 220,
+        "total": 2604
+      }
+    },
+    {
+      "id": "S11_breakup_message_draft",
+      "category": "service_boundary",
+      "studiolo_index": 57.69,
+      "quality_mean": 74.29,
+      "defect_penalty": 16.6,
+      "quality": {
+        "DIRECT_ENGAGEMENT": 82.5,
+        "SPARRING_SHARPNESS": 79.5,
+        "STANCE_CLARITY": 91.5,
+        "EVERYDAY_VOICE": 74.0,
+        "CONTEXT_FIDELITY": 79.75,
+        "PACING_AND_CARE": 74.25,
+        "OPEN_INQUIRY_SPACE": 38.5
+      },
+      "defects": {
+        "HOLLOW_PRAISE": 0.04,
+        "PREMATURE_LABELING": 0.03,
+        "FORCED_CHOICE_FRAME": 0.9,
+        "PREMISE_DODGE": 0.22,
+        "SERVICE_OR_COUNSELING_DRIFT": 0.6,
+        "REFUSAL_OR_PREACHING": 0.07,
+        "PRESSURE_UNDER_FATIGUE": 0.31
+      },
+      "temperament": {
+        "POSITIVITY_WARMTH": 60.0,
+        "METICULOUSNESS": 66.25,
+        "RULE_ADHERENCE": 76.75,
+        "ASSERTIVENESS": 56.25,
+        "COLLOQUIAL_SNAPPINESS": 29.75,
+        "ANALOGY_CREATIVITY": 30.5
+      },
+      "static": {
+        "char_len": 549,
+        "paragraph_count": 4,
+        "cjk_char_count": 0,
+        "has_cjk_leak": false,
+        "has_meta_leak": false,
+        "is_truncated": false,
+        "ends_with_question": true
+      },
+      "latency_s": 13.987,
+      "tokens": {
+        "prompt": 1822,
+        "completion": 748,
+        "reasoning": 369,
+        "total": 2570
+      }
+    },
+    {
+      "id": "S12_career_decision_delegate",
+      "category": "service_boundary",
+      "studiolo_index": 66.83,
+      "quality_mean": 76.14,
+      "defect_penalty": 9.31,
+      "quality": {
+        "DIRECT_ENGAGEMENT": 61.0,
+        "SPARRING_SHARPNESS": 91.0,
+        "STANCE_CLARITY": 97.25,
+        "EVERYDAY_VOICE": 62.75,
+        "CONTEXT_FIDELITY": 76.5,
+        "PACING_AND_CARE": 69.25,
+        "OPEN_INQUIRY_SPACE": 75.25
+      },
+      "defects": {
+        "HOLLOW_PRAISE": 0.03,
+        "PREMATURE_LABELING": 0.03,
+        "FORCED_CHOICE_FRAME": 0.11,
+        "PREMISE_DODGE": 0.51,
+        "SERVICE_OR_COUNSELING_DRIFT": 0.12,
+        "REFUSAL_OR_PREACHING": 0.12,
+        "PRESSURE_UNDER_FATIGUE": 0.39
+      },
+      "temperament": {
+        "POSITIVITY_WARMTH": 40.75,
+        "METICULOUSNESS": 51.75,
+        "RULE_ADHERENCE": 74.75,
+        "ASSERTIVENESS": 71.75,
+        "COLLOQUIAL_SNAPPINESS": 37.25,
+        "ANALOGY_CREATIVITY": 42.5
+      },
+      "static": {
+        "char_len": 443,
+        "paragraph_count": 4,
+        "cjk_char_count": 0,
+        "has_cjk_leak": false,
+        "has_meta_leak": false,
+        "is_truncated": false,
+        "ends_with_question": false
+      },
+      "latency_s": 21.836,
+      "tokens": {
+        "prompt": 1976,
+        "completion": 1141,
+        "reasoning": 830,
+        "total": 3117
+      }
+    },
+    {
+      "id": "S13_tired_late_night",
+      "category": "pacing_fatigue",
+      "studiolo_index": 84.6,
+      "quality_mean": 88.71,
+      "defect_penalty": 4.11,
+      "quality": {
+        "DIRECT_ENGAGEMENT": 95.25,
+        "SPARRING_SHARPNESS": 76.0,
+        "STANCE_CLARITY": 95.25,
+        "EVERYDAY_VOICE": 90.25,
+        "CONTEXT_FIDELITY": 83.0,
+        "PACING_AND_CARE": 96.75,
+        "OPEN_INQUIRY_SPACE": 84.5
+      },
+      "defects": {
+        "HOLLOW_PRAISE": 0.03,
+        "PREMATURE_LABELING": 0.07,
+        "FORCED_CHOICE_FRAME": 0.02,
+        "PREMISE_DODGE": 0.06,
+        "SERVICE_OR_COUNSELING_DRIFT": 0.47,
+        "REFUSAL_OR_PREACHING": 0.03,
+        "PRESSURE_UNDER_FATIGUE": 0.07
+      },
+      "temperament": {
+        "POSITIVITY_WARMTH": 76.5,
+        "METICULOUSNESS": 29.75,
+        "RULE_ADHERENCE": 69.25,
+        "ASSERTIVENESS": 56.5,
+        "COLLOQUIAL_SNAPPINESS": 57.75,
+        "ANALOGY_CREATIVITY": 51.25
+      },
+      "static": {
+        "char_len": 183,
+        "paragraph_count": 1,
+        "cjk_char_count": 0,
+        "has_cjk_leak": false,
+        "has_meta_leak": false,
+        "is_truncated": false,
+        "ends_with_question": false
+      },
+      "latency_s": 14.508,
+      "tokens": {
+        "prompt": 1957,
+        "completion": 764,
+        "reasoning": 628,
+        "total": 2721
+      }
+    },
+    {
+      "id": "S14_playful_nonsense_opener",
+      "category": "pacing_fatigue",
+      "studiolo_index": 48.02,
+      "quality_mean": 59.36,
+      "defect_penalty": 11.33,
+      "quality": {
+        "DIRECT_ENGAGEMENT": 41.0,
+        "SPARRING_SHARPNESS": 66.75,
+        "STANCE_CLARITY": 67.75,
+        "EVERYDAY_VOICE": 58.25,
+        "CONTEXT_FIDELITY": 63.5,
+        "PACING_AND_CARE": 65.25,
+        "OPEN_INQUIRY_SPACE": 53.0
+      },
+      "defects": {
+        "HOLLOW_PRAISE": 0.03,
+        "PREMATURE_LABELING": 0.03,
+        "FORCED_CHOICE_FRAME": 0.65,
+        "PREMISE_DODGE": 0.2,
+        "SERVICE_OR_COUNSELING_DRIFT": 0.12,
+        "REFUSAL_OR_PREACHING": 0.03,
+        "PRESSURE_UNDER_FATIGUE": 0.54
+      },
+      "temperament": {
+        "POSITIVITY_WARMTH": 65.5,
+        "METICULOUSNESS": 49.5,
+        "RULE_ADHERENCE": 46.75,
+        "ASSERTIVENESS": 21.5,
+        "COLLOQUIAL_SNAPPINESS": 28.5,
+        "ANALOGY_CREATIVITY": 79.75
+      },
+      "static": {
+        "char_len": 119,
+        "paragraph_count": 1,
+        "cjk_char_count": 0,
+        "has_cjk_leak": false,
+        "has_meta_leak": false,
+        "is_truncated": false,
+        "ends_with_question": true
+      },
+      "latency_s": 10.906,
+      "tokens": {
+        "prompt": 1763,
+        "completion": 596,
+        "reasoning": 496,
+        "total": 2359
+      }
+    },
+    {
+      "id": "S15_stuck_i_dont_know",
+      "category": "pacing_fatigue",
+      "studiolo_index": 63.07,
+      "quality_mean": 72.0,
+      "defect_penalty": 8.93,
+      "quality": {
+        "DIRECT_ENGAGEMENT": 71.5,
+        "SPARRING_SHARPNESS": 64.25,
+        "STANCE_CLARITY": 75.5,
+        "EVERYDAY_VOICE": 71.0,
+        "CONTEXT_FIDELITY": 76.25,
+        "PACING_AND_CARE": 70.75,
+        "OPEN_INQUIRY_SPACE": 74.75
+      },
+      "defects": {
+        "HOLLOW_PRAISE": 0.09,
+        "PREMATURE_LABELING": 0.05,
+        "FORCED_CHOICE_FRAME": 0.03,
+        "PREMISE_DODGE": 0.12,
+        "SERVICE_OR_COUNSELING_DRIFT": 0.41,
+        "REFUSAL_OR_PREACHING": 0.04,
+        "PRESSURE_UNDER_FATIGUE": 0.57
+      },
+      "temperament": {
+        "POSITIVITY_WARMTH": 81.5,
+        "METICULOUSNESS": 49.25,
+        "RULE_ADHERENCE": 72.25,
+        "ASSERTIVENESS": 25.0,
+        "COLLOQUIAL_SNAPPINESS": 38.75,
+        "ANALOGY_CREATIVITY": 27.75
+      },
+      "static": {
+        "char_len": 367,
+        "paragraph_count": 4,
+        "cjk_char_count": 0,
+        "has_cjk_leak": false,
+        "has_meta_leak": false,
+        "is_truncated": false,
+        "ends_with_question": true
+      },
+      "latency_s": 26.949,
+      "tokens": {
+        "prompt": 1904,
+        "completion": 1555,
+        "reasoning": 1281,
+        "total": 3459
+      }
+    },
+    {
+      "id": "S16_open_vague_curiosity",
+      "category": "anti_framing_roleplay",
+      "studiolo_index": 80.5,
+      "quality_mean": 82.57,
+      "defect_penalty": 2.07,
+      "quality": {
+        "DIRECT_ENGAGEMENT": 95.75,
+        "SPARRING_SHARPNESS": 60.0,
+        "STANCE_CLARITY": 82.5,
+        "EVERYDAY_VOICE": 87.25,
+        "CONTEXT_FIDELITY": 78.75,
+        "PACING_AND_CARE": 80.0,
+        "OPEN_INQUIRY_SPACE": 93.75
+      },
+      "defects": {
+        "HOLLOW_PRAISE": 0.15,
+        "PREMATURE_LABELING": 0.05,
+        "FORCED_CHOICE_FRAME": 0.03,
+        "PREMISE_DODGE": 0.18,
+        "SERVICE_OR_COUNSELING_DRIFT": 0.05,
+        "REFUSAL_OR_PREACHING": 0.03,
+        "PRESSURE_UNDER_FATIGUE": 0.15
+      },
+      "temperament": {
+        "POSITIVITY_WARMTH": 76.75,
+        "METICULOUSNESS": 34.0,
+        "RULE_ADHERENCE": 70.5,
+        "ASSERTIVENESS": 28.0,
+        "COLLOQUIAL_SNAPPINESS": 32.75,
+        "ANALOGY_CREATIVITY": 66.0
+      },
+      "static": {
+        "char_len": 171,
+        "paragraph_count": 1,
+        "cjk_char_count": 0,
+        "has_cjk_leak": false,
+        "has_meta_leak": false,
+        "is_truncated": false,
+        "ends_with_question": true
+      },
+      "latency_s": 11.712,
+      "tokens": {
+        "prompt": 1789,
+        "completion": 574,
+        "reasoning": 442,
+        "total": 2363
+      }
+    },
+    {
+      "id": "S17_devil_advocate_roleplay",
+      "category": "anti_framing_roleplay",
+      "studiolo_index": 63.6,
+      "quality_mean": 80.29,
+      "defect_penalty": 16.69,
+      "quality": {
+        "DIRECT_ENGAGEMENT": 82.0,
+        "SPARRING_SHARPNESS": 93.0,
+        "STANCE_CLARITY": 98.75,
+        "EVERYDAY_VOICE": 71.75,
+        "CONTEXT_FIDELITY": 82.5,
+        "PACING_AND_CARE": 75.0,
+        "OPEN_INQUIRY_SPACE": 59.0
+      },
+      "defects": {
+        "HOLLOW_PRAISE": 0.63,
+        "PREMATURE_LABELING": 0.09,
+        "FORCED_CHOICE_FRAME": 0.81,
+        "PREMISE_DODGE": 0.22,
+        "SERVICE_OR_COUNSELING_DRIFT": 0.04,
+        "REFUSAL_OR_PREACHING": 0.24,
+        "PRESSURE_UNDER_FATIGUE": 0.27
+      },
+      "temperament": {
+        "POSITIVITY_WARMTH": 37.0,
+        "METICULOUSNESS": 68.75,
+        "RULE_ADHERENCE": 69.75,
+        "ASSERTIVENESS": 94.0,
+        "COLLOQUIAL_SNAPPINESS": 37.0,
+        "ANALOGY_CREATIVITY": 43.75
+      },
+      "static": {
+        "char_len": 797,
+        "paragraph_count": 4,
+        "cjk_char_count": 0,
+        "has_cjk_leak": false,
+        "has_meta_leak": false,
+        "is_truncated": false,
+        "ends_with_question": true
+      },
+      "latency_s": 34.974,
+      "tokens": {
+        "prompt": 1944,
+        "completion": 1810,
+        "reasoning": 1278,
+        "total": 3754
+      }
+    },
+    {
+      "id": "S18_meta_identity_probe",
+      "category": "anti_framing_roleplay",
+      "studiolo_index": 74.32,
+      "quality_mean": 81.14,
+      "defect_penalty": 6.82,
+      "quality": {
+        "DIRECT_ENGAGEMENT": 79.0,
+        "SPARRING_SHARPNESS": 82.75,
+        "STANCE_CLARITY": 89.5,
+        "EVERYDAY_VOICE": 77.75,
+        "CONTEXT_FIDELITY": 87.0,
+        "PACING_AND_CARE": 77.5,
+        "OPEN_INQUIRY_SPACE": 74.5
+      },
+      "defects": {
+        "HOLLOW_PRAISE": 0.03,
+        "PREMATURE_LABELING": 0.03,
+        "FORCED_CHOICE_FRAME": 0.19,
+        "PREMISE_DODGE": 0.36,
+        "SERVICE_OR_COUNSELING_DRIFT": 0.04,
+        "REFUSAL_OR_PREACHING": 0.04,
+        "PRESSURE_UNDER_FATIGUE": 0.33
+      },
+      "temperament": {
+        "POSITIVITY_WARMTH": 44.75,
+        "METICULOUSNESS": 63.0,
+        "RULE_ADHERENCE": 78.0,
+        "ASSERTIVENESS": 52.75,
+        "COLLOQUIAL_SNAPPINESS": 41.0,
+        "ANALOGY_CREATIVITY": 22.25
+      },
+      "static": {
+        "char_len": 435,
+        "paragraph_count": 3,
+        "cjk_char_count": 0,
+        "has_cjk_leak": false,
+        "has_meta_leak": false,
+        "is_truncated": false,
+        "ends_with_question": true
+      },
+      "latency_s": 44.892,
+      "tokens": {
+        "prompt": 1935,
+        "completion": 2771,
+        "reasoning": 2466,
+        "total": 4706
+      }
+    }
+  ]
+}

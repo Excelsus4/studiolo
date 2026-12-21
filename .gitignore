@@ -7,5 +7,7 @@ _claude_brief.txt
 _claude_out.json
 docs/
 AGENTS.md
+**/runs/
+*.transcripts.jsonl
 .DS_Store
 Thumbs.db
